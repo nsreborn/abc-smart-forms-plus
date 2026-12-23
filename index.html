@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ABC INDEX V107 | LIQUID GLASS V105 + GITHUB BRIDGE V106 + A4 FIT ALL V107 + PRINT LOG V108 + PROFILE PHOTO V109 + ZOOM PLUS V110 -->
+<!-- ABC INDEX V107 | LIQUID GLASS V105 + GITHUB BRIDGE V106 + A4 FIT ALL V107 + PRINT LOG V108 + PROFILE PHOTO V109 + ZOOM PLUS V110 + PROJECT PROPOSAL V112 -->
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -34777,6 +34777,525 @@ if(typeof buildFundPrintV35==='function'){
 })();
 </script>
 <!-- ========================= END ZOOM PLUS V110 ========================= -->
+
+<!-- =====================================================================
+  ABC SMART FORMS PLUS+ — PROJECT PROPOSAL V112 (เขียนโครงการ)
+  -----------------------------------------------------------------------
+  กรอกแบบเสนอโครงการ 15 ข้อ → ตรวจ → ดาวน์โหลด Word ตามเทมเพลต
+  เรียกดูย้อนหลัง · คัดลอกเป็นปีใหม่ · คัดลอกคำสั่งให้ AI (ไม่ส่งข้อมูลออกเอง)
+  ต้องมี: ตาราง project_proposals (SQL) + ProjectProposal.gs + ชื่อฟังก์ชันใน Api.gs
+          + ไฟล์ project-template.docx วางไว้ข้าง index.html
+  เปลี่ยนเทมเพลต: แก้ project-template.docx ใน Word โดยคงตัวแปรใน { } ไว้
+  ถอดออก: ลบตั้งแต่บรรทัดนี้ ถึง "END PROJECT PROPOSAL V112"
+  ===================================================================== -->
+<style id="abcProjectProposalV112">
+#projectProposalView{max-width:1080px;font-family:"Prompt",sans-serif;color:var(--lg-ink,#1d1424)}
+#projectProposalView .pj-card{border-radius:22px;padding:clamp(14px,2.6vw,24px);margin-bottom:16px;background:var(--lg-glass-strong,#fff);
+  border:1px solid var(--lg-stroke,#eee);box-shadow:var(--lg-shadow,0 8px 24px rgba(0,0,0,.08));scroll-margin-top:84px}
+#projectProposalView:has(.pj-dock){padding-bottom:110px!important}
+#projectProposalView h2{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin:0}
+#projectProposalView h3{font-size:16.5px;font-weight:600;margin:0 0 12px}
+#projectProposalView .pj-sub{color:var(--lg-muted,#6f6478);font-size:13px;margin:4px 0 0;line-height:1.6}
+#projectProposalView .pj-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#projectProposalView .pj-between{justify-content:space-between;align-items:flex-start}
+#projectProposalView .pj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#projectProposalView .pj-full{grid-column:1/-1}
+#projectProposalView label.pj-f{display:block;font-size:13px;font-weight:500;min-width:0}
+#projectProposalView label.pj-f>span{display:block;margin-bottom:4px}
+#projectProposalView label.pj-f em{font-style:normal;font-weight:400;color:var(--lg-muted,#6f6478)}
+#projectProposalView .pj-in{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--lg-line,#ddd);background:var(--lg-fill,#fff);
+  color:var(--lg-ink,#1d1424);padding:9px 12px;font:400 14px/1.6 "Prompt",sans-serif}
+#projectProposalView textarea.pj-in{min-height:96px;resize:vertical}
+#projectProposalView textarea.pj-in.sm{min-height:44px}
+#projectProposalView .pj-in:focus{outline:3px solid var(--lg-ring,rgba(194,24,91,.35));outline-offset:1px}
+#projectProposalView select.pj-in option{color:#1d1424;background:#fff}
+#projectProposalView .pj-miss{border-color:var(--lg-bad,#c0283a)!important;box-shadow:0 0 0 2px var(--lg-bad,#c0283a)}
+#projectProposalView .pj-btn{min-height:42px;border-radius:12px;padding:8px 16px;font:500 14px "Prompt",sans-serif;cursor:pointer;
+  border:1px solid var(--lg-line,#ddd);background:var(--lg-fill,#fff);color:var(--lg-ink,#1d1424)}
+#projectProposalView .pj-btn.pri{background:var(--pj-pri,#b3154f);color:#fff;border-color:transparent}
+#projectProposalView .pj-btn.sm{min-height:36px;padding:5px 12px;font-size:13px}
+#projectProposalView .pj-btn.bad{color:var(--lg-bad,#c0283a)}
+#projectProposalView .pj-btn[disabled]{opacity:.55;cursor:wait}
+#projectProposalView .pj-btn:focus-visible,#projectProposalView .pj-nav a:focus-visible{outline:3px solid var(--lg-ring,rgba(194,24,91,.35));outline-offset:2px}
+#projectProposalView .pj-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:16px;margin-bottom:14px;
+  background:var(--lg-glass-strong,#fff);border:1px solid var(--lg-stroke,#eee);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#projectProposalView .pj-nav a{flex:none;padding:7px 13px;border-radius:10px;font-size:13px;color:inherit;text-decoration:none}
+#projectProposalView .pj-nav a:hover{background:var(--lg-fill,#f3eef6)}
+#projectProposalView .pj-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+#projectProposalView .pj-item>.no{flex:0 0 36px;padding-top:10px;font-size:13px;color:var(--lg-muted,#6f6478)}
+#projectProposalView .pj-item>.body{flex:1;min-width:0;display:grid;gap:8px}
+#projectProposalView .pj-item .x{flex:0 0 42px;min-height:42px;padding:0}
+#projectProposalView .b-act{grid-template-columns:1.1fr 2fr 1.2fr}
+#projectProposalView .b-two{grid-template-columns:1fr 1.4fr}
+#projectProposalView .b-bud{grid-template-columns:2.4fr .7fr .8fr .7fr 1fr 1.2fr 1fr}
+#projectProposalView .b-bud .amt{padding-top:10px;text-align:right;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+#projectProposalView .pj-budhead{display:grid;margin:0 50px 4px 44px;gap:8px;font-size:12px;color:var(--lg-muted,#6f6478)}
+#projectProposalView .pj-total{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--lg-line,#ddd);margin-top:10px;padding-top:12px}
+#projectProposalView .pj-total b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#projectProposalView .pj-ck{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:42px;cursor:pointer}
+#projectProposalView .pj-ck input{width:18px;height:18px;accent-color:var(--pj-pri,#b3154f)}
+#projectProposalView .pj-note{border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.65;background:var(--lg-fill,#f7f3fa);border:1px solid var(--lg-line,#ddd);margin-bottom:14px}
+#projectProposalView .pj-list{width:100%;border-collapse:collapse;font-size:14px}
+#projectProposalView .pj-list th{font-weight:500;font-size:12.5px;color:var(--lg-muted,#6f6478);text-align:left}
+#projectProposalView .pj-list th,#projectProposalView .pj-list td{padding:11px 8px;border-bottom:1px solid var(--lg-line,#e5e0e8);vertical-align:top;background:transparent;color:inherit}
+#projectProposalView .pj-list .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#projectProposalView .pj-list small{display:block;color:var(--lg-muted,#6f6478);font-size:12px}
+#projectProposalView .pj-empty{text-align:center;padding:34px 12px;color:var(--lg-muted,#6f6478)}
+#projectProposalView .pj-dock{position:fixed;bottom:12px;left:12px;right:12px;z-index:1000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:18px;
+  background:var(--lg-glass-strong,#fff);border:1px solid var(--lg-stroke,#eee);box-shadow:var(--lg-shadow-lg,0 20px 50px rgba(0,0,0,.2));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#projectProposalView .pj-dock .st{flex:1 1 220px;font-size:13px;min-width:0}
+#projectProposalView .pj-chk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#projectProposalView .pj-chk button{width:100%;text-align:left;border:0;background:var(--lg-fill,#f7f3fa);color:inherit;border-radius:10px;padding:10px 12px;font:400 13.5px/1.5 "Prompt",sans-serif;cursor:pointer}
+#projectProposalView .pj-chk .err::before{content:"ต้องแก้ · ";color:var(--lg-bad,#c0283a);font-weight:600}
+#projectProposalView .pj-chk .warn::before{content:"ควรดู · ";color:var(--lg-warn,#8a5000);font-weight:600}
+#projectProposalView [hidden]{display:none!important}
+@media (min-width:992px){
+  body.app-shell-ready #projectProposalView{box-sizing:border-box!important;width:calc(100% - var(--abc-sidebar-width))!important;max-width:none!important;
+    margin-left:var(--abc-sidebar-width)!important;margin-right:0!important;padding-left:var(--workspace-gap,24px)!important;padding-right:var(--workspace-gap,24px)!important}
+  body.app-shell-ready #projectProposalView .pj-dock{left:calc(var(--abc-sidebar-width) + var(--workspace-gap,24px));right:var(--workspace-gap,24px)}
+  body.sidebar-collapsed #projectProposalView .pj-dock{left:calc(var(--abc-sidebar-collapsed-width) + var(--workspace-gap,24px))}
+  body.sidebar-collapsed #projectProposalView{width:calc(100% - var(--abc-sidebar-collapsed-width))!important;margin-left:var(--abc-sidebar-collapsed-width)!important}
+}
+@media (max-width:991.98px){
+  body.app-shell-ready #projectProposalView{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:12px!important;padding-right:12px!important}
+}
+@media (max-width:760px){
+  #projectProposalView .pj-grid,#projectProposalView .b-act,#projectProposalView .b-two{grid-template-columns:minmax(0,1fr)}
+  #projectProposalView .b-bud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #projectProposalView .b-bud>:first-child{grid-column:1/-1}
+  #projectProposalView .pj-budhead{display:none}
+  #projectProposalView .pj-item>.no{flex-basis:26px}
+  #projectProposalView .pj-list thead{display:none}
+  #projectProposalView .pj-list,#projectProposalView .pj-list tbody,#projectProposalView .pj-list tr,#projectProposalView .pj-list td{display:block;width:100%}
+  #projectProposalView .pj-list tr{padding:10px 0;border-bottom:1px solid var(--lg-line,#e5e0e8)}
+  #projectProposalView .pj-list td{border:0;padding:3px 0;text-align:left!important}
+  #projectProposalView .pj-list td[data-l]::before{content:attr(data-l) ": ";color:var(--lg-muted,#6f6478);font-size:12.5px}
+  #projectProposalView .pj-dock .st{flex-basis:100%}
+  #projectProposalView:has(.pj-dock){padding-bottom:150px!important}
+  #projectProposalView .pj-dock .pj-btn{flex:1 1 auto}
+}
+@media print{#projectProposalView{display:none!important}}
+</style>
+<script id="abcProjectProposalScriptV112">
+(function () {
+  'use strict';
+  if (window.__abcProjectProposalV112) return;
+  window.__abcProjectProposalV112 = true;
+
+  var VIEW = 'projectProposalView';
+  var LIB = [
+    ['https://cdn.jsdelivr.net/npm/pizzip@3.3.0/dist/pizzip.min.js', 'sha384-ee32BT8n82GSJKvwbByiNvRG+cApXO5gx10T6Flu47+if/0WrJO+PTIcrunC/jqC', 'PizZip'],
+    ['https://cdn.jsdelivr.net/npm/docxtemplater@3.71.3/build/docxtemplater.min.js', 'sha384-AbvCuxNzd7jMBDz6V+XzBoulzAvr4XhT4IRJ8OIr9RSO16YlT/bFwE0h38ESBBYA', 'docxtemplater']
+  ];
+  var TEMPLATE_URL = window.__ABC_ON_GITHUB__ ? 'project-template.docx?v=112' : 'https://nsreborn.github.io/abc-smart-forms-plus/project-template.docx?v=112';
+  var LIMIT = 100000;   // เกินนี้ต้องเสนอรองอธิการบดีที่กำกับดูแล
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var str = function (v) { return String(v == null ? '' : v).trim(); };
+  var num = function (v) { var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) ? n : 0; };
+  var money = function (n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function me() { try { return currentUser || {}; } catch (e) { return {}; } }
+  function token() { return me().userV47Token || me().token || ''; }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  function api(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (ok, bad) {
+      var r = google.script.run
+        .withSuccessHandler(function (x) { x && x.success ? ok(x) : bad(Object.assign(new Error((x && x.message) || 'ทำรายการไม่สำเร็จ'), { res: x || {} })); })
+        .withFailureHandler(function (e) { bad(e instanceof Error ? e : new Error(String(e && e.message || e))); });
+      r[fn].apply(r, [token()].concat(args));
+    });
+  }
+
+  /* ---------- วันที่ / ปีงบประมาณ / ตัวอักษรเงิน ---------- */
+  var MONTH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  function thaiDate(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTH[m[2] - 1] + ' ' + (+m[1] + 543) : ''; }
+  function period(d) {
+    var a = thaiDate(d.startDate), b = thaiDate(d.endDate), t = '';
+    if (a && b && a !== b) t = 'วันที่ ' + a + ' ถึงวันที่ ' + b; else if (a || b) t = 'วันที่ ' + (a || b);
+    return [t, str(d.place)].filter(Boolean).join(' ณ ');
+  }
+  function thisFY() { var n = new Date(); return n.getFullYear() + 543 + (n.getMonth() >= 9 ? 1 : 0); }
+  function bahtText(n) {
+    var D = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], P = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+    function rd(s, more) {
+      s = s.replace(/^0+/, ''); if (!s) return '';
+      if (s.length > 6) return rd(s.slice(0, -6), false) + 'ล้าน' + rd(s.slice(-6), true);
+      var o = ''; for (var i = 0; i < s.length; i++) {
+        var d = +s[i], p = s.length - 1 - i; if (!d) continue;
+        if (p === 1) o += (d === 1 ? '' : d === 2 ? 'ยี่' : D[d]) + 'สิบ';
+        else if (p === 0 && d === 1 && (s.length > 1 || more)) o += 'เอ็ด';
+        else o += D[d] + P[p];
+      } return o;
+    }
+    var a = Number(n || 0).toFixed(2).split('.');
+    return (rd(a[0], false) || (+a[1] ? '' : 'ศูนย์')) + (rd(a[0], false) || !+a[1] ? 'บาท' : '') + (+a[1] ? rd(a[1], false) + 'สตางค์' : 'ถ้วน');
+  }
+
+  /* ---------- ข้อมูล 1 โครงการ ---------- */
+  var S = null, META = null, tab = 'MINE', rows = [], dirty = false, busy = false, saveTimer = 0;
+  function newId() {
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return 'PROP-' + Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function blank() {
+    var u = me(), dep = str(u.department), prog = /^สาขา/.test(dep) ? dep : 'สาขาวิชาการบัญชี';
+    return {
+      fiscalYear: String(thisFY()), program: prog, projectName: '', srcFund: false, srcWu: false, srcOther: '', abroad: false,
+      planPeriod: 'พ.ศ. 2566-2570',
+      st: { issue: '', goal: '', strategy: '', measure: '', kpiUni: '', tgtUni: '', kpiUnit: '', tgtUnit: 'KPI = ร้อยละ 95\nOKR = ร้อยละ 95' },
+      wuqaSchool: [{ main: 'S1.3 Functional QA', sub: '' }], wuqaProgram: [{ main: 'P1 การบริหารหลักสูตรตามเกณฑ์ AUN-QA', sub: '' }],
+      ckObj: false, fundObj: '', ckMission: false, mission: '',
+      responsible: [{ text: str(u.name) }], rationale: '',
+      objectives: [{ text: '' }], benefits: [{ text: '' }],
+      activities: [{ when: '', what: '', who: '' }], startDate: '', endDate: '', place: '',
+      target: '', outputs: [{ text: '' }], outcomes: [{ text: '' }],
+      items: [{ desc: '', qty: '', unit: '', times: '', price: '', src: '' }], budgetNote: '',
+      readiness: '', risks: [{ text: '' }], mitigations: [{ text: '' }],
+      proposer: str(u.name), proposerPosition: str(u.position)
+    };
+  }
+  function merge(p) {   // เติมช่องที่ไม่มีในข้อมูลเก่า เพื่อให้เปิดฉบับเก่าได้เสมอ
+    var b = blank(); p = p || {};
+    Object.keys(b).forEach(function (k) {
+      if (p[k] == null) return;
+      if (Array.isArray(b[k])) b[k] = Array.isArray(p[k]) ? p[k].map(function (x) { return Object.assign({}, x); }) : b[k];
+      else if (k === 'st') b.st = Object.assign(b.st, p.st); else b[k] = p[k];
+    });
+    return b;
+  }
+  var ROW = {
+    wuqaSchool: { main: '', sub: '' }, wuqaProgram: { main: '', sub: '' }, activities: { when: '', what: '', who: '' },
+    items: { desc: '', qty: '', unit: '', times: '', price: '', src: '' }
+  };
+  function amountOf(it) { var one = function (v) { return str(v) === '' ? 1 : num(v); }; return Math.round(one(it.qty) * one(it.times) * num(it.price) * 100) / 100; }
+  function total() { return Math.round(S.items.reduce(function (s, x) { return s + amountOf(x); }, 0) * 100) / 100; }
+  function used(it) { return !!(str(it.desc) || num(it.price)); }
+  function sources() {
+    var a = []; if (S.srcFund) a.push('งบกองทุนสำนักวิชาการบัญชีและการเงิน'); if (S.srcWu) a.push('งบ มวล.');
+    if (str(S.srcOther)) a.push(str(S.srcOther)); return a;
+  }
+  function srcOf(it) { var a = sources(); return a.indexOf(it.src) >= 0 ? it.src : (a.length === 1 ? a[0] : ''); }
+  function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, S); }
+  function set(path, v) { var a = path.split('.'), k = a.pop(); a.reduce(function (o, x) { return o[x]; }, S)[k] = v; }
+
+  /* ---------- ร่างในเครื่อง (แยกตามผู้ใช้ ลบเมื่อบันทึกสำเร็จ) ---------- */
+  function draftKey() { return 'abcProposalDraftV112:' + str(me().username).toLowerCase(); }
+  function keepDraft() { if (S && dirty) ls(draftKey(), JSON.stringify({ at: Date.now(), S: S, META: META })); }
+  function readDraft() { try { var d = JSON.parse(ls(draftKey()) || 'null'); return d && d.S && d.META ? d : null; } catch (e) { return null; } }
+  function touched() { dirty = true; status('มีการแก้ไขที่ยังไม่บันทึกเข้าระบบ'); clearTimeout(saveTimer); saveTimer = setTimeout(keepDraft, 500); }
+  function status(t, bad) { var e = $('pjStatus'); if (e) { e.textContent = t; e.style.color = bad ? 'var(--lg-bad,#c0283a)' : ''; } }
+  window.addEventListener('beforeunload', keepDraft);
+
+  /* ---------- หน้าจอ ---------- */
+  var view = document.createElement('div');
+  view.id = VIEW; view.className = 'container mb-5 mt-4 hidden no-print';
+  var anchor = $('projectCoverView'); (anchor ? anchor.parentNode : document.body).insertBefore(view, anchor);
+
+  function f(label, path, o) {
+    o = o || {}; var v = get(path), cls = 'pj-in' + (o.sm ? ' sm' : '');
+    var a = ' class="' + cls + '" data-p="' + path + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.im ? ' inputmode="decimal"' : '') + (label && !o.aria ? '' : ' aria-label="' + esc(o.aria || label) + '"');
+    var c = o.area ? '<textarea' + a + ' rows="' + (o.rows || 4) + '">' + esc(v) + '</textarea>' : '<input type="' + (o.type || 'text') + '"' + a + ' value="' + esc(v) + '">';
+    return o.bare ? c : '<label class="pj-f' + (o.full ? ' pj-full' : '') + '"><span>' + label + (o.hint ? ' <em>' + o.hint + '</em>' : '') + '</span>' + c + '</label>';
+  }
+  function ck(label, path) { return '<label class="pj-ck"><input type="checkbox" data-p="' + path + '"' + (get(path) ? ' checked' : '') + '> ' + label + '</label>'; }
+  var LISTS = {
+    responsible: { pre: '', ph: 'ชื่อ-สกุล (หัวหน้าโครงการ / ผู้ร่วมโครงการ)', add: 'เพิ่มผู้รับผิดชอบ' },
+    objectives: { pre: '7.', ph: 'เพื่อ…', add: 'เพิ่มวัตถุประสงค์' }, benefits: { pre: '8.', ph: 'ประโยชน์ที่ผู้เข้าร่วมหรือหน่วยงานได้รับ', add: 'เพิ่มประโยชน์' },
+    outputs: { pre: '', ph: 'เช่น มีผู้เข้าร่วมไม่น้อยกว่าร้อยละ 80 ของกลุ่มเป้าหมาย', add: 'เพิ่มผลผลิต' }, outcomes: { pre: '', ph: 'เช่น ความพึงพอใจเฉลี่ยไม่น้อยกว่า 4.00 จาก 5.00', add: 'เพิ่มผลลัพธ์' },
+    risks: { pre: '', ph: 'สิ่งที่อาจทำให้โครงการไม่เป็นไปตามแผน', add: 'เพิ่มความเสี่ยง' }, mitigations: { pre: '', ph: 'วิธีป้องกันหรือแก้ไข', add: 'เพิ่มแนวทาง' },
+    wuqaSchool: { add: 'เพิ่มเกณฑ์' }, wuqaProgram: { add: 'เพิ่มเกณฑ์' }, activities: { add: 'เพิ่มกิจกรรม' }, items: { add: 'เพิ่มรายการงบ' }
+  };
+  function rowHtml(name, i) {
+    var p = name + '.' + i + '.', L = LISTS[name], n = i + 1, body, cls = '';
+    var b = function (key, ph, aria, o) { return f('', p + key, Object.assign({ bare: true, ph: ph, aria: aria + ' แถวที่ ' + n }, o || {})); };
+    if (name === 'wuqaSchool' || name === 'wuqaProgram') { cls = 'b-two'; body = b('main', 'เกณฑ์หลัก', 'เกณฑ์หลัก') + b('sub', 'เกณฑ์ย่อย', 'เกณฑ์ย่อย', { area: 1, rows: 1, sm: 1 }); }
+    else if (name === 'activities') { cls = 'b-act'; body = b('when', 'วัน/เวลา', 'วัน/เวลา') + b('what', 'กิจกรรม', 'กิจกรรม', { area: 1, rows: 1, sm: 1 }) + b('who', 'สถานที่/ผู้รับผิดชอบ', 'สถานที่หรือผู้รับผิดชอบ'); }
+    else if (name === 'items') {
+      cls = 'b-bud'; var it = S.items[i], sr = sources(), cur = srcOf(it);
+      body = b('desc', 'เช่น ค่าอาหารว่างและเครื่องดื่ม', 'รายการ') + b('qty', 'จำนวน', 'จำนวน', { im: 1 }) + b('unit', 'หน่วย', 'หน่วย') + b('times', 'ครั้ง/มื้อ', 'จำนวนครั้งหรือมื้อ', { im: 1 }) + b('price', 'ราคา/หน่วย', 'ราคาต่อหน่วย', { im: 1 }) +
+        '<select class="pj-in" data-p="' + p + 'src" aria-label="แหล่งงบ แถวที่ ' + n + '"><option value="">' + (sr.length ? 'เลือกแหล่งงบ' : 'ยังไม่เลือกแหล่งงบ') + '</option>' + sr.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
+        '<div class="amt" data-amt="' + i + '">' + money(amountOf(it)) + '</div>';
+    } else body = b('text', L.ph, L.add.replace('เพิ่ม', ''), { area: 1, rows: 1, sm: 1 });
+    return '<div class="pj-item"><span class="no">' + (L.pre || '') + n + '</span><div class="body ' + cls + '">' + body + '</div><button type="button" class="pj-btn x bad" data-del="' + name + '.' + i + '" aria-label="ลบแถวที่ ' + n + '">✕</button></div>';
+  }
+  function listHtml(name) { return S[name].map(function (_, i) { return rowHtml(name, i); }).join('') + '<button type="button" class="pj-btn sm" data-add="' + name + '">＋ ' + LISTS[name].add + '</button>'; }
+  function box(name) { return '<div data-list="' + name + '">' + listHtml(name) + '</div>'; }
+  function drawList(name) { var e = view.querySelector('[data-list="' + name + '"]'); if (e) e.innerHTML = listHtml(name); }
+  function card(id, title, html, sub) { return '<section class="pj-card" id="' + id + '"><h3>' + title + '</h3>' + (sub ? '<p class="pj-sub" style="margin:-6px 0 12px">' + sub + '</p>' : '') + html + '</section>'; }
+
+  var NAV = [['pj-a', 'ข้อมูลหลัก'], ['pj-b', 'ความสอดคล้อง'], ['pj-c', 'เนื้อหา'], ['pj-d', 'กิจกรรม'], ['pj-e', 'ตัวชี้วัด'], ['pj-f', 'งบประมาณ'], ['pj-g', 'ความเสี่ยง'], ['pj-h', 'ตรวจ']];
+  function drawEditor() {
+    var ai = function (k, t) { return '<button type="button" class="pj-btn sm" data-ai="' + k + '">✨ ' + t + '</button>'; };
+    view.innerHTML =
+      '<div class="pj-row pj-between" style="margin-bottom:14px"><div><h2>' + (META.revision ? 'แก้ไขโครงการ' : 'เขียนโครงการใหม่') + '</h2>' +
+      '<p class="pj-sub">กรอกตามแบบเสนอโครงการ 15 ข้อ ร่างจะเก็บไว้ในเครื่องนี้จนกว่าจะบันทึก</p></div><button type="button" class="pj-btn" data-act="back">← รายการโครงการ</button></div>' +
+      (META.note ? '<div class="pj-note">' + esc(META.note) + '</div>' : '') +
+      '<nav class="pj-nav" aria-label="ส่วนของแบบฟอร์ม">' + NAV.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
+      card('pj-a', '1. ข้อมูลหลัก', '<div class="pj-grid">' + f('ชื่อโครงการ', 'projectName', { full: 1 }) + f('ปีงบประมาณ (พ.ศ.)', 'fiscalYear', { im: 1 }) + f('สาขาวิชา/หน่วยงาน', 'program') +
+        '<div class="pj-full"><div class="pj-row"><b style="font-size:13px;font-weight:500">แหล่งงบ</b>' + ck('งบกองทุนสำนักวิชาฯ', 'srcFund') + ck('งบ มวล.', 'srcWu') + '</div></div>' +
+        f('แหล่งงบอื่น', 'srcOther', { hint: '(ถ้ามี) จะแสดงในข้อ 12' }) + '<div style="align-self:end">' + ck('มีการเดินทางไปต่างประเทศ', 'abroad') + '</div></div>') +
+      card('pj-b', '2–4. ความสอดคล้อง', '<div class="pj-grid">' + f('แผนยุทธศาสตร์ระยะ 5 ปี', 'planPeriod', { full: 1 }) +
+        f('ประเด็นยุทธศาสตร์', 'st.issue', { area: 1, rows: 2 }) + f('เป้าประสงค์เชิงยุทธศาสตร์', 'st.goal', { area: 1, rows: 2 }) + f('กลยุทธ์ที่', 'st.strategy', { area: 1, rows: 2 }) + f('มาตรการที่', 'st.measure', { area: 1, rows: 2 }) +
+        f('ตัวชี้วัดระดับมหาวิทยาลัย', 'st.kpiUni', { area: 1, rows: 2 }) + f('ค่าเป้าหมาย (มหาวิทยาลัย)', 'st.tgtUni', { area: 1, rows: 2 }) + f('ตัวชี้วัดระดับหน่วยงาน', 'st.kpiUnit', { area: 1, rows: 2 }) + f('ค่าเป้าหมาย (หน่วยงาน)', 'st.tgtUnit', { area: 1, rows: 2 }) + '</div>' +
+        '<h3 style="margin-top:20px">3.1 WUQA ระดับสำนักวิชา</h3>' + box('wuqaSchool') + '<h3 style="margin-top:20px">3.2 WUQA ระดับหลักสูตร</h3>' + box('wuqaProgram') +
+        '<h3 style="margin-top:20px">4. วัตถุประสงค์กองทุน/ภารกิจสำนักวิชา</h3><div class="pj-grid"><div>' + ck('วัตถุประสงค์กองทุนสำนักวิชาข้อที่', 'ckObj') + f('', 'fundObj', { bare: 1, aria: 'วัตถุประสงค์กองทุนข้อที่' }) + '</div><div>' + ck('ภารกิจสำนักวิชา', 'ckMission') + f('', 'mission', { bare: 1, aria: 'ภารกิจสำนักวิชา' }) + '</div></div>') +
+      card('pj-c', '5–8. เนื้อหาโครงการ', '<h3>5. ผู้รับผิดชอบโครงการ</h3>' + box('responsible') +
+        '<div class="pj-row pj-between" style="margin-top:20px"><h3>6. หลักการและเหตุผล</h3><div class="pj-row">' + ai('draft', 'คัดลอกคำสั่งให้ AI ร่าง') + '</div></div>' + f('', 'rationale', { bare: 1, area: 1, rows: 9, aria: 'หลักการและเหตุผล', ph: 'ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่ใน Word' }) +
+        '<h3 style="margin-top:20px">7. วัตถุประสงค์ของโครงการ</h3>' + box('objectives') + '<h3 style="margin-top:20px">8. ประโยชน์ที่คาดว่าจะได้รับ</h3>' + box('benefits')) +
+      card('pj-d', '9–10. กิจกรรมและระยะเวลา', '<h3>9. กิจกรรมหลักและกำหนดการ</h3>' + box('activities') + '<h3 style="margin-top:20px">10. ระยะเวลาดำเนินโครงการ</h3><div class="pj-grid">' + f('วันเริ่ม', 'startDate', { type: 'date' }) + f('วันสิ้นสุด', 'endDate', { type: 'date' }) + f('สถานที่', 'place', { full: 1 }) + '</div><p class="pj-sub" id="pjPeriod"></p>') +
+      card('pj-e', '11. ผลสัมฤทธิ์และตัวชี้วัด', f('กลุ่มเป้าหมาย', 'target', { ph: 'เช่น นักศึกษาชั้นปีที่ 3 จำนวน 130 คน' }) + '<h3 style="margin-top:20px">ผลผลิต</h3>' + box('outputs') + '<h3 style="margin-top:20px">ผลลัพธ์</h3>' + box('outcomes')) +
+      card('pj-f', '12. งบประมาณ', '<div class="pj-budhead b-bud"><span>รายการ</span><span>จำนวน</span><span>หน่วย</span><span>ครั้ง/มื้อ</span><span>ราคา/หน่วย</span><span>แหล่งงบ</span><span style="text-align:right">รวม (บาท)</span></div>' + box('items') +
+        '<div class="pj-total"><div id="pjSrcSum" class="pj-sub"></div><b id="pjTotal"></b></div><div id="pjRoute" class="pj-note" style="margin:12px 0"></div>' + f('หมายเหตุงบประมาณ', 'budgetNote', { hint: '(ถ้ามี) เช่น ขอถัวเฉลี่ยทุกรายการ' }), 'ช่อง "จำนวน" หรือ "ครั้ง/มื้อ" ที่เว้นว่างจะนับเป็น 1') +
+      card('pj-g', '13–15. ความพร้อม ความเสี่ยง ผู้เสนอ', f('13. ความพร้อมของโครงการ', 'readiness', { area: 1, rows: 3 }) + '<h3 style="margin-top:20px">14. ความเสี่ยง</h3>' + box('risks') + '<h3 style="margin-top:20px">แนวทางลดความเสี่ยง</h3>' + box('mitigations') +
+        '<h3 style="margin-top:20px">15. ผู้เสนอโครงการ</h3><div class="pj-grid">' + f('ชื่อ-สกุล', 'proposer') + f('ตำแหน่ง', 'proposerPosition', { area: 1, rows: 1, sm: 1 }) + '</div>') +
+      card('pj-h', 'ตรวจก่อนดาวน์โหลด', '<div id="pjChecks"></div><div class="pj-row" style="margin-top:14px">' + ai('review', 'คัดลอกคำสั่งให้ AI ตรวจความสอดคล้อง') + '</div>' +
+        '<p class="pj-sub">ปุ่ม AI คัดลอกคำสั่งไปวางใน Claude, Gemini หรือ ChatGPT เอง คำสั่งไม่รวมช่องชื่อผู้รับผิดชอบ ผู้เสนอ และช่องสถานที่/ผู้รับผิดชอบ แต่ถ้าพิมพ์ชื่อคนไว้ในเนื้อหา ควรลบก่อนส่ง</p>' +
+        '<div class="pj-row" style="margin-top:14px">' + '<label class="pj-ck"><input type="checkbox" id="pjShared"' + (META.visibility === 'SHARED' ? ' checked' : '') + '> แชร์เป็นต้นแบบให้ผู้ใช้ทุกคนในระบบเปิดดูและคัดลอกได้</label>' +
+        '<label class="pj-ck"><input type="checkbox" id="pjFinal"' + (META.status === 'FINAL' ? ' checked' : '') + '> ทำเสร็จแล้ว (ฉบับสมบูรณ์)</label></div>') +
+      '<div class="pj-dock"><div class="st" id="pjStatus" role="status"></div><button type="button" class="pj-btn" data-act="check">ตรวจ</button><button type="button" class="pj-btn" data-act="word">⬇ ดาวน์โหลด Word</button><button type="button" class="pj-btn pri" data-act="save">บันทึก</button></div>';
+    refresh(); status(dirty ? 'มีการแก้ไขที่ยังไม่บันทึกเข้าระบบ' : META.revision ? 'บันทึกแล้ว' : 'ยังไม่ได้บันทึก');
+  }
+  function sums() { var m = {}; S.items.forEach(function (x) { if (!used(x)) return; var k = srcOf(x) || 'ยังไม่ระบุแหล่งงบ'; m[k] = (m[k] || 0) + amountOf(x); }); return m; }
+  function refresh() {
+    if (!S || !$('pjTotal')) return;
+    var t = total(), m = sums();
+    view.querySelectorAll('[data-amt]').forEach(function (e) { e.textContent = money(amountOf(S.items[+e.dataset.amt])); });
+    $('pjTotal').textContent = money(t) + ' บาท';
+    $('pjSrcSum').innerHTML = Object.keys(m).map(function (k) { return esc(k) + ' ' + money(m[k]) + ' บาท'; }).join('<br>');
+    $('pjRoute').textContent = S.abroad ? 'มีการเดินทางไปต่างประเทศ: ต้องเสนออธิการบดีอนุมัติ' : t > LIMIT ? 'วงเงินเกิน 100,000 บาท: ต้องเสนอรองอธิการบดีที่กำกับดูแลอนุมัติ' : 'วงเงินไม่เกิน 100,000 บาท: หัวหน้าหน่วยงาน (คณบดี) อนุมัติได้';
+    $('pjPeriod').textContent = period(S) ? 'ใน Word: ' + period(S) : '';
+    drawChecks();
+  }
+
+  /* ---------- ตรวจด้วยกฎ (ไม่ใช้ AI) ---------- */
+  var REQ = [['projectName', 'ชื่อโครงการ'], ['st.issue', 'ประเด็นยุทธศาสตร์'], ['st.strategy', 'กลยุทธ์'], ['responsible', 'ผู้รับผิดชอบโครงการ'], ['rationale', 'หลักการและเหตุผล'], ['objectives', 'วัตถุประสงค์'], ['benefits', 'ประโยชน์ที่คาดว่าจะได้รับ'], ['activities', 'กิจกรรม'], ['startDate', 'วันเริ่ม'], ['endDate', 'วันสิ้นสุด'], ['target', 'กลุ่มเป้าหมาย'], ['outputs', 'ผลผลิต'], ['outcomes', 'ผลลัพธ์'], ['readiness', 'ความพร้อมของโครงการ'], ['risks', 'ความเสี่ยง'], ['mitigations', 'แนวทางลดความเสี่ยง'], ['proposer', 'ผู้เสนอโครงการ']];
+  function filled(v) { return Array.isArray(v) ? v.some(function (x) { return str(x.text) || str(x.what); }) : !!str(v); }
+  function checks() {
+    var out = [], add = function (k, t, p) { out.push({ k: k, t: t, p: p }); };
+    REQ.forEach(function (r) { if (!filled(get(r[0]))) add('err', 'ยังไม่ได้กรอก' + r[1], Array.isArray(get(r[0])) ? r[0] + '.0.' + (r[0] === 'activities' ? 'what' : 'text') : r[0]); });
+    var fy = num(S.fiscalYear);
+    if (!(fy >= 2560 && fy <= 2700)) add('err', 'ปีงบประมาณต้องเป็น พ.ศ. 4 หลัก', 'fiscalYear');
+    if (S.startDate && S.endDate && S.endDate < S.startDate) add('err', 'วันสิ้นสุดมาก่อนวันเริ่ม', 'endDate');
+    var a = (fy - 544) + '-10-01', z = (fy - 543) + '-09-30';
+    [['startDate', 'วันเริ่ม'], ['endDate', 'วันสิ้นสุด']].forEach(function (d) { var v = S[d[0]]; if (v && (v < a || v > z)) add('warn', d[1] + 'อยู่นอกปีงบประมาณ ' + fy + ' (1 ต.ค. ' + (fy - 1) + ' – 30 ก.ย. ' + fy + ')', d[0]); });
+    if (!sources().length) add('err', 'ยังไม่ได้เลือกแหล่งงบ', 'srcFund');
+    if (S.ckObj && !str(S.fundObj)) add('err', 'เลือกวัตถุประสงค์กองทุนแล้ว แต่ยังไม่ระบุข้อ', 'fundObj');
+    if (!S.ckObj && !S.ckMission) add('warn', 'ข้อ 4 ยังไม่ได้เลือกวัตถุประสงค์กองทุนหรือภารกิจ', 'ckObj');
+    if (!S.items.some(used)) add('err', 'ยังไม่มีรายการงบประมาณ', 'items.0.desc');
+    S.items.forEach(function (x, i) {
+      if (!used(x)) return; var n = ' รายการงบแถวที่ ' + (i + 1);
+      if (!str(x.desc)) add('err', 'ไม่มีชื่อ' + n, 'items.' + i + '.desc');
+      ['qty', 'times', 'price'].forEach(function (k) { var v = str(x[k]).replace(/[,\s]/g, ''); if (v && !(Number(v) >= 0)) add('err', 'ตัวเลขไม่ถูกต้อง' + n, 'items.' + i + '.' + k); });
+      if (!amountOf(x)) add('err', 'ยอดเงินเป็น 0' + n, 'items.' + i + '.price');
+      if (sources().length && !srcOf(x)) add('err', 'ยังไม่เลือกแหล่งงบ' + n, 'items.' + i + '.src');
+    });
+    var m = sums(); sources().forEach(function (s) { if (S.items.some(used) && !m[s]) add('warn', 'เลือก "' + s + '" แล้ว แต่ไม่มีรายการที่ใช้งบนี้', 'items.0.src'); });
+    if (META.copiedFrom) {
+      var old = String(META.copiedYear || fy - 1), re = new RegExp(old + '|' + (+old - 543));
+      if (+old !== fy) view.querySelectorAll('[data-p]').forEach(function (e) { if (e.type !== 'checkbox' && e.dataset.p !== 'planPeriod' && re.test(e.value)) add('warn', 'ยังมีปีเดิม (' + old + '): “' + str(e.value).slice(0, 40) + '…”', e.dataset.p); });
+    }
+    return out;
+  }
+  function drawChecks() {
+    var c = checks(), e = $('pjChecks'); if (!e) return;
+    e.innerHTML = c.length ? '<ul class="pj-chk">' + c.map(function (x) { return '<li><button type="button" class="' + x.k + '" data-go="' + x.p + '">' + esc(x.t) + '</button></li>'; }).join('') + '</ul>' : '<div class="pj-note" style="margin:0">ข้อมูลครบ พร้อมดาวน์โหลด</div>';
+  }
+  function go(path) {
+    var e = view.querySelector('[data-p="' + path + '"]'); if (!e) return;
+    e.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    e.classList.add('pj-miss'); setTimeout(function () { e.focus({ preventScroll: true }); }, 300);
+  }
+
+  /* ---------- Word ---------- */
+  function lines(t) { return str(t).split(/\n+/).map(str).filter(Boolean).map(function (x) { return { text: x }; }); }
+  function wordData() {
+    var N = function (name, pre) { var end = pre ? '' : ')'; return S[name].filter(function (x) { return str(x.text); }).map(function (x, i) { return { no: pre + (i + 1) + end, text: str(x.text) }; }); };
+    var t = total(), m = sums(), st = S.st;
+    var W = function (k) { var a = S[k].filter(function (x) { return str(x.main) || str(x.sub); }); return a.length ? a : [{ main: '', sub: '' }]; };
+    return {
+      fiscalYear: str(S.fiscalYear), program: str(S.program), projectName: str(S.projectName), planPeriod: str(S.planPeriod), ckFund: !!S.srcFund, ckWu: !!S.srcWu,
+      st_issue: str(st.issue), st_goal: str(st.goal), st_strategy: str(st.strategy), st_measure: str(st.measure), st_kpiUni: str(st.kpiUni) || '-', st_tgtUni: str(st.tgtUni) || '-', st_kpiUnit: str(st.kpiUnit) || '-', st_tgtUnit: str(st.tgtUnit) || '-',
+      wuqaSchool: W('wuqaSchool'), wuqaProgram: W('wuqaProgram'), ckObj: !!S.ckObj, fundObj: str(S.fundObj), ckMission: !!S.ckMission, mission: str(S.mission),
+      responsible: N('responsible', '').map(function (x, i, a) { return { text: (a.length > 1 ? x.no + ' ' : '') + x.text }; }), rationale: lines(S.rationale), objectives: N('objectives', '7.'), benefits: N('benefits', '8.'),
+      activities: S.activities.filter(function (x) { return str(x.what) || str(x.when) || str(x.who); }), period: period(S), target: str(S.target), outputs: N('outputs', ''), outcomes: N('outcomes', ''),
+      total: money(t), totalText: bahtText(t), sources: Object.keys(m).map(function (k) { return { name: k, amount: money(m[k]) }; }),
+      items: S.items.filter(used).map(function (x) {
+        var q = str(x.qty) || (str(x.unit) || str(x.times) ? '1' : '');
+        return { desc: str(x.desc), qty: q + (str(x.unit) ? ' ' + str(x.unit) : '') + (str(x.times) ? ' x\u00a0' + str(x.times) : ''), price: money(num(x.price)), amount: money(amountOf(x)) };
+      }),
+      hasNote: !!str(S.budgetNote), budgetNote: str(S.budgetNote), readiness: lines(S.readiness), risks: N('risks', ''), mitigations: N('mitigations', ''), proposer: str(S.proposer), proposerPosition: str(S.proposerPosition)
+    };
+  }
+  function loadLib(x) {
+    return window[x[2]] ? Promise.resolve() : new Promise(function (ok, bad) {
+      var s = document.createElement('script'); s.src = x[0]; s.integrity = x[1]; s.crossOrigin = 'anonymous';
+      s.onload = function () { ok(); }; s.onerror = function () { s.remove(); bad(new Error('โหลดตัวสร้าง Word ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่')); }; document.head.appendChild(s);
+    });
+  }
+  var tplCache = null;
+  function buildWord() {
+    return loadLib(LIB[0]).then(function () { return loadLib(LIB[1]); }).then(function () {
+      return tplCache || fetch(TEMPLATE_URL).then(function (r) { if (!r.ok) throw new Error('ไม่พบไฟล์ project-template.docx บนเว็บ (HTTP ' + r.status + ')'); return r.arrayBuffer(); }).then(function (b) { return (tplCache = b); });
+    }).then(function (buf) {
+      var doc;
+      try { doc = new window.docxtemplater(new window.PizZip(buf), { paragraphLoop: true, linebreaks: true, nullGetter: function () { return ''; } }); doc.render(wordData()); }
+      catch (e) { var L = e.properties && e.properties.errors; throw new Error('เทมเพลต Word มีตัวแปรไม่ถูกต้อง: ' + (L && L.length ? L[0].properties.explanation || L[0].message : e.message)); }
+      var zip = doc.getZip(); Object.keys(zip.files).forEach(function (k) { if (zip.files[k].dir) delete zip.files[k]; });   // Word บนคลาวด์ไม่รับไฟล์ที่มีรายการโฟลเดอร์
+      return zip.generate({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    });
+  }
+  window.abcBuildProposalWordV112 = buildWord;
+  function download(btn) {
+    var bad = checks().filter(function (x) { return x.k === 'err'; });
+    if (bad.length && !confirm('ยังมี ' + bad.length + ' จุดที่ต้องแก้ เช่น ' + bad[0].t + '\n\nดาวน์โหลดเป็นฉบับร่างเลยหรือไม่?')) { go(bad[0].p); return; }
+    btn.disabled = true; status('กำลังสร้างไฟล์ Word…');
+    buildWord().then(function (b) {
+      var a = document.createElement('a'), u = URL.createObjectURL(b);
+      a.href = u; a.download = ('โครงการ ' + (str(S.projectName) || 'ร่าง') + ' ' + S.fiscalYear).replace(/[\\\/:*?"<>|\n\r]+/g, ' ').slice(0, 120) + '.docx';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      status('สร้างไฟล์ Word แล้ว' + (dirty ? ' (ข้อมูลยังไม่ได้บันทึกเข้าระบบ)' : ''));
+    }).catch(function (e) { status(e.message, true); }).then(function () { btn.disabled = false; });
+  }
+
+  /* ---------- คำสั่งให้ AI (คัดลอกเท่านั้น) ---------- */
+  function prompt_(kind) {
+    var L = function (n) { return S[n].map(function (x) { return str(x.text); }).filter(Boolean).map(function (x) { return '- ' + x; }).join('\n') || '- (ยังไม่ได้กรอก)'; };
+    var info = 'ชื่อโครงการ: ' + str(S.projectName) + '\nปีงบประมาณ: ' + S.fiscalYear + '\nกลุ่มเป้าหมาย: ' + (str(S.target) || '-') + '\nประเด็นยุทธศาสตร์: ' + (str(S.st.issue) || '-') + '\nกลยุทธ์: ' + (str(S.st.strategy) || '-') +
+      '\nวัตถุประสงค์:\n' + L('objectives') + '\nกิจกรรม:\n' + (S.activities.map(function (x) { return str(x.what); }).filter(Boolean).map(function (x) { return '- ' + x; }).join('\n') || '- (ยังไม่ได้กรอก)');
+    if (kind === 'draft') return 'ช่วยร่าง "หลักการและเหตุผล" ของโครงการในมหาวิทยาลัย เป็นภาษาราชการ 3 ย่อหน้า ได้แก่ ความสำคัญของปัญหา ความจำเป็นของโครงการ และสิ่งที่โครงการจะทำ\n' +
+      'ข้อกำหนด: ใช้เฉพาะข้อมูลที่ให้ ห้ามแต่งสถิติ ชื่อหน่วยงาน หรือแหล่งอ้างอิง ถ้าต้องมีข้อมูลสนับสนุนให้เขียน [ใส่ข้อมูลอ้างอิง] ตอบเฉพาะเนื้อหา ไม่ต้องมีหัวข้อ\n\n' + info + (str(S.rationale) ? '\n\nประเด็นหรือร่างที่มีอยู่:\n' + str(S.rationale) : '');
+    return 'ช่วยตรวจแบบเสนอโครงการนี้ บอกเฉพาะจุดที่ควรแก้ เรียงตามความสำคัญ พร้อมข้อความที่แนะนำ โดยดูว่า (1) วัตถุประสงค์แต่ละข้อมีกิจกรรมและตัวชี้วัดรองรับหรือไม่ (2) ตัวชี้วัดวัดผลได้จริงหรือไม่ (3) งบประมาณสอดคล้องกับกิจกรรมหรือไม่ (4) คำผิดและภาษาราชการ ห้ามแต่งข้อมูลเพิ่ม\n\n' + info +
+      '\nหลักการและเหตุผล:\n' + (str(S.rationale) || '-') + '\nประโยชน์ที่คาดว่าจะได้รับ:\n' + L('benefits') + '\nผลผลิต:\n' + L('outputs') + '\nผลลัพธ์:\n' + L('outcomes') +
+      '\nงบประมาณ:\n' + S.items.filter(used).map(function (x) { return '- ' + str(x.desc) + ' ' + money(amountOf(x)) + ' บาท'; }).join('\n') + '\nรวม ' + money(total()) + ' บาท\nความเสี่ยง:\n' + L('risks') + '\nแนวทางลดความเสี่ยง:\n' + L('mitigations');
+  }
+  function copyAI(kind) {
+    var t = prompt_(kind), ok = function () { status('คัดลอกคำสั่งแล้ว นำไปวางในแชต AI ที่ใช้ได้เลย'); };
+    var old = function () { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} a.remove(); r ? ok() : status('คัดลอกไม่สำเร็จ เบราว์เซอร์ไม่อนุญาต', true); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+  }
+
+  /* ---------- บันทึก / เปิด / คัดลอก / ลบ ---------- */
+  function save(btn, force) {
+    if (busy) return; if (!str(S.projectName)) { status('กรุณาระบุชื่อโครงการก่อนบันทึก', true); go('projectName'); return; }
+    busy = true; btn.disabled = true; status('กำลังบันทึก…'); keepDraft();
+    var s0 = S, meta0 = META, snap = JSON.stringify(S);
+    META.visibility = $('pjShared').checked ? 'SHARED' : 'PRIVATE'; META.status = $('pjFinal').checked ? 'FINAL' : 'DRAFT';
+    api('saveProjectProposalV112', { id: META.id, revision: META.revision, force: !!force, status: META.status, visibility: META.visibility, copiedFrom: META.copiedFrom || '', payload: S }).then(function (r) {
+      meta0.revision = r.revision; if (S !== s0) return;
+      dirty = JSON.stringify(S) !== snap; if (dirty) { keepDraft(); status('บันทึกแล้ว แต่มีการแก้ไขใหม่ระหว่างบันทึก'); }
+      else { clearTimeout(saveTimer); ls(draftKey(), null); status('บันทึกแล้ว ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'); }
+    }).catch(function (e) {
+      if (S !== s0) return;
+      if (e.res && e.res.conflict) {
+        busy = false;
+        if (confirm('โครงการนี้มีฉบับที่บันทึกใหม่กว่า (อาจเปิดไว้อีกหน้าต่าง หรือครั้งก่อนบันทึกสำเร็จแต่เครือข่ายหลุด)\n\nบันทึกทับด้วยฉบับที่เห็นอยู่นี้หรือไม่?')) save(btn, true); else status('ยังไม่ได้บันทึก: มีฉบับใหม่กว่าในระบบ', true);
+      } else status('บันทึกไม่สำเร็จ: ' + e.message + ' (ร่างยังอยู่ในเครื่องนี้)', true);
+    }).then(function () { busy = false; btn.disabled = false; });
+  }
+  function edit(s, m, d) { S = s; META = m; dirty = !!d; drawEditor(); window.scrollTo(0, 0); }
+  function okToLeave() {
+    var d = readDraft();
+    return !d || confirm('มีร่าง "' + (str(d.S.projectName) || 'ยังไม่มีชื่อ') + '" ที่ยังไม่บันทึกค้างอยู่ในเครื่องนี้ ถ้าทำต่อ ร่างนี้จะถูกแทนที่เมื่อเริ่มแก้ไข\n\nทำต่อหรือไม่?');
+  }
+  function create() { if (okToLeave()) edit(blank(), { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE' }); }
+  function open(id, copy, btn) {
+    if (!okToLeave()) return; btn.disabled = true;
+    api('getProjectProposalV112', id).then(function (r) {
+      var p = merge(r.payload);
+      if (!copy) { edit(p, { id: r.id, revision: r.revision, status: r.status, visibility: r.visibility }); return; }
+      var from = str(p.fiscalYear), u = me(); p.fiscalYear = String(Math.max(thisFY(), num(from) + (r.mine ? 1 : 0))); p.startDate = p.endDate = '';
+      p.activities.forEach(function (x) { x.when = ''; }); p.proposer = str(u.name); p.proposerPosition = str(u.position);
+      edit(p, { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE', copiedFrom: r.id, copiedYear: from, note: 'คัดลอกจากโครงการปีงบประมาณ ' + from + ' ล้างวันที่ให้แล้ว กรุณาตรวจปีงบประมาณ ผู้รับผิดชอบ และราคา' }, true); keepDraft();
+    }).catch(function (e) { alert(e.message); }).then(function () { btn.disabled = false; });
+  }
+  function remove(id, btn) {
+    var r = rows.filter(function (x) { return x.id === id; })[0]; if (!r || !confirm('ลบโครงการ "' + r.projectName + '" ใช่หรือไม่?')) return;
+    btn.disabled = true; api('deleteProjectProposalV112', id).then(load, function (e) { btn.disabled = false; alert(e.message); });
+  }
+
+  /* ---------- รายการย้อนหลัง ---------- */
+  function drawList0() {
+    var d = readDraft();
+    view.innerHTML = '<div class="pj-row pj-between" style="margin-bottom:14px"><div><h2>เขียนโครงการ</h2><p class="pj-sub">กรอกครั้งเดียว ได้ Word ตามแบบเสนอโครงการ และคัดลอกไปใช้ปีถัดไปได้</p></div><button type="button" class="pj-btn pri" data-act="new">＋ เขียนโครงการใหม่</button></div>' +
+      (d ? '<div class="pj-note pj-row pj-between"><span>มีร่างที่ยังไม่บันทึก: <b>' + esc(str(d.S.projectName) || 'ยังไม่มีชื่อ') + '</b> (' + new Date(d.at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }) + ')</span><span class="pj-row"><button type="button" class="pj-btn sm" data-act="resume">ทำต่อ</button><button type="button" class="pj-btn sm bad" data-act="drop">ทิ้งร่าง</button></span></div>' : '') +
+      '<section class="pj-card"><div class="pj-row" style="margin-bottom:12px"><select class="pj-in" id="pjTab" style="width:auto" aria-label="ชุดรายการ"><option value="MINE">โครงการของฉัน</option><option value="SHARED">ต้นแบบที่แชร์ไว้</option></select>' +
+      '<select class="pj-in" id="pjFY" style="width:auto" aria-label="ปีงบประมาณ"><option value="">ทุกปีงบประมาณ</option></select><input class="pj-in" id="pjQ" style="flex:1 1 200px;width:auto" placeholder="ค้นหาชื่อโครงการหรือผู้เขียน" aria-label="ค้นหา"></div><div id="pjRows"></div></section>';
+    $('pjTab').value = tab;
+  }
+  function load() {
+    S = META = null; dirty = false; drawList0(); $('pjRows').innerHTML = '<div class="pj-empty">กำลังโหลด…</div>'; var t0 = tab;
+    api('listProjectProposalsV112', tab).then(function (r) {
+      if (S || t0 !== tab || !$('pjRows')) return; rows = r.rows || [];
+      var ys = rows.map(function (x) { return x.fiscalYear; }).filter(function (y, i, a) { return y && a.indexOf(y) === i; }).sort().reverse();
+      $('pjFY').innerHTML = '<option value="">ทุกปีงบประมาณ</option>' + ys.map(function (y) { return '<option>' + y + '</option>'; }).join(''); drawRows();
+    }).catch(function (e) { if ($('pjRows') && !S) $('pjRows').innerHTML = '<div class="pj-empty">โหลดรายการไม่สำเร็จ: ' + esc(e.message) + '<br><button type="button" class="pj-btn sm" data-act="reload" style="margin-top:10px">ลองใหม่</button></div>'; });
+  }
+  function drawRows() {
+    var q = str($('pjQ').value).toLowerCase(), y = $('pjFY').value;
+    var a = rows.filter(function (r) { return (!y || String(r.fiscalYear) === y) && (!q || (r.projectName + ' ' + r.ownerName).toLowerCase().indexOf(q) >= 0); });
+    $('pjRows').innerHTML = a.length ? '<table class="pj-list"><thead><tr><th>โครงการ</th><th>ปีงบ</th><th class="num">งบประมาณ (บาท)</th><th>แก้ไขล่าสุด</th><th></th></tr></thead><tbody>' + a.map(function (r) {
+      return '<tr><td><b style="font-weight:500">' + esc(r.projectName) + '</b><small>' + (r.status === 'FINAL' ? 'ฉบับสมบูรณ์' : 'ฉบับร่าง') + (r.visibility === 'SHARED' ? ' · แชร์เป็นต้นแบบ' : '') + (r.mine ? '' : ' · โดย ' + esc(r.ownerName)) + '</small></td><td data-l="ปีงบ">' + r.fiscalYear + '</td><td class="num" data-l="งบประมาณ">' + money(r.total) + '</td><td data-l="แก้ไขล่าสุด">' + esc(r.updatedAt) + '</td><td><div class="pj-row" style="justify-content:flex-end">' +
+        (r.mine ? '<button type="button" class="pj-btn sm" data-open="' + esc(r.id) + '">เปิด</button>' : '') + '<button type="button" class="pj-btn sm" data-copy="' + esc(r.id) + '">คัดลอกเป็นโครงการใหม่</button>' + (r.mine ? '<button type="button" class="pj-btn sm bad" data-rm="' + esc(r.id) + '">ลบ</button>' : '') + '</div></td></tr>';
+    }).join('') + '</tbody></table>' : '<div class="pj-empty">' + (rows.length ? 'ไม่พบโครงการที่ตรงกับคำค้น' : tab === 'MINE' ? 'ยังไม่มีโครงการที่บันทึกไว้ กด “เขียนโครงการใหม่” เพื่อเริ่ม' : 'ยังไม่มีใครแชร์ต้นแบบ') + '</div>';
+  }
+
+  /* ---------- เหตุการณ์ ---------- */
+  function onInput(e) {
+    var t = e.target; if (t.id === 'pjQ') { drawRows(); return; }
+    if (!S) return; if (t.id === 'pjShared' || t.id === 'pjFinal') { dirty = true; status('มีการแก้ไขที่ยังไม่บันทึกเข้าระบบ'); return; }
+    var p = t.dataset && t.dataset.p; if (!p) return;
+    set(p, t.type === 'checkbox' ? t.checked : t.value); t.classList.remove('pj-miss');
+    if (/^src(Fund|Wu|Other)$/.test(p)) drawList('items'); touched(); refresh();
+  }
+  view.addEventListener('input', onInput);
+  view.addEventListener('change', function (e) { if (e.target.id === 'pjTab') { tab = e.target.value; load(); } else if (e.target.id === 'pjFY') drawRows(); });
+  view.addEventListener('click', function (e) {
+    var a = e.target.closest('.pj-nav a'); if (a) { e.preventDefault(); $(a.getAttribute('href').slice(1)).scrollIntoView({ block: 'start' }); return; }
+    var b = e.target.closest('button'); if (!b || !view.contains(b)) return; var d = b.dataset;
+    if (d.add) { S[d.add].push(Object.assign({}, ROW[d.add] || { text: '' })); drawList(d.add); touched(); refresh(); var x = view.querySelector('[data-p^="' + d.add + '.' + (S[d.add].length - 1) + '."]'); if (x) x.focus(); }
+    else if (d.del) { var k = d.del.split('.'); S[k[0]].splice(+k[1], 1); if (!S[k[0]].length) S[k[0]].push(Object.assign({}, ROW[k[0]] || { text: '' })); drawList(k[0]); touched(); refresh(); }
+    else if (d.go) go(d.go); else if (d.ai) copyAI(d.ai);
+    else if (d.open) open(d.open, false, b); else if (d.copy) open(d.copy, true, b); else if (d.rm) remove(d.rm, b);
+    else if (d.act === 'new') create(); else if (d.act === 'reload') load(); else if (d.act === 'save') save(b); else if (d.act === 'word') download(b);
+    else if (d.act === 'check') { var c = checks(); if (c.length) $('pj-h').scrollIntoView({ block: 'start' }); status(c.length ? 'พบ ' + c.length + ' จุด กดรายการเพื่อไปยังช่องนั้น' : 'ข้อมูลครบ พร้อมดาวน์โหลด'); }
+    else if (d.act === 'back') { keepDraft(); load(); }
+    else if (d.act === 'resume') { var r = readDraft(); if (r) edit(merge(r.S), r.META, true); }
+    else if (d.act === 'drop') { if (confirm('ทิ้งร่างที่ยังไม่บันทึกใช่หรือไม่?')) { ls(draftKey(), null); load(); } }
+  });
+
+  /* ---------- เมนู + สลับหน้า ---------- */
+  function openModule() { switchTab(VIEW); if (typeof closeAppSidebarMobile === 'function') closeAppSidebarMobile(); if (!S) load(); }
+  window.openProjectProposalV112 = openModule;
+  if (typeof switchTab === 'function') {
+    var prevSwitch = switchTab;
+    switchTab = function (v) {
+      if (v !== VIEW) view.classList.add('hidden');
+      if (v === 'loginView') { keepDraft(); clearTimeout(saveTimer); S = META = null; rows = []; dirty = false; tab = 'MINE'; view.innerHTML = ''; }   // ออกจากระบบ: ไม่ทิ้งข้อมูลไว้บนจอ
+      return prevSwitch.apply(this, arguments);
+    };
+  }
+  if (typeof openBudgetLedgerV70 === 'function') { var prevBL = openBudgetLedgerV70; openBudgetLedgerV70 = function () { view.classList.add('hidden'); return prevBL.apply(this, arguments); }; }
+  var first = document.querySelector('#appSidebar .app-sidebar-nav .app-sidebar-section-label');
+  if (first) {
+    var lab = document.createElement('div'); lab.className = 'app-sidebar-section-label'; lab.textContent = 'โครงการ';
+    var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'app-sidebar-item'; mb.setAttribute('data-view', VIEW);
+    mb.innerHTML = '<span class="app-sidebar-icon">📝</span><span class="app-sidebar-label">เขียนโครงการ</span>'; mb.addEventListener('click', openModule);
+    first.parentNode.insertBefore(lab, first); first.parentNode.insertBefore(mb, first);
+  }
+  var row = document.querySelector('#homeMenuView .row');
+  if (row) {
+    var col = document.createElement('div'); col.className = 'col-md-5'; col.setAttribute('data-aur-g', 'prj');
+    col.innerHTML = '<button type="button" class="btn btn-outline-primary w-100 py-4 fw-bold fs-5 shadow-sm rounded-4 aur-tile"><span class="aur-ti g-sup" aria-hidden="true">📝</span><span class="aur-tt">เขียนโครงการ</span><span class="aur-td">กรอกแบบเสนอโครงการ ดาวน์โหลด Word และเรียกดูย้อนหลัง</span><span class="aur-tf"><span>โครงการ</span><span class="aur-go" aria-hidden="true">→</span></span></button>';
+    col.firstChild.addEventListener('click', openModule); row.insertBefore(col, row.firstChild);
+    var flt = $('aurFilter'), all = flt && flt.querySelector('[data-f="all"]');
+    if (all) { var fb = document.createElement('button'); fb.type = 'button'; fb.dataset.f = 'prj'; fb.textContent = 'โครงการ'; all.insertAdjacentElement('afterend', fb); }
+  }
+  console.log('[PROJECT PROPOSAL V112] พร้อมใช้งาน');
+})();
+</script>
+<!-- ========================= END PROJECT PROPOSAL V112 ========================= -->
 
 </body>
 
