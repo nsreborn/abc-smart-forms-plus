@@ -12980,10 +12980,7 @@ function renderRegisterDepartmentsV47() {
             )
           );
         })
-        .userEnhancementAuthenticateV47(
-          u,
-          p
-        );
+        [window.__byMail130 ? 'loginByEmailV130' : 'userEnhancementAuthenticateV47'](u, p);
     }
 
     function register() {
@@ -37254,6 +37251,77 @@ var n = 0, tm = setInterval(function () { build(); if ($('say129') || ++n > 60) 
 })();
 </script>
 <!-- ========================= END SAY BOX V129 ========================= -->
+<!-- ========================= FORGOT PASSWORD V130 ========================= -->
+<style id="abcResetV130">
+html[data-lg-theme] #f130mail{display:block;width:100%;min-height:50px;border:1px solid #a3195b;border-radius:6px;background:#fff;color:#a3195b;font-weight:500;font-size:16px;margin:0 0 12px}
+html.bk[data-lg-theme] body #loginView #f130link{display:block;width:100%!important;max-width:420px!important;text-align:right!important;margin:-6px auto 14px!important;border:0;background:none;color:#a3195b;font-size:15px;font-weight:500;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+#d130{border:0;border-radius:18px;padding:0;width:min(460px,calc(100vw - 24px));color:#22141d;background:#fff;box-shadow:0 30px 90px rgba(40,10,40,.35)}
+#d130::backdrop{background:rgba(35,15,30,.5)}
+#d130 form{padding:24px;display:grid;gap:14px;margin:0}
+#d130 h2{font-size:21px;font-weight:600;margin:0;padding-right:40px;line-height:1.45}
+#d130 p{font-size:15px;line-height:1.65;margin:0;color:#5d4d59}
+#d130 label{display:grid;gap:6px;font-size:15px;font-weight:500}
+html[data-lg-theme] #d130 input{width:100%;min-height:50px;border:1px solid #cdb9c6!important;border-radius:10px;padding:10px 14px;font-size:17px!important;background:#fff!important;color:#22141d!important}
+html[data-lg-theme] #d130 input[name=code]{font-size:24px!important;letter-spacing:.3em;text-align:center}
+html[data-lg-theme] #d130 .ok{min-height:50px;border:0;border-radius:10px;background:#b3154f!important;color:#fff!important;font-weight:600;font-size:16px}
+#d130 .ok:disabled{opacity:.6}
+html[data-lg-theme] #d130 .ln{border:0;background:none;color:#a3195b;font-size:14.5px;padding:6px;text-decoration:underline}
+html[data-lg-theme] #d130 .cx{position:absolute;right:14px;top:16px;width:40px;height:40px;border:0;border-radius:50%;background:#f7f0f5;color:#22141d;font-size:20px;line-height:1}
+#d130 .er{color:#a3162f;font-size:14.5px;min-height:0}#d130 .er:empty{display:none}
+.e130{border:1px solid #e2d2dd;border-radius:14px;background:#fff;padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}
+html body #homeMenuView .e130{max-width:1200px!important;width:calc(100% - 32px)!important;margin:22px auto 0!important;box-sizing:border-box}
+.e130 b{font-weight:600;display:block}.e130 span{color:#5d4d59;font-size:14.5px}
+html[data-lg-theme] .e130 button{border:1px solid #a3195b;background:#fff;color:#a3195b;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:500}
+</style>
+<script id="abcResetScriptV130">
+(function () {
+  'use strict'; if (window.__r130) return; window.__r130 = 1;
+  var $ = function (i) { return document.getElementById(i); }, d;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+  function api(f) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { var r = google.script.run.withSuccessHandler(function (x) { x && x.success ? ok(x) : no(new Error(x && x.message || 'ทำรายการไม่สำเร็จ')); }).withFailureHandler(function (e) { no(new Error(String(e && e.message || e).replace(/^(Exception|Error):\s*/, ''))); }); r[f].apply(r, a); }); }
+  function tok() { try { return currentUser.userV47Token || ''; } catch (e) { return ''; } }
+  function weak(p, u) { return p.length < 8 ? 'ต้องมีอย่างน้อย 8 ตัว' : !/[A-Za-z]/.test(p) ? 'เพิ่มตัวอักษรอังกฤษ' : !/\d/.test(p) ? 'เพิ่มตัวเลข' : !/[^A-Za-z0-9\s]/.test(p) ? 'เพิ่มอักขระพิเศษ เช่น ! @ #' : /\s/.test(p) ? 'ห้ามมีช่องว่าง' : u.length > 2 && p.toLowerCase().indexOf(u.toLowerCase()) >= 0 ? 'ต้องไม่มีชื่อผู้ใช้อยู่ในรหัส' : ''; }
+  // step: {t หัวข้อ, p คำอธิบาย, f [[ชื่อ,ป้าย,ชนิด,autocomplete]], b ปุ่ม, go(ค่า), more [[ข้อความ,ฟังก์ชัน]]}
+  function step(s) {
+    if (!d) { d = el('dialog'); d.id = 'd130'; d.setAttribute('aria-labelledby', 'h130'); document.body.appendChild(d); }
+    d.textContent = ''; var f = el('form'), h = el('h2', '', s.t), x = el('button', 'cx', '×'), er = el('div', 'er'), ok = el('button', 'ok', s.b), inp = {};
+    f.noValidate = true; h.id = 'h130'; x.setAttribute('aria-label', 'ปิด'); x.onclick = function () { d.close(); }; er.setAttribute('role', 'alert'); ok.type = 'submit'; f.append(h, x); if (s.p) f.append(el('p', '', s.p));
+    (s.f || []).forEach(function (q) { var l = el('label', '', q[1]), i = el('input'); i.name = q[0]; i.type = q[2]; i.autocomplete = q[3]; i.value = q[4] || ''; if (q[0] === 'code') { i.inputMode = 'numeric'; i.maxLength = 6; } inp[q[0]] = i; l.append(i); f.append(l); });
+    f.append(er, ok); (s.more || []).forEach(function (m) { var b = el('button', 'ln', m[0]); b.onclick = function () { m[1](er, b); }; f.append(b); });
+    f.onsubmit = function (e) { e.preventDefault(); var v = {}; Object.keys(inp).forEach(function (k) { v[k] = k === 'pw' || k === 'pw2' ? inp[k].value : inp[k].value.trim(); }); er.textContent = ''; var m = s.ck && s.ck(v); if (m) { er.textContent = m; return; } ok.disabled = true; ok.textContent = 'รอสักครู่'; Promise.resolve(s.go(v)).catch(function (z) { er.textContent = z.message; }).then(function () { ok.disabled = false; ok.textContent = s.b; }); };
+    d.append(f); if (!d.open) d.showModal(); var q = f.querySelector('input'); (q || ok).focus();
+  }
+  function again(run) { return ['ส่งรหัสอีกครั้ง', function (er, b) { b.disabled = true; run().then(function () { er.textContent = 'ส่งรหัสใหม่แล้ว ใช้รหัสล่าสุดเท่านั้น'; }, function (e) { er.textContent = e.message; }); setTimeout(function () { b.disabled = false; }, 60000); }]; }
+  var six = function (v) { return /^\d{6}$/.test(v.code) ? '' : 'ใส่รหัส 6 หลักจากอีเมล'; };
+  function forgot() {
+    step({ t: 'ลืมรหัสผ่าน', p: 'เราจะส่งรหัส 6 หลักไปยังอีเมลมหาวิทยาลัยของบัญชีนี้', f: [['u', 'ชื่อผู้ใช้ หรืออีเมล @wu.ac.th', 'text', 'username', $('logUser').value.trim()]], b: 'ส่งรหัสไปอีเมล', ck: function (v) { return v.u ? '' : 'กรอกชื่อผู้ใช้'; }, go: function (v) { return api('requestResetV130', v.u).then(function () { code(v.u); }); } });
+  }
+  function mail() {
+    step({ t: 'เข้าระบบด้วยอีเมล', p: 'ไม่ต้องใช้ Username หรือรหัสผ่าน เราจะส่งรหัส 6 หลักไปที่อีเมล', f: [['m', 'อีเมล หรือเฉพาะส่วนหน้า @ เช่น nattawat.suw', 'text', 'email', $('logUser').value.trim()]], b: 'ส่งรหัส', ck: function (v) { if (v.m && v.m.indexOf('@') < 0) v.m += '@wu.ac.th'; return /^[\w.+-]+@wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
+      go: function (v) { return api('requestLoginV130', v.m).then(function () { step({ t: 'ใส่รหัสจากอีเมล', p: 'ถ้า ' + v.m + ' ผูกกับบัญชีไว้ รหัสจะถึงภายในไม่กี่นาที ดูในจดหมายขยะด้วย', f: [['code', 'รหัส 6 หลัก', 'text', 'one-time-code']], b: 'เข้าสู่ระบบ', ck: six, go: function (c) { d.close(); $('logUser').value = v.m; $('logPass').value = c.code; window.__byMail130 = true; try { login(); } finally { window.__byMail130 = false; $('logPass').value = ''; $('logUser').value = ''; } }, more: [again(function () { return api('requestLoginV130', v.m); })] }); }); } });
+  }
+  function code(u) {
+    step({ t: 'ตั้งรหัสผ่านใหม่', p: 'ถ้าบัญชีนี้ผูกอีเมลไว้ รหัสจะถึงภายในไม่กี่นาที ดูในจดหมายขยะด้วย ถ้าไม่ได้รับแสดงว่ายังไม่เคยผูกอีเมล ต้องให้ผู้ดูแลระบบช่วยครั้งแรก', f: [['code', 'รหัส 6 หลักจากอีเมล', 'text', 'one-time-code'], ['pw', 'รหัสผ่านใหม่ (8 ตัวขึ้นไป มีอักษร ตัวเลข และอักขระพิเศษ)', 'password', 'new-password'], ['pw2', 'พิมพ์รหัสผ่านใหม่อีกครั้ง', 'password', 'new-password']], b: 'เปลี่ยนรหัสผ่าน',
+      ck: function (v) { return six(v) || weak(v.pw, u) || (v.pw === v.pw2 ? '' : 'รหัสผ่านสองช่องไม่ตรงกัน'); },
+      go: function (v) { return api('resetPasswordV130', u, v.code, v.pw, v.pw2).then(function () { $('logUser').value = u; $('logPass').value = ''; step({ t: 'เปลี่ยนรหัสผ่านแล้ว', p: 'เข้าสู่ระบบด้วยรหัสผ่านใหม่ได้เลย', b: 'ไปเข้าสู่ระบบ', go: function () { d.close(); $('logPass').focus(); } }); }); }, more: [again(function () { return api('requestResetV130', u); })] });
+  }
+  function bind(now) {
+    step({ t: 'ผูกอีเมลไว้กู้รหัสผ่าน', p: 'ถ้าลืมรหัสผ่าน จะตั้งใหม่เองได้โดยไม่ต้องติดต่อผู้ดูแลระบบ', f: [['m', 'อีเมลมหาวิทยาลัย (ลงท้ายด้วย @wu.ac.th)', 'email', 'email', now]], b: 'ส่งรหัสยืนยัน', ck: function (v) { return /^[\w.+-]+@wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
+      go: function (v) { return api('sendEmailCodeV130', tok(), v.m).then(function () { step({ t: 'ยืนยันอีเมล', p: 'ส่งรหัสไปที่ ' + v.m + ' แล้ว', f: [['code', 'รหัส 6 หลักจากอีเมล', 'text', 'one-time-code']], b: 'ยืนยัน', ck: six, go: function (c) { return api('confirmEmailV130', tok(), c.code).then(function (r) { d.close(); paint(r.email); }); }, more: [again(function () { return api('sendEmailCodeV130', tok(), v.m); })] }); }); } });
+  }
+  function paint(m) {
+    ['homeMenuView', 'profileSettingsView'].forEach(function (id) {
+      var v = $(id); if (!v) return; var b = v.querySelector('.e130'); if (b) b.remove(); if (id === 'homeMenuView' && m) return;
+      b = el('div', 'e130 no-print'); b.id = id === 'homeMenuView' ? 'e130h' : 'e130'; var t = el('div'), k = el('button', '', m ? 'เปลี่ยนอีเมล' : 'ผูกอีเมล'); t.append(el('b', '', m ? 'อีเมลกู้รหัสผ่าน' : 'ยังไม่ได้ผูกอีเมลกู้รหัสผ่าน'), el('span', '', m || 'ผูกไว้ครั้งเดียว ใช้เข้าระบบแทน Username และตั้งรหัสผ่านใหม่เองได้')); k.onclick = function () { bind(m); }; b.append(t, k);
+      var at = id === 'homeMenuView' ? $('bkQuick') : $('profilePasswordSectionV48'); if (!at) return; if (id === 'homeMenuView') at.after(b); else at.parentNode.insertBefore(b, at);
+    });
+  }
+  var who = ''; setInterval(function () { var t = tok(); if (t === who) return; who = t; document.querySelectorAll('.e130').forEach(function (x) { x.remove(); }); if (t) api('getMyEmailV130', t).then(function (r) { if (t === who) paint(r.email); }, function () {}); }, 1000);
+  function start() { var g = $('logPass'), b; if (!g || $('f130link')) return; g = g.closest('.input-group') || g; b = el('button', '', 'ลืมรหัสผ่าน'); b.id = 'f130link'; b.onclick = forgot; g.after(b); var lb = $('loginButton'), k = el('button', '', 'เข้าด้วยอีเมล @wu.ac.th'); k.id = 'f130mail'; k.onclick = mail; if (lb) lb.after(k); }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
+</script>
+<!-- ========================= END FORGOT PASSWORD V130 ========================= -->
 </body>
 
 </html>
