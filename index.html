@@ -13297,7 +13297,7 @@ function renderRegisterDepartmentsV47() {
         }
         
         cachedHistoryData.forEach((item, index) => {
-          let btn = `<button class="btn btn-sm btn-outline-secondary" onclick="editRecord(${index})">✏️ แก้ไข</button>`;
+          let btn = `<button class="btn btn-sm btn-outline-secondary" onclick="editRecord(${index})">✏️ แก้ไข</button><button class="btn btn-sm btn-outline-secondary v126-del" onclick="deleteRecordV126(${index})">ลบ</button>`;
           if(item.status !== 'รอดำเนินการ') btn = '-';
           
           tbody.innerHTML += `
@@ -36072,7 +36072,7 @@ if(typeof buildFundPrintV35==='function'){
     say(A.value ? '' : 'เลือกงบประมาณ แล้วระบบจะเติมรหัสให้ แก้ไขเองได้ทุกช่อง');
   }
   function build(s) {
-    seg = s; B.textContent = ''; A.textContent = ''; list.textContent = '';
+    seg = window.__seg121 = s; B.textContent = ''; A.textContent = ''; list.textContent = '';
     B.add(new Option('ไม่ระบุ / กรอกเอง', '')); s.costCenters.forEach(function (x) { B.add(new Option(x.name + ' — ' + x.code, x.code)); });
     A.add(new Option('กรุณาเลือก', '')); s.activities.forEach(function (x) { A.add(new Option(x.name + ' — ' + x.code, x.code)); });
     A.add(new Option('งบสหกิจศึกษา (กรอกเอง)', 'coop')); A.add(new Option('อื่น ๆ (กรอกเอง)', 'manual'));
@@ -36762,6 +36762,95 @@ say(); show();
 })();
 </script>
 <!-- ========================= END KOR1 CARDS V124 ========================= -->
+<!-- V125: ใช้เฉพาะสาขาวิชา/หน่วยงาน (ไม่มีหลักสูตร) และ Admin เลือกสาขาจากรายการมาตรฐาน -->
+<style id="abcDeptStyleV125">.v125-off{display:none!important}</style>
+<script id="abcDeptV125">
+(function () {
+'use strict';
+var $ = function (i) { return document.getElementById(i); };
+['regProgramV47', 'profileProgramV47'].forEach(function (i) { var s = $(i), c = s && s.closest('[class*="col-"]'); if (!s) return; s.innerHTML = '<option value=""></option>'; s.value = ''; if (c) c.classList.add('v125-off'); });
+window.loadRegisterProgramsV47 = window.loadProfileProgramsV47 = function () {};
+var old = $('adminEditDepartmentV40'); if (!old) return;
+var s = document.createElement('select'), D = ['สาขาวิชาการบัญชี', 'สาขาวิชาการเงิน', 'สาขาวิชาเศรษฐศาสตร์', 'หลักสูตรบัณฑิตศึกษา (สาขาบริหารธุรกิจเพื่อความยั่งยืน)', 'สำนักงานคณบดี'];
+s.className = 'form-select'; s.add(new Option('กรุณาเลือก', '')); D.forEach(function (x) { s.add(new Option(x, x)); }); old.replaceWith(s); s.id = 'adminEditDepartmentV40';
+})();
+</script>
+<!-- V126: ใบพิมพ์ กง.1 ไม่มีเส้นในตาราง + เลขที่ อว บรรทัดเดียว · ช่องชื่อว่างเป็นเส้นยาว · ปุ่มพิมพ์ในแถบล่าง · ลบรายการในประวัติ -->
+<style id="abcStyleV126">
+#historyView .v126-del{color:#b02121;border-color:#d9a3a3;margin-left:6px}
+@media(max-width:640px){#aurK1Dock{flex-wrap:wrap}#aurK1Dock .aur-btn{flex:1 1 30%}}
+</style>
+<script id="abcScriptV126">
+(function () {
+'use strict';
+var $ = function (i) { return document.getElementById(i); };
+function css(e, o) { Object.keys(o).forEach(function (k) { e.style.setProperty(k, o[k], 'important'); }); }
+function wrap(name, fix) {
+var old = window[name]; if (typeof old !== 'function') return;
+window[name] = function () { var h = old.apply(this, arguments); try { var t = document.createElement('template'); t.innerHTML = h; fix(t.content); var d = document.createElement('div'); d.append(t.content); return d.innerHTML; } catch (e) { console.warn('[V126]', e); return h; } };
+}
+wrap('buildDashboardPrintV35', function (r) {
+r.querySelectorAll('table .print-dotted-v35,table .print-static-value-v35,#totalText').forEach(function (e) { css(e, { 'border-bottom': '0', 'text-decoration': 'none' }); });
+var no = r.querySelector('.position-absolute.start-0'), v = no && no.querySelector('.print-static-value-v35');
+if (v) { css(no, { 'white-space': 'nowrap' }); css(v, { 'white-space': 'nowrap', width: 'auto', 'min-width': '32mm', 'max-width': 'none', display: 'inline-block' }); }
+});
+function names(r) {
+r.querySelectorAll('.receiptv8-name,.certv8-name').forEach(function (e) {
+if (!/^\(\s*\)$/.test(e.textContent.trim())) return;
+var s = document.createElement('span'); css(s, { display: 'inline-block', width: '62mm', 'max-width': '85%', 'min-height': '1.2em', 'border-bottom': '1px dotted #000', 'vertical-align': 'bottom' }); s.innerHTML = '&nbsp;'; e.textContent = '('; e.append(s, ')');
+});
+}
+wrap('buildReceiptMasterV8', names); wrap('buildCertMasterV8', names);
+var pv = $('aurK1Preview');
+if (pv) { var b = document.createElement('button'); b.type = 'button'; b.id = 'v126Print'; b.className = 'aur-btn soft'; b.textContent = 'พิมพ์'; pv.after(b);
+b.addEventListener('click', function () { enterPreview(); var n = 0, t = setInterval(function () { if (document.body.classList.contains('in-preview')) { clearInterval(t); setTimeout(function () { var p = document.querySelector('#previewControls .btn-primary'); if (p) p.click(); }, 500); } else if (++n > 40) clearInterval(t); }, 250); }); }
+window.deleteRecordV126 = function (i) {
+var x = cachedHistoryData[i]; if (!x) return;
+if (!confirm('ลบรายการนี้ออกจากประวัติใช่ไหม\n\n' + (x.projectDetails || 'ไม่ได้ระบุรายละเอียด') + '\n' + (parseFloat(x.totalAmount) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 }) + ' บาท')) return;
+document.querySelectorAll('#historyView .v126-del').forEach(function (q) { q.disabled = true; });
+google.script.run.withSuccessHandler(function () { var r = $('bkRecent'); if (r) { r.textContent = ''; r.classList.remove('show'); } loadHistory(); }).withFailureHandler(function (e) { alert('ลบรายการไม่สำเร็จ: ' + (e && e.message || e)); loadHistory(); }).deleteMyRequestV126(currentUser.userV47Token || '', x.rowId);
+};
+})();
+</script>
+<!-- V127: รายงานนอกพื้นที่ เลือกงบประมาณและสาขา แล้วเติมรหัส Segment ให้ -->
+<style>@media screen{.travel-module-view .sg121{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.sg121 select{appearance:auto!important}}</style>
+<script id="abcTravelSegV127">
+(function () {
+'use strict';
+var $ = function (i) { return document.getElementById(i); };
+['ts', 'tg'].forEach(function (p) {
+var ba = $(p + 'BusinessArea'), row = ba && ba.closest('.col-xl-6').parentElement; if (!row) return;
+var F = { c: p + 'CostCenter', f: p + 'Fund', a: p + 'FunctionalArea', i: p + 'CommitmentItem' }, filled = {}, built = null;
+var bar = document.createElement('div'); bar.className = 'sg121 no-print'; bar.hidden = true;
+bar.innerHTML = '<label>งบประมาณที่ใช้เบิก<select class="form-select"></select></label><label>สาขา / หน่วยงาน (Cost Center)<select class="form-select"></select></label><p aria-live="polite"></p>';
+row.before(bar); var A = bar.querySelectorAll('select')[0], B = bar.querySelectorAll('select')[1], note = bar.querySelector('p');
+$(F.f).setAttribute('list', 'sg121Funds');
+function find(a, c) { return a.find(function (x) { return x.code === c; }); }
+function set(k, v) { var e = $(F[k]); e.value = v; filled[k] = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }
+function guess() { var d = ''; try { d = currentUser.department || ''; } catch (e) {} var h = d && built.costCenters.find(function (x) { return d.indexOf(x.name) >= 0; }); B.value = h ? h.code : ''; }
+function say(t) { note.textContent = t; }
+var HINT = 'เลือกงบประมาณ แล้วระบบจะเติมรหัสให้ แก้ไขเองได้ทุกช่อง';
+function apply() {
+var x = find(built.activities, A.value);
+if (!x) { Object.keys(F).forEach(function (k) { if (filled[k] && $(F[k]).value === filled[k]) set(k, ''); }); filled = {}; say(A.value ? 'กรอกรหัสด้านล่างเองได้เลย' : HINT); return; }
+if (x.costCenter) B.value = x.costCenter;
+set('c', B.value); set('f', built.fund); set('a', x.code); set('i', built.commitmentItem);
+say((B.value ? '' : 'ยังไม่ได้เลือกสาขา  ') + 'รหัสปีงบประมาณ ' + built.year + '  Business Area และ Business Place กรอกเอง');
+}
+A.addEventListener('change', function () { if (!built) return; apply(); if (A.value === 'coop' || A.value === 'manual') ba.focus(); });
+B.addEventListener('change', function () { if (!built) return; var x = find(built.activities, A.value); if (x && x.costCenter && x.costCenter !== B.value) A.value = ''; if (find(built.activities, A.value)) apply(); else set('c', B.value); });
+setInterval(function () {
+var s = window.__seg121, on = document.body.classList.contains('app-shell-ready');
+if (!on || !s) { if (!on) { bar.hidden = true; built = null; } return; }
+if (built !== s) {
+built = s; A.textContent = ''; B.textContent = ''; A.add(new Option('กรุณาเลือก', '')); s.activities.forEach(function (x) { A.add(new Option(x.name + ' — ' + x.code, x.code)); }); A.add(new Option('งบสหกิจศึกษา (กรอกเอง)', 'coop')); A.add(new Option('อื่น ๆ (กรอกเอง)', 'manual'));
+B.add(new Option('ไม่ระบุ / กรอกเอง', '')); s.costCenters.forEach(function (x) { B.add(new Option(x.name + ' — ' + x.code, x.code)); }); guess(); say(HINT); bar.hidden = false; return;
+}
+if (row.offsetParent && find(s.activities, A.value) && Object.keys(F).every(function (k) { return !$(F[k]).value; })) { A.value = ''; filled = {}; guess(); say(HINT); }
+}, 500);
+});
+})();
+</script>
 </body>
 
 </html>
