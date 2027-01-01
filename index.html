@@ -11298,8 +11298,8 @@ body.a4-pagination-active #a4PaginationRoot{display:block!important;width:100%;m
                 <select id="adminEditBudgetProgramV61" class="form-select">
                   <option value="สาขาวิชาการบัญชี">สาขาวิชาการบัญชี — หลักสูตรบัญชี</option>
                   <option value="สาขาวิชาเศรษฐศาสตร์">สาขาวิชาเศรษฐศาสตร์ — หลักสูตรเศรษฐศาสตร์</option>
-                  <option value="สาขาวิชาบริหารธุรกิจ">สาขาวิชาบริหารธุรกิจ — การจัดการธุรกิจการเงินยุคดิจิทัล</option>
-                  <option value="บัณฑิตศึกษา">บัณฑิตศึกษา</option>
+                  <option value="สาขาวิชาบริหารธุรกิจ">สาขาวิชาการเงิน</option>
+                  <option value="บัณฑิตศึกษา">หลักสูตรบัณฑิตศึกษา (สาขาบริหารธุรกิจเพื่อความยั่งยืน)</option>
                   
                   <option value="สำนักงานคณบดี">สำนักงานคณบดี</option>
                 </select>
@@ -12557,9 +12557,9 @@ body.a4-pagination-active #a4PaginationRoot{display:block!important;width:100%;m
         },
         {
           key:'สาขาวิชาบริหารธุรกิจ',
-          th:'สาขาวิชาบริหารธุรกิจ',
-          en:'Business Administration',
-          match:/สาขาวิชาบริหารธุรกิจ|การจัดการธุรกิจการเงินยุคดิจิทัล|ธุรกิจการเงิน|Bus&Fin|DFM/i
+          th:'สาขาวิชาการเงิน',
+          en:'Finance',
+          match:/สาขาวิชาการเงิน|สาขาวิชาบริหารธุรกิจ|การจัดการธุรกิจการเงินยุคดิจิทัล|ธุรกิจการเงิน|Bus&Fin|DFM/i
         },
         {
           key:'สาขาวิชาเศรษฐศาสตร์',
@@ -12569,7 +12569,7 @@ body.a4-pagination-active #a4PaginationRoot{display:block!important;width:100%;m
         },
         {
           key:'บัณฑิตศึกษา',
-          th:'บัณฑิตศึกษา',
+          th:'หลักสูตรบัณฑิตศึกษา (สาขาบริหารธุรกิจเพื่อความยั่งยืน)',
           en:'Graduate Studies',
           match:/บัณฑิตศึกษา|หลักสูตรบัณฑิตศึกษา|GRAD|MBA|PHD/i
         }
@@ -12615,7 +12615,7 @@ body.a4-pagination-active #a4PaginationRoot{display:block!important;width:100%;m
       const rules = [
         ['สำนักงานคณบดี', /สำนักงานคณบดี|สํานักงานคณบดี|DEAN/i],
         ['สาขาวิชาการบัญชี', /สาขาวิชาการบัญชี|หลักสูตรบัญชี|บัญชี|ACT/i],
-        ['สาขาวิชาบริหารธุรกิจ', /สาขาวิชาบริหารธุรกิจ|การจัดการธุรกิจการเงินยุคดิจิทัล|ธุรกิจการเงิน|Bus&Fin|DFM/i],
+        ['สาขาวิชาบริหารธุรกิจ', /สาขาวิชาการเงิน|สาขาวิชาบริหารธุรกิจ|การจัดการธุรกิจการเงินยุคดิจิทัล|ธุรกิจการเงิน|Bus&Fin|DFM/i],
         ['สาขาวิชาเศรษฐศาสตร์', /สาขาวิชาเศรษฐศาสตร์|หลักสูตรเศรษฐศาสตร์|เศรษฐศาสตร์|ECON/i],
         ['บัณฑิตศึกษา', /บัณฑิตศึกษา|หลักสูตรบัณฑิตศึกษา|GRAD|MBA|PHD/i]
       ];
@@ -13254,6 +13254,7 @@ function renderRegisterDepartmentsV47() {
       const data = {
         rowId: document.getElementById('currentRowId').value,
         username: currentUser.username,
+        token: currentUser.userV47Token || '',
         docNum: document.getElementById('reqDocNum').value,
         name: document.getElementById('reqName').value,
         position: document.getElementById('reqPosition').value,
@@ -13309,7 +13310,10 @@ function renderRegisterDepartmentsV47() {
             </tr>
           `;
         });
-      }).getUserHistory(currentUser.username);
+      }).withFailureHandler(err => {
+        document.getElementById('historyTableBody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">โหลดประวัติไม่สำเร็จ</td></tr>';
+        alert('โหลดประวัติไม่สำเร็จ: ' + (err?.message || err));
+      }).getUserHistory(currentUser.username, currentUser.userV47Token || '');
     }
 
     function editRecord(index) {
@@ -14669,6 +14673,7 @@ function renderRegisterDepartmentsV47() {
       const data = {
         id: document.getElementById('currentProjectCoverId').value,
         username: currentUser.username || '',
+        token: currentUser.userV47Token || '',
         projectName,
         totalAmount: document.getElementById('projectCoverTotal').textContent.replace(/,/g, ''),
         p7Amount: document.getElementById('projectCoverP7Total').textContent.replace(/,/g, ''),
@@ -14762,7 +14767,7 @@ function renderRegisterDepartmentsV47() {
           tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">โหลดข้อมูลไม่สำเร็จ</td></tr>';
           alert('เกิดข้อผิดพลาดในการเรียกข้อมูลย้อนหลัง: ' + err.message);
         })
-        .getProjectCoverHistory(currentUser.username || '');
+        .getProjectCoverHistory(currentUser.username || '', currentUser.userV47Token || '');
     }
 
     function openProjectCoverHistory(index) {
@@ -14827,7 +14832,7 @@ function renderRegisterDepartmentsV47() {
         .withFailureHandler(err => {
           alert('เกิดข้อผิดพลาดในการเปิดข้อมูลย้อนหลัง: ' + err.message);
         })
-        .getProjectCoverById(summary.id, currentUser.username || '');
+        .getProjectCoverById(summary.id, currentUser.username || '', currentUser.userV47Token || '');
     }
 
     function escapeProjectCoverHtml(value) {
@@ -35551,6 +35556,188 @@ if(typeof buildFundPrintV35==='function'){
   };
 })();
 </script>
+
+<!-- ========================= PROXY V116 =========================
+  ทำรายการแทนเจ้าของเรื่อง: ผู้ใช้เพิ่ม/แก้/ลบรายชื่อเองได้ เก็บใน Supabase
+  ต้องมี: ProxyV116.gs + ชื่อฟังก์ชันใน Api.gs
+================================================================== -->
+<style id="abcProxyStyleV116">
+  .px116-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;margin:0 0 14px;border-radius:16px;background:#fff;color:#1f2937;border:1px solid #d9e2ec;box-shadow:0 4px 16px rgba(15,40,80,.06)}
+  .px116-bar label{font-weight:600;margin:0;color:#1f2937}
+  .px116-grid input,.px116-grid select{width:100%}
+  .px116-bar select{flex:1 1 220px;min-height:44px}
+  .px116-bar button{min-height:44px}
+  .px116-note{flex-basis:100%;font-size:.875rem;color:#8a4b00}
+  .px116-note:empty{display:none}
+  .px116-dlg{width:min(640px,calc(100vw - 24px));max-height:90vh;border:0;border-radius:20px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.3);color:#1f2937;background:#fff}
+  .px116-dlg::backdrop{background:rgba(15,23,42,.45)}
+  .px116-row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e7eb}
+  .px116-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+  .px116-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .px116-err{color:#b42318;min-height:1.5em;margin-top:8px}
+  @media print{.px116-bar,.px116-dlg{display:none!important}}
+  body.in-preview .px116-bar{display:none!important}
+</style>
+<script id="abcProxyV116">
+(function () {
+  'use strict';
+  var BRANCHES = ['สาขาวิชาการบัญชี', 'สาขาวิชาการเงิน', 'สาขาวิชาเศรษฐศาสตร์', 'หลักสูตรบัณฑิตศึกษา (สาขาบริหารธุรกิจเพื่อความยั่งยืน)', 'สำนักงานคณบดี'];
+  /* ช่องของแต่ละฟอร์มที่เปลี่ยนตามเจ้าของเรื่อง */
+  var FORMS = {
+    dashboardView: { name: 'reqName', position: 'reqPosition', department: 'reqDept', phone: 'reqPhone', bankAccount: 'reqBank' },
+    fundFormView: { name: 'fundV95Requester' },
+    receiptFormView: { name: 'recName', phone: 'recPhone' },
+    certReceiptFormView: { name: 'certName', position: 'certPosition', department: 'certDept' },
+    travelSoloView: { name: 'tsName', position: 'tsPosition', department: 'tsDepartment' },
+    travelGroupView: { name: 'tgName', position: 'tgPosition', department: 'tgDepartment' }
+  };
+  var items = [], loadedFor = '', bars = {}, dlg, editing = null, activeView = '';
+  function $(id) { return document.getElementById(id); }
+  function me() { try { return currentUser || {}; } catch (e) { return {}; } }
+  function token() { return me().userV47Token || me().token || ''; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function btn(text, cls, fn) { var b = el('button', 'btn ' + cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function api(fn, args, ok, bad) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { bad(e && e.message || String(e)); });
+    r[fn].apply(r, args);
+  }
+  function load(cb) {
+    var tk = token();
+    if (!tk) { items = []; loadedFor = ''; paint(); return; }
+    if (loadedFor === tk) { if (cb) cb(); return; }
+    api('listPayeesV116', [tk], function (r) {
+      if (token() !== tk) return;
+      items = r && r.items || []; loadedFor = tk; paint(); if (cb) cb();
+    }, function (m) { console.warn('[PROXY V116]', m); if (cb) cb(m); });
+  }
+  function person(id) { return id ? items.find(function (x) { return x.id === id; }) : me(); }
+  function fill(view, id) {
+    var p = person(id), f = FORMS[view]; if (!p) return;
+    Object.keys(f).forEach(function (k) {
+      var n = $(f[k]); if (!n) return;
+      var v = p[k] || '';
+      if (n.tagName === 'SELECT' && v && !Array.from(n.options).some(function (o) { return o.value === v; })) n.add(new Option(v, v));
+      n.value = v;   /* เว้นว่างถ้าไม่มีข้อมูล เพื่อไม่ให้บัญชีของคนก่อนหน้าค้างอยู่ */
+      n.dispatchEvent(new Event('input', { bubbles: true }));
+      n.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    sync(view);
+  }
+  /* แสดงตามชื่อที่อยู่ในฟอร์มจริง (รวมตอนเปิดรายการเก่ามาแก้) */
+  function sync(view) {
+    var b = bars[view], n = $(FORMS[view].name); if (!b || !n) return;
+    var name = n.value.trim(), own = String(me().name || '').trim();
+    var hit = items.find(function (x) { return x.name === name; });
+    b.select.querySelectorAll('[data-custom]').forEach(function (o) { o.remove(); });
+    if (!name || name === own) b.select.value = '';
+    else if (hit) b.select.value = hit.id;
+    else { var o = new Option(name + ' (พิมพ์เอง)', '__custom'); o.dataset.custom = '1'; b.select.add(o); b.select.value = '__custom'; }
+    b.note.textContent = name && name !== own ? 'กำลังทำรายการแทน ' + name + ' โดย ' + (own || 'ผู้ใช้งาน') + (FORMS[view].bankAccount ? ' · กรุณาตรวจเลขบัญชีก่อนบันทึก' : '') : '';
+  }
+  function paint() {
+    Object.keys(bars).forEach(function (v) {
+      var s = bars[v].select; s.textContent = '';
+      s.add(new Option('ตัวฉันเอง' + (me().name ? ' — ' + me().name : ''), ''));
+      items.forEach(function (x) { s.add(new Option(x.name + (x.department ? ' — ' + x.department : ''), x.id)); });
+      sync(v);
+    });
+    if (dlg && dlg.open) paintList();
+  }
+  function addBar(view) {
+    var root = $(view); if (!root || !$(FORMS[view].name)) return;
+    var bar = el('div', 'px116-bar no-print'), id = 'px116-' + view;
+    var lab = el('label', '', 'ทำรายการในนามของ'); lab.htmlFor = id;
+    var s = el('select', 'form-select'); s.id = id;
+    var note = el('div', 'px116-note'); note.setAttribute('aria-live', 'polite');
+    s.addEventListener('change', function () { if (s.value !== '__custom') fill(view, s.value); });
+    bar.append(lab, s, btn('เพิ่ม / แก้ไขรายชื่อ', 'btn-outline-primary', function () { openDlg(view); }), note);
+    root.insertBefore(bar, root.firstChild);
+    bars[view] = { select: s, note: note };
+    $(FORMS[view].name).addEventListener('input', function () { sync(view); });
+    new MutationObserver(function () { if (!root.classList.contains('hidden')) { load(); sync(view); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+  /* ---------- หน้าต่างจัดการรายชื่อ ---------- */
+  var F = {};
+  function field(key, text, input) {
+    var w = el('label', 'form-label mb-0', text); input.classList.add('mt-1'); input.maxLength = 150; w.append(input); F[key] = input; return w;
+  }
+  function buildDlg() {
+    dlg = el('dialog', 'px116-dlg no-print'); dlg.setAttribute('aria-label', 'รายชื่อที่ทำรายการแทน');
+    var head = el('div', 'd-flex justify-content-between align-items-center mb-2');
+    head.append(el('h5', 'mb-0 fw-bold', 'รายชื่อที่ทำรายการแทน'), btn('ปิด', 'btn-light', function () { dlg.close(); }));
+    F.list = el('div', 'mb-3');
+    F.title = el('h6', 'fw-bold');
+    var grid = el('div', 'px116-grid'), sel = el('select', 'form-select');
+    sel.add(new Option('กรุณาเลือกสาขา', '')); BRANCHES.forEach(function (b) { sel.add(new Option(b, b)); });
+    function inp(mode) { var i = el('input', 'form-control'); i.type = 'text'; i.autocomplete = 'off'; if (mode) i.inputMode = mode; return i; }
+    grid.append(field('name', 'ชื่อ-สกุล *', inp()), field('position', 'ตำแหน่ง', inp()), field('department', 'สาขา *', sel), field('phone', 'เบอร์ติดต่อ', inp('tel')), field('bankAccount', 'เลขบัญชีธนาคารกรุงไทย', inp('numeric')));
+    F.err = el('div', 'px116-err'); F.err.setAttribute('role', 'alert');
+    F.save = btn('บันทึกและใช้ชื่อนี้', 'btn-primary', save);
+    var foot = el('div', 'd-flex gap-2 flex-wrap'); foot.append(F.save, btn('ล้างช่องกรอก', 'btn-outline-secondary', function () { edit(null); }));
+    dlg.append(head, el('p', 'small text-muted', 'รายชื่อนี้เห็นเฉพาะคุณ ใช้เติมแบบฟอร์มให้อัตโนมัติ'), F.list, F.title, grid, F.err, foot);
+    document.body.append(dlg);
+  }
+  function edit(x) {
+    editing = x; F.err.textContent = ''; F.title.textContent = x ? 'แก้ไข: ' + x.name : 'เพิ่มรายชื่อใหม่';
+    ['name', 'position', 'department', 'phone', 'bankAccount'].forEach(function (k) {
+      var v = x ? x[k] || '' : '';
+      if (k === 'department' && v && BRANCHES.indexOf(v) < 0) F[k].add(new Option(v, v));
+      F[k].value = v;
+    });
+  }
+  function paintList() {
+    F.list.textContent = '';
+    if (!items.length) { F.list.append(el('p', 'text-muted mb-0', 'ยังไม่มีรายชื่อ กรอกด้านล่างเพื่อเพิ่มคนแรก')); return; }
+    items.forEach(function (x) {
+      var r = el('div', 'px116-row'), d = el('div'), sure = false;
+      d.append(el('strong', '', x.name), el('div', 'small text-muted', [x.position, x.department].filter(Boolean).join(' · ')));
+      var del = btn('ลบ', 'btn-sm btn-outline-danger', function () {
+        if (!sure) { sure = true; del.textContent = 'ยืนยันลบ'; setTimeout(function () { sure = false; del.textContent = 'ลบ'; }, 4000); return; }
+        del.disabled = true;
+        api('deletePayeeV116', [token(), x.id], function () {
+          items = items.filter(function (i) { return i.id !== x.id; }); if (editing && editing.id === x.id) edit(null); paint();
+        }, function (m) { del.disabled = false; F.err.textContent = 'ลบไม่สำเร็จ: ' + m; });
+      });
+      r.append(d, btn('ใช้ชื่อนี้', 'btn-sm btn-primary', function () { fill(activeView, x.id); dlg.close(); }), btn('แก้ไข', 'btn-sm btn-outline-secondary', function () { edit(x); F.name.focus(); }), del);
+      F.list.append(r);
+    });
+  }
+  function openDlg(view) {
+    if (!dlg) buildDlg();
+    activeView = view; edit(null); paintList(); dlg.showModal();
+    load(function (m) { paintList(); if (m) F.err.textContent = 'โหลดรายชื่อไม่สำเร็จ: ' + m; });
+  }
+  function save() {
+    var d = { id: editing ? editing.id : '' };
+    ['name', 'position', 'department', 'phone', 'bankAccount'].forEach(function (k) { d[k] = F[k].value.trim(); });
+    if (!d.name || !d.department) { F.err.textContent = 'กรุณากรอกชื่อ-สกุล และเลือกสาขา'; return; }
+    F.err.textContent = ''; F.save.disabled = true; F.save.textContent = 'กำลังบันทึก...';
+    function done() { F.save.disabled = false; F.save.textContent = 'บันทึกและใช้ชื่อนี้'; }
+    api('savePayeeV116', [token(), d], function (r) {
+      done();
+      items = items.filter(function (i) { return i.id !== r.item.id; }).concat(r.item).sort(function (a, b) { return a.name.localeCompare(b.name, 'th'); });
+      paint(); fill(activeView, r.item.id); dlg.close();
+    }, function (m) { done(); F.err.textContent = 'บันทึกไม่สำเร็จ: ' + m; });
+  }
+  /* ---------- เริ่มทำงาน ---------- */
+  Object.keys(FORMS).forEach(addBar);
+  var dept = $('reqDept');
+  if (dept) {   /* ช่องหน่วยงานใน กง.1 แก้ได้ พร้อมรายชื่อสาขาให้เลือก */
+    dept.readOnly = false; dept.setAttribute('list', 'px116Branches');
+    var dl = el('datalist'); dl.id = 'px116Branches'; BRANCHES.forEach(function (b) { dl.append(new Option(b, b)); }); document.body.append(dl);
+  }
+  ['createNewForm', 'editRecord'].forEach(function (n) {
+    var old = window[n]; if (typeof old !== 'function') return;
+    window[n] = function () { var r = old.apply(this, arguments); sync('dashboardView'); return r; };
+  });
+  new MutationObserver(function () {
+    if (document.body.classList.contains('app-shell-ready')) setTimeout(load, 400);
+    else if (loadedFor) { items = []; loadedFor = ''; if (dlg && dlg.open) dlg.close(); paint(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  paint(); setTimeout(load, 1200);
+})();
+</script>
+<!-- ========================= END PROXY V116 ========================= -->
 
 </body>
 
