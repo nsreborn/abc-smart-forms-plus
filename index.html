@@ -35739,6 +35739,41 @@ if(typeof buildFundPrintV35==='function'){
 </script>
 <!-- ========================= END PROXY V116 ========================= -->
 
+<!-- ========================= KOR1 FORM V117 =========================
+  จัดแบบ กง.1 ในตัวอย่าง/งานพิมพ์ให้ตรงต้นฉบับ: หัวตารางงบภาษาไทย, 5 แถวรายการ, ช่องลงนามตรงกัน
+================================================================== -->
+<script id="abcKor1FormV117">
+(function () {
+  'use strict';
+  if (typeof buildDashboardPrintV35 !== 'function') return;
+  var old = buildDashboardPrintV35;
+  var TH = ['ประเภทธุรกิจ', 'รหัสต้นทุน', 'รหัสสถานประกอบการ', 'แหล่งของเงิน', 'กิจกรรม', 'รหัสงบประมาณ', 'หน่วยงานรับงบ'];
+  var LINE = 'display:inline-block!important;min-width:48mm!important;width:auto!important;min-height:1.3em!important;border-bottom:1px dotted #000!important;text-align:center!important;vertical-align:bottom!important';
+  buildDashboardPrintV35 = function () {
+    var html = old.apply(this, arguments);
+    try {
+      var t = document.createElement('template'); t.innerHTML = html;
+      var root = t.content, tables = root.querySelectorAll('table'), budget = tables[0], items = root.querySelector('#itemsTable');
+      if (budget && budget.tHead && budget.tHead.rows.length === 1) {
+        var tr = document.createElement('tr');
+        TH.forEach(function (x) { var c = document.createElement('th'); c.textContent = x; c.style.cssText = 'font-weight:400!important'; tr.append(c); });
+        budget.tHead.append(tr);
+      }
+      if (items && items.tBodies[0]) {
+        var body = items.tBodies[0];
+        while (body.rows.length < 5) { var r = body.insertRow(); r.style.height = '26px'; for (var i = 0; i < 5; i++) r.insertCell().innerHTML = '&nbsp;'; }
+      }
+      root.querySelectorAll('th').forEach(function (x) { x.style.setProperty('background', '#fff', 'important'); x.style.setProperty('color', '#000', 'important'); });
+      var sig = root.querySelector('.row.text-center.mt-4'), left = sig && sig.querySelector('.signature-line'), right = sig && sig.querySelector('[data-abc-org="dean"]');
+      if (left) { var n = document.createElement('span'); n.textContent = (document.getElementById('reqName') || {}).value || ''; n.style.cssText = LINE; left.replaceWith(n); }
+      if (right) { if (/^\.+$/.test(right.textContent.trim())) right.textContent = ''; right.style.cssText = LINE; }
+      var box = document.createElement('div'); box.append(root); return box.innerHTML;
+    } catch (e) { console.warn('[KOR1 V117]', e); return html; }
+  };
+})();
+</script>
+<!-- ========================= END KOR1 FORM V117 ========================= -->
+
 </body>
 
 </html>
