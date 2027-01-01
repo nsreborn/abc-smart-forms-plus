@@ -35774,6 +35774,49 @@ if(typeof buildFundPrintV35==='function'){
 </script>
 <!-- ========================= END KOR1 FORM V117 ========================= -->
 
+<!-- ========================= PURCHASE SCOPE PAGES V118 =========================
+  ขอบเขตภาระงานซื้อ/จ้าง: รายการยาวแบ่งหน้าอัตโนมัติ ไม่ล้นกระดาษ
+================================================================== -->
+<script id="abcPurchaseScopePagesV118">
+(function () {
+  'use strict';
+  if (typeof buildPurchaseScopePrintV1 !== 'function') return;
+  var old = buildPurchaseScopePrintV1, MAX = 21;
+  buildPurchaseScopePrintV1 = function () {
+    var html = old.apply(this, arguments);
+    try {
+      var t = document.createElement('template'); t.innerHTML = html;
+      var page = t.content.querySelector('.ps-print-page'), body = page && page.querySelector('.ps-print-table tbody');
+      if (!body) return html;
+      var rows = Array.from(body.rows).filter(function (r) { return !r.classList.contains('ps-print-total'); });
+      var groups = [[]], used = 0;
+      rows.forEach(function (r) {
+        var size = 1 + 0.65 * (Math.ceil(r.cells[1].textContent.trim().length / 42 || 1) - 1);
+        if (used + size > MAX && groups[groups.length - 1].length) { groups.push([]); used = 0; }
+        groups[groups.length - 1].push(r); used += size;
+      });
+      if (groups.length < 2) return html;
+      var box = document.createElement('div');
+      groups.forEach(function (g, i) {
+        var last = i === groups.length - 1, p = page.cloneNode(true), b = p.querySelector('.ps-print-table tbody');
+        Array.from(b.rows).forEach(function (r) { if (!last || !r.classList.contains('ps-print-total')) r.remove(); });
+        g.slice().reverse().forEach(function (r) { b.prepend(r.cloneNode(true)); });
+        if (!last) {
+          var n = p.querySelector('.ps-print-table').nextElementSibling;
+          while (n) { var next = n.nextElementSibling; n.remove(); n = next; }
+          p.style.setProperty('break-after', 'page', 'important');
+        }
+        var no = document.createElement('div'); no.textContent = 'หน้า ' + (i + 1) + ' / ' + groups.length;
+        no.style.cssText = 'text-align:right;font-size:11px;margin-top:8px'; p.append(no);
+        box.append(p);
+      });
+      return box.innerHTML;
+    } catch (e) { console.warn('[PURCHASE SCOPE V118]', e); return html; }
+  };
+})();
+</script>
+<!-- ========================= END PURCHASE SCOPE PAGES V118 ========================= -->
+
 </body>
 
 </html>
