@@ -35817,6 +35817,204 @@ if(typeof buildFundPrintV35==='function'){
 </script>
 <!-- ========================= END PURCHASE SCOPE PAGES V118 ========================= -->
 
+<!-- ========================= FUND FORM V119 =========================
+  ใบกองทุน: กรอกค่าใช้จ่ายในตารางได้ทันที · แสดงเฉพาะช่องที่เกี่ยวข้อง · จัดเอกสาร A4 ใหม่
+================================================================== -->
+<style id="abcFundStyleV119">
+  @media(min-width:721px){#fundFormView>.px116-bar,#fundV95Editor,#fundV95Editor .fund-v95-summary,#fundV95Editor .fund-v95-more,#fundFormView .fund-v95-sticky{max-width:980px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}}
+  #fundV95Editor .fund-v95-hero{padding:4px 0 10px!important}
+  #fundV95Editor .fund-v95-hero h2{font-size:1.6rem!important;margin:0!important}
+  #fundV95Editor .fund-v95-eyebrow{display:none}
+  #fundV95ExpenseList{display:block!important}
+  .f119-head,.f119-row{display:grid;grid-template-columns:28px minmax(0,1fr) 160px 150px 140px 44px;gap:8px;align-items:center}
+  .f119-head{font-size:.875rem;font-weight:600;padding:0 0 6px}
+  .f119-row{padding:5px 0}
+  .f119-row input{width:100%;min-height:44px;padding:8px 12px;border:1px solid #d5dbe5;border-radius:12px;background:#fff;color:#1f2937;font:inherit}
+  .f119-row input:focus{outline:3px solid rgba(190,24,93,.25);border-color:#be185d}
+  .f119-row input.f119-bad{border-color:#b42318;background:#fff5f4}
+  .f119-amt{text-align:right}
+  .f119-del{min-height:44px;border:0;border-radius:12px;background:#f3f4f6;color:#b42318;font-size:1.1rem}
+  .f119-quick{display:flex;gap:6px;margin-top:6px}
+  .f119-quick button{min-height:36px;padding:4px 12px;border:1px solid #d5dbe5;border-radius:999px;background:#fff;color:#1f2937;font-size:.875rem}
+  .f119-msg{color:#b42318;font-weight:600;padding:6px 0}
+  .f119-msg:empty{display:none}
+  .f119-no{display:flex;gap:10px;align-items:center;padding:10px 0 0;min-height:44px}
+  .f119-no input{width:22px;height:22px}
+  @media(max-width:720px){
+    .f119-head{display:none}
+    .f119-row{grid-template-columns:28px 1fr 1fr 44px;padding:12px 0;border-bottom:1px solid #e5e7eb}
+    .f119-row .f119-desc{grid-column:2/4}.f119-row .f119-del{grid-column:4;grid-row:1}
+    .f119-row .f119-date{grid-column:2/3}.f119-row .f119-rec{grid-column:3/5}.f119-row .f119-amt{grid-column:2/5}
+  }
+</style>
+<script id="abcFundFormV119">
+(function () {
+  'use strict';
+  if (typeof fundV95 === 'undefined' || typeof fundV95RenderExpenses !== 'function') return;
+  var MAX = 6, $ = function (id) { return document.getElementById(id); }, esc = fundV95Escape, noExtra = false;
+  function live() { return fundV95.expenses.filter(function (x) { return (x.desc || '').trim() || x.receipt || x.date || fundV95Num(x.amount) > 0; }); }
+  function usesExpenses() { return fundV95.type !== 'loan'; }
+
+  /* ปีงบประมาณเริ่ม 1 ต.ค. */
+  fundV95CurrentFiscalYear = function () { var d = new Date(); return String(d.getFullYear() + 543 + (d.getMonth() >= 9 ? 1 : 0)); };
+
+  /* ---------- ตารางค่าใช้จ่าย: พิมพ์ได้ทันที ---------- */
+  var box = $('fundV95ExpenseList'), section = box.closest('.fund-v95-section');
+  var msg = document.createElement('div'); msg.className = 'f119-msg'; msg.setAttribute('role', 'alert'); box.after(msg);
+  function rowHtml(x, i) {
+    var n = 'รายการที่ ' + (i + 1);
+    return '<div class="f119-row" data-i="' + i + '"><span>' + (i + 1) + '</span>' +
+      '<input class="f119-desc" data-k="desc" aria-label="' + n + ' ชื่อค่าใช้จ่าย" placeholder="เช่น ค่าอาหารกลางวัน" autocomplete="off" value="' + esc(x.desc || '') + '">' +
+      '<input class="f119-date" data-k="date" type="date" aria-label="' + n + ' วันที่ใบเสร็จ" value="' + esc(x.date || '') + '">' +
+      '<input class="f119-rec" data-k="receipt" aria-label="' + n + ' เล่มที่/เลขที่" placeholder="เล่มที่/เลขที่" autocomplete="off" value="' + esc(x.receipt || '') + '">' +
+      '<input class="f119-amt" data-k="amount" inputmode="decimal" aria-label="' + n + ' จำนวนเงิน" placeholder="0.00" autocomplete="off" value="' + (fundV95Num(x.amount) ? fundV95Fmt(x.amount) : '') + '">' +
+      '<button type="button" class="f119-del" aria-label="ลบ' + n + '">✕</button></div>';
+  }
+  fundV95RenderExpenses = function () {
+    if (!fundV95.expenses.length) fundV95.expenses.push({ desc: '', date: '', receipt: '', amount: '' });
+    $('fundV95ExpenseEmpty').style.display = 'none';
+    box.innerHTML = '<div class="f119-head" aria-hidden="true"><span></span><span>รายการ</span><span>วันที่ใบเสร็จ</span><span>เล่มที่/เลขที่</span><span style="text-align:right">จำนวนเงิน (บาท)</span><span></span></div>' + fundV95.expenses.map(rowHtml).join('');
+    var add = section.querySelector('.fund-v95-add-btn'); if (add) add.disabled = fundV95.expenses.length >= MAX;
+  };
+  fundV95OpenExpense = function () {
+    if (fundV95.expenses.length >= MAX) { msg.textContent = 'แบบฟอร์มรองรับสูงสุด ' + MAX + ' รายการ'; return; }
+    fundV95.expenses.push({ desc: '', date: '', receipt: '', amount: '' }); fundV95RenderExpenses();
+    box.querySelector('.f119-row:last-child .f119-desc').focus();
+  };
+  box.addEventListener('input', function (e) {
+    var r = e.target.closest('.f119-row'), k = e.target.dataset.k; if (!r || !k) return;
+    if (k === 'amount') e.target.value = e.target.value.replace(/[^0-9.,]/g, '');
+    fundV95.expenses[+r.dataset.i][k] = k === 'amount' ? fundV95Num(e.target.value) : e.target.value;
+    e.target.classList.remove('f119-bad'); msg.textContent = ''; fundV95Changed();
+  });
+  box.addEventListener('focusout', function (e) { if (e.target.dataset.k === 'amount') { var n = fundV95Num(e.target.value); e.target.value = n ? fundV95Fmt(n) : ''; } });
+  box.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.dataset.k) return; e.preventDefault();
+    var all = Array.from(box.querySelectorAll('input')), i = all.indexOf(e.target);
+    if (all[i + 1]) all[i + 1].focus(); else fundV95OpenExpense();
+  });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.f119-del'); if (!b) return;
+    fundV95.expenses.splice(+b.closest('.f119-row').dataset.i, 1); fundV95RenderExpenses(); msg.textContent = ''; fundV95Changed();
+  });
+
+  /* ---------- ปุ่มลัดวันครบกำหนด + ไม่ขอรับเพิ่ม ---------- */
+  var q = document.createElement('div'); q.className = 'f119-quick';
+  [15, 30].forEach(function (d) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'อีก ' + d + ' วัน';
+    b.addEventListener('click', function (e) { e.preventDefault(); var t = new Date(); t.setDate(t.getDate() + d); $('fundV95DueDate').value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); fundV95Changed(); }); q.append(b);
+  });
+  $('fundV95DueWrap').append(q);
+  var no = document.createElement('label'); no.className = 'f119-no'; no.innerHTML = '<input type="checkbox" id="fundV119NoExtra"> <span>ไม่ขอรับเงินส่วนที่จ่ายเกิน</span>'; msg.after(no);
+  $('fundV119NoExtra').addEventListener('change', function (e) { noExtra = e.target.checked; fundV95Changed(); });
+
+  /* ---------- ข้อมูลและสรุปยอด ---------- */
+  fundV95Totals = function () {
+    var a = fundV95.type === 'reimburse' ? 0 : fundV95Num($('fundV95Advance').value);
+    var x = usesExpenses() ? live().reduce(function (s, i) { return s + fundV95Num(i.amount); }, 0) : 0;
+    a = Math.round(a * 100) / 100; x = Math.round(x * 100) / 100;
+    return { advance: a, expense: x, diff: Math.round(Math.abs(a - x) * 100) / 100 };
+  };
+  var oldData = fundV95Data, oldApply = fundV95ApplyData, oldBlank = fundV95Blank, oldSum = fundV95UpdateSummary, oldType = fundV95SelectType;
+  fundV95Data = function () { var d = oldData(); d.expenses = live(); d.noExtra = noExtra; return d; };
+  fundV95ApplyData = function (d) { var r = oldApply(d); noExtra = !!(d && d.noExtra); $('fundV119NoExtra').checked = noExtra; return r; };
+  fundV95Blank = function () { noExtra = false; $('fundV119NoExtra').checked = false; msg.textContent = ''; return oldBlank.apply(this, arguments); };
+  fundV95UpdateSummary = function () {
+    oldSum.apply(this, arguments);
+    var t = fundV95Totals(), loan = fundV95.type === 'loan';
+    $('fundV95Count').textContent = loan ? '' : live().length + ' รายการ';
+    $('fundV95ExpenseSummary').parentElement.style.display = loan ? 'none' : '';
+    $('fundV95AdvanceSummaryRow').style.display = fundV95.type === 'return' ? 'flex' : 'none';
+    if (loan) { $('fundV95BalanceLabel').textContent = 'ยอดขอยืม'; $('fundV95Balance').textContent = fundV95Fmt(t.advance); }
+    else if (fundV95.type === 'return' && t.expense > t.advance && noExtra) $('fundV95BalanceLabel').textContent = 'จ่ายเกิน (ไม่ขอรับเพิ่ม)';
+    no.style.display = fundV95.type === 'return' && t.expense > t.advance ? '' : 'none';
+  };
+  fundV95SelectType = function (type, changed) {
+    oldType(type, changed === undefined ? true : changed);
+    section.style.display = usesExpenses() ? '' : 'none';
+    if (fundV95.type === 'return') $('fundV95AdvanceLabel').innerHTML = 'เงินที่ยืมไป <b>*</b>';
+    $('fundV95ReturnDateWrap').style.display = fundV95.type === 'return' ? '' : 'none';
+    fundV95UpdateSummary();
+  };
+  var ret = document.querySelector('[data-fund-type="return"]');
+  if (ret) { ret.querySelector('strong').textContent = 'คืนเงิน / เคลียร์เงินยืม'; ret.querySelector('small').textContent = 'สรุปค่าใช้จ่ายและคืนส่วนที่เหลือ'; }
+
+  fundV95Validate = function () {
+    var ok = true, p = $('fundV95Project'), a = $('fundV95Advance');
+    function bad(el, b) { el.classList.toggle('fund-v95-error', b); if (b) ok = false; }
+    bad(p, !p.value.trim()); bad(a, fundV95.type !== 'reimburse' && !(fundV95Num(a.value) > 0)); bad($('fundV95Requester'), !$('fundV95Requester').value.trim());
+    msg.textContent = '';
+    if (usesExpenses()) {
+      fundV95.expenses.forEach(function (x, i) {
+        var r = box.querySelector('[data-i="' + i + '"]'); if (!r || live().indexOf(x) < 0) return;
+        [['.f119-desc', !(x.desc || '').trim()], ['.f119-amt', !(fundV95Num(x.amount) > 0)]].forEach(function (c) { r.querySelector(c[0]).classList.toggle('f119-bad', c[1]); if (c[1]) { ok = false; msg.textContent = 'กรุณากรอกชื่อรายการและจำนวนเงินให้ครบ'; } });
+      });
+      if (!live().length) { ok = false; msg.textContent = 'กรุณากรอกค่าใช้จ่ายอย่างน้อย 1 รายการ'; }
+    }
+    if (!ok) { var e = document.querySelector('#fundV95Editor .fund-v95-error,#fundV95Editor .f119-bad') || msg; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (e.focus) e.focus({ preventScroll: true }); }
+    return ok;
+  };
+  var oldReview = fundV95OpenReview;
+  fundV95OpenReview = function () {
+    var keep = fundV95.expenses; if (!fundV95Validate()) return;
+    fundV95.expenses = usesExpenses() ? live() : [];
+    try { oldReview.apply(this, arguments); } finally { fundV95.expenses = keep; }
+    if (fundV95.type === 'loan') Array.from(document.querySelectorAll('#fundV95ReviewBody .fund-v95-review-row')).forEach(function (r) { if (/^(ค่าใช้จ่าย|ต้องคืนกองทุน)$/.test(r.firstElementChild.textContent.trim())) r.remove(); });
+    fundV95SaveDraft(false);
+  };
+
+  /* ---------- เอกสาร A4 ---------- */
+  var CSS = '.fund-print-content-v35{max-height:none!important;overflow:visible!important}.fd{--l:1px solid #000;box-sizing:border-box;width:100%;min-height:266mm;display:flex;flex-direction:column;color:#000;background:#fff;font-size:9.5pt;line-height:1.4}' +
+    '.fd *{box-sizing:border-box;color:#000}.fd h1{font-size:13pt!important;font-weight:700!important;text-align:center;margin:0 0 1mm!important;line-height:1.35!important}.fd .yr{text-align:center;font-weight:600;margin-bottom:3mm}' +
+    '.fd .frame{border:1.5px solid #000;flex:1;display:flex;flex-direction:column}' +
+    '.fd .line{display:flex;align-items:flex-end;gap:1.5mm}.fd .f{flex:1;min-width:0;border-bottom:1px dotted #000;padding:0 1mm;min-height:1.45em;overflow-wrap:anywhere}.fd .c{text-align:center}' +
+    '.fd .top{display:grid;grid-template-columns:1.9fr 1fr;border-bottom:var(--l)}.fd .top>div{padding:2mm 2.5mm;display:grid;gap:1.6mm;align-content:center}.fd .top>div+div{border-left:var(--l)}' +
+    '.fd .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.fd .b{display:inline-flex;width:3.6mm;height:3.6mm;border:1px solid #000;align-items:center;justify-content:center;font-size:9pt;line-height:1;flex:none;margin-bottom:.8mm;font-family:Arial,sans-serif}' +
+    '.fd .pay{display:flex;align-items:flex-end;gap:3mm;padding:1.8mm 2.5mm}.fd .pay .line{flex:1}' +
+    '.fd table{width:100%!important;border-collapse:collapse!important;table-layout:fixed;margin:0!important}.fd td,.fd th{border:var(--l)!important;padding:1.1mm 2mm!important;font-size:9.5pt!important;line-height:1.35!important;vertical-align:middle!important;height:6.3mm;background:#fff!important;overflow-wrap:anywhere}' +
+    '.fd tr>:first-child{border-left:0!important}.fd td:nth-child(5),.fd [colspan]+*{border-right:0!important}.fd th{text-align:center!important;font-weight:600!important}.fd .n{text-align:right!important;font-variant-numeric:tabular-nums}.fd .t td{font-weight:700!important}' +
+    '.fd .opts{display:flex;flex-wrap:wrap;gap:1mm 4mm;align-items:center}.fd .opts span{display:inline-flex;gap:1.2mm;align-items:center}.fd .opts .b{margin:0}' +
+    '.fd .sec{flex:1;padding:2.5mm;display:flex;flex-direction:column;justify-content:space-between;gap:2mm;border-bottom:var(--l)}.fd .sec:last-child{border-bottom:0}' +
+    '.fd .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;align-items:start}.fd .s{text-align:center;font-size:8pt;line-height:1.35;min-width:0}.fd .s .sg{display:flex;align-items:flex-end;gap:1mm;height:8mm}.fd .s .sg i{flex:1;border-bottom:1px dotted #000}' +
+    '.fd .s .nm{display:flex;justify-content:center;min-height:1.4em}.fd .s .nm b{font-weight:400;min-width:30mm;padding:0 .5mm}.fd .s .nm b:empty{border-bottom:1px dotted #000}' +
+    '.fd .box{border:var(--l);padding:1.5mm 2mm;font-size:8.5pt;display:grid;gap:1mm}.fd .op{font-size:8.5pt;display:grid;gap:5mm;padding-top:3mm;align-content:start}.fd .op i{border-bottom:1px dotted #000}' +
+    '.fd .note{text-align:center;font-weight:600;font-size:9pt;padding-top:2.5mm}';
+  function org(k) { var e = document.querySelector('#fundFormView .fund-paper [data-abc-org="' + k + '"]'), v = e ? e.textContent.trim() : ''; return /^\.*$/.test(v) ? '' : esc(v); }
+  function ck(on) { return '<span class="b">' + (on ? '✓' : '') + '</span>'; }
+  function f(v, c) { return '<span class="f ' + (c || '') + '">' + esc(v || '') + '</span>'; }
+  function sign(n, name, role) { return '<div class="s"><div class="sg">(' + n + ')<i></i></div><div class="nm">(<b>' + name + '</b>)</div><div>' + role + '</div><div>......../......../........</div></div>'; }
+  buildFundPrintV35 = function () {
+    var d = fundV95Data(), t = fundV95Totals(), D = fundV95ThaiDate, M = function (n) { return n > 0 ? fundV95Fmt(n) : ''; };
+    var loan = d.type === 'loan', re = d.type === 'reimburse', rt = d.type === 'return', more = rt && t.expense > t.advance, back = rt && t.advance > t.expense;
+    try { fundV95SyncAllToPaper(); } catch (e) {}
+    var ex = loan ? [] : d.expenses, rows = '';
+    for (var i = 0; i < MAX; i++) { var x = ex[i] || {}; rows += '<tr><td>' + esc(x.desc || '') + '</td><td class="c">' + esc(D(x.date)) + '</td><td class="c">' + esc(x.receipt || '') + '</td><td class="n">' + M(fundV95Num(x.amount)) + '</td>' + '</tr>'; }
+    var got = loan ? t.advance : re ? t.expense : t.advance, who = esc(d.requester), head = esc(d.headName);
+    var words = function (n) { return n > 0 ? THBText(n) : ''; };
+    return '<section class="legacy-print-page-v35 fund-print-page-v35"><style>' + CSS + '</style><div class="legacy-print-content-v35 fund-print-content-v35"><div class="fd">' +
+      '<h1>ใบรับ/คืนเงินกองทุนสำนักวิชาการบัญชีและการเงิน</h1><div class="yr">ปีงบประมาณ ' + esc(d.fiscalYear) + '</div><div class="frame">' +
+      '<div class="top"><div><div class="kinds"><div class="line">' + ck(loan) + 'ยืมเงิน' + f(loan ? M(t.advance) : '', 'c') + '</div><div class="line">' + ck(rt) + 'คืนเงิน' + f(back ? M(t.diff) : '', 'c') + '</div><div class="line">' + ck(re) + 'เบิกเงิน' + f(re ? M(t.expense) : '', 'c') + '</div></div>' +
+      '<div class="line">วันที่ครบกำหนดคืนเงิน' + f(loan ? D(d.dueDate) : '', 'c') + '(เจ้าของเรื่องกรอก)</div></div>' +
+      '<div><div class="line">อว 75 35' + f(d.docNo) + '</div><div class="line">วันที่ออกหนังสือ' + f(D(d.issueDate), 'c') + '</div><div class="line" style="align-items:center">' + ck(d.electronic) + '<span>จ่ายเงินผ่านระบบอิเล็กทรอนิกส์</span></div><div style="font-size:8pt">(เจ้าของเรื่องกรอกเลขที่หนังสือ)</div></div></div>' +
+      '<div class="pay"><div class="line">กรณีประสงค์โอนเงินเข้าบัญชีผู้อื่น ระบุชื่อ' + f(d.payee) + '</div><span>หน่วย: บาท</span></div>' +
+      '<table><colgroup><col style="width:37%"><col style="width:16%"><col style="width:17%"><col style="width:14%"><col style="width:16%"></colgroup><tbody><tr><th colspan="4">รายละเอียด</th><th>รวมเงิน</th></tr>' +
+      '<tr><td colspan="4">(1) รับเงินยืมทดรอง เป็นเงิน (ถ้ามี) ชื่อโครงการ <b>' + esc(d.project) + '</b></td><td class="n"><b>' + (re ? '' : M(t.advance)) + '</b></td></tr>' +
+      '<tr><th>ค่าใช้จ่ายจริงที่ขอเบิก</th><th>ว.ด.ป.ใบเสร็จ</th><th>เล่มที่/เลขที่</th><th>จำนวนเงิน</th><td rowspan="' + (MAX + 1) + '"></td></tr>' + rows +
+      '<tr class="t"><td colspan="4">(2) รวมค่าใช้จ่ายทั้งสิ้น</td><td class="n">' + (loan ? '' : fundV95Fmt(t.expense)) + '</td></tr>' +
+      '<tr class="t"><td colspan="4" style="font-weight:400!important"><div class="opts">(1-2) คงเหลือที่ต้อง <span>' + ck(re) + 'รับเงิน</span><span>' + ck(more && !d.noExtra) + 'รับเพิ่ม</span><span>' + ck(more && d.noExtra) + 'ไม่ขอรับเพิ่ม หรือ</span><span>' + ck(back) + 'โอนคืนบัญชีกองทุนสำนักวิชาฯ</span></div></td><td class="n">' + (loan ? '' : fundV95Fmt(re ? t.expense : t.diff)) + '</td></tr></tbody></table>' +
+      '<div class="sec"><div class="line">การรับเงิน (เบิก/ยืมเงิน) จำนวนเงินเป็นตัวอักษร (' + f(words(got), 'c') + ')</div>' +
+      '<div class="g">' + sign(1, who, 'ผู้ขอรับเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, org('viceDean'), 'รักษาการแทนรองคณบดี') + '</div>' +
+      '<div class="g">' + sign(5, org('finance'), 'เจ้าหน้าที่การเงิน') + sign(6, org('dean'), 'รักษาการแทนคณบดีสำนักวิชาการบัญชีฯ') + '<div class="op">ความเห็นผู้บังคับบัญชา<i></i><i></i></div><div class="box"><div class="line">โอนเงินครั้งที่' + f('') + '</div><div class="line">วัน/เดือน/ปี' + f('') + '</div></div></div></div>' +
+      '<div class="sec"><div class="line">การคืนเงิน/เบิกเพิ่ม เมื่อวันที่<span class="f c" style="flex:0 0 28mm">' + esc(rt ? D(d.returnDate) : '') + '</span>จำนวนเงินเป็นตัวอักษร (' + f(rt && !(more && d.noExtra) ? words(t.diff) : '', 'c') + ')</div>' +
+      '<div class="g">' + sign(1, who, 'ผู้คืนเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, org('viceDean'), 'รักษาการแทนรองคณบดี') + '</div>' +
+      '<div class="g"><div class="box"><div class="line">อว 75 35' + f('') + '</div><div class="line">วันที่ออกหนังสือ' + f('') + '</div><div>(เจ้าของเรื่องกรอกเลขที่หนังสือ)</div></div>' + sign(5, org('finance'), 'เจ้าหน้าที่ส่วนการเงินและบัญชี') + sign(6, org('dean'), 'รักษาการแทนคณบดีสำนักวิชาการบัญชีฯ') + '<div class="op">ความเห็นผู้บังคับบัญชา<i></i><i></i></div></div></div>' +
+      '</div><div class="note">หมายเหตุ บัญชีออมทรัพย์ ธนาคารกรุงไทย ชื่อบัญชี กองทุนสำนักวิชาการบัญชีและการเงิน บัญชีเลขที่ ' + (org('fundAccount') || '................................') + '</div></div></div></section>';
+  };
+  fundV95RenderExpenses(); fundV95SelectType(fundV95.type, false);
+})();
+</script>
+<!-- ========================= END FUND FORM V119 ========================= -->
+
 </body>
 
 </html>
