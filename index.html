@@ -33268,7 +33268,7 @@ if(typeof buildFundPrintV35==='function'){
       h1.parentNode.insertBefore(sub, h1.nextSibling);
       var old = h1.parentNode.querySelector('p:not(.lg-greet-sub)'); if (old) old.style.display = 'none';
     }
-    sub.textContent = 'วันนี้ต้องการทำเอกสารอะไรครับ? เลือกฟอร์มด้านล่าง หรือกด Ctrl K เพื่อค้นหาได้ทันที';
+sub.textContent = 'วันนี้จะทำเรื่องอะไรครับ พิมพ์เป็นประโยคได้เลย ระบบเปิดเอกสารและใส่ข้อมูลให้';
     var dt = $('aurHeroDate'); if (dt) { var dw = dt.previousElementSibling; if (dw) dw.textContent = 'วันนี้ · ' + thaiTime(); }
     painting = false;
   }
@@ -34959,6 +34959,109 @@ if(typeof buildFundPrintV35==='function'){
   #projectProposalView:has(.pj-dock){padding-bottom:150px!important}
   #projectProposalView .pj-dock .pj-btn{flex:1 1 auto}
 }
+/* ---- V128: เขียนเหมือนหน้า Word ---- */
+#projectProposalView .pj-work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#projectProposalView .pj-side{position:sticky;top:84px;display:grid;gap:12px;max-height:calc(100vh - 190px);overflow:auto;scrollbar-width:thin;padding:2px}
+#projectProposalView .pj-paper{background:#fff;color:#111;box-shadow:0 1px 3px rgba(40,20,50,.14),0 12px 36px rgba(40,20,50,.09);padding:clamp(20px,6vw,76px) clamp(16px,6.4vw,76px);
+font:400 18px/1.62 "Sarabun","TH Sarabun New",sans-serif;max-width:860px;width:100%;margin:0 auto;box-sizing:border-box;min-width:0}
+#projectProposalView .pj-paper h3,#projectProposalView .pj-paper h4{font:700 18px/1.5 "Sarabun",sans-serif;margin:22px 0 4px;color:#111;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+#projectProposalView .pj-paper h4{font-weight:600;font-size:17px;margin:12px 0 2px}
+#projectProposalView .pj-paper .pj-in{display:block;border:0;border-radius:4px;background:transparent;box-shadow:none;color:#111;font:inherit;padding:1px 5px;margin:0;min-height:30px;height:auto;width:100%;resize:none;overflow:hidden;field-sizing:content}
+#projectProposalView .pj-paper textarea.pj-in{min-height:30px}
+#projectProposalView .pj-paper .pj-in::placeholder{color:#a0688a;opacity:1}
+#projectProposalView .pj-paper .pj-in:hover{background:#faf1f6}
+#projectProposalView .pj-paper .pj-in:focus{outline:2px solid #d9a3bd;outline-offset:0;background:#fffafd}
+#projectProposalView .pj-paper .pj-in.pj-miss{box-shadow:0 0 0 2px #c0283a!important}
+#projectProposalView .pj-paper .hd{text-align:center;font-weight:700;font-size:20px;line-height:1.6}
+#projectProposalView .pj-paper .hd .pj-in{display:inline-block;width:auto;text-align:center;font-weight:700;max-width:100%;vertical-align:baseline;min-width:60px}
+#projectProposalView .pj-paper .ln{display:flex;gap:4px;align-items:flex-start}
+#projectProposalView .pj-paper .ln>b{flex:none;padding-top:1px;font-weight:700}
+#projectProposalView .pj-paper .ln>.pj-in{flex:1 1 0;min-width:0}
+#projectProposalView .pj-paper .pj-item{display:flex;gap:2px;margin:0;align-items:flex-start;position:relative}
+#projectProposalView .pj-paper .pj-item>.no{flex:0 0 38px;padding:1px 4px 0 0;text-align:right;font-size:inherit;color:#111}
+#projectProposalView .pj-paper .pj-item>.body{display:block}
+#projectProposalView .pj-paper .x{flex:0 0 26px;min-height:28px;width:26px;border:0;background:none;color:#a5808f;font-size:16px;line-height:1;opacity:0;cursor:pointer;border-radius:6px;padding:0}
+#projectProposalView .pj-paper .pj-item:hover .x,#projectProposalView .pj-paper tr:hover .x,#projectProposalView .pj-paper .x:focus-visible{opacity:1}
+#projectProposalView .pj-paper .x:hover{background:#fbe6ec;color:#a31635}
+#projectProposalView .pj-paper .more{border:0;background:none;color:#8a2a5c;font:500 14px "Prompt",sans-serif;padding:4px 6px 4px 42px;cursor:pointer}
+#projectProposalView .pj-paper .more:hover{text-decoration:underline}
+#projectProposalView .pj-paper .fix{border:1px solid #e6cfdb;background:#fff;color:#8a2a5c;border-radius:999px;font:500 13px/1 "Prompt",sans-serif;padding:7px 13px;cursor:pointer;flex:none}
+#projectProposalView .pj-paper .fix:hover{background:#fbf0f6}
+#projectProposalView .pj-paper table{width:100%;border-collapse:collapse;margin:6px 0;table-layout:fixed;font-size:17px;line-height:1.45}
+#projectProposalView .pj-paper th,#projectProposalView .pj-paper td{border:1px solid #333;padding:3px 4px;vertical-align:top;background:#fff;color:#111}
+#projectProposalView .pj-paper th{font-weight:700;text-align:center}
+#projectProposalView .pj-paper td .pj-in{padding:1px 3px}
+#projectProposalView .pj-paper .num,#projectProposalView .pj-paper .num .pj-in{text-align:right;font-variant-numeric:tabular-nums}
+#projectProposalView .pj-paper .xc{border:0;width:26px;padding:0;background:transparent}
+#projectProposalView .pj-paper select.pj-in{appearance:none;font-size:14px;line-height:1.3;white-space:normal}
+#projectProposalView .pj-paper .pj-ck{font-size:18px;min-height:30px;margin-right:18px}
+#projectProposalView .pj-paper .pj-sub{color:#6b5a66;font:400 13px/1.6 "Prompt",sans-serif}
+#projectProposalView .pj-paper .sign{margin:34px 0 0 auto;width:min(100%,380px);text-align:center}
+#projectProposalView .pj-paper .sign .pj-in{text-align:center}
+#projectProposalView .pj-paper .dt{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+#projectProposalView .pj-paper .dt .pj-in{width:auto;display:inline-block}
+#projectProposalView .pj-help{background:#fff;border:1px solid #eadfe7;border-radius:14px;padding:16px}
+#projectProposalView .pj-help h3{font-size:17px;line-height:1.5;margin:0 0 10px}
+#projectProposalView .pj-help p{font-size:13.5px;line-height:1.65;margin:0 0 10px;color:#5d4d59}
+#projectProposalView .pj-bar{height:6px;border-radius:9px;background:#f1e7ee;overflow:hidden;margin:6px 0 14px}
+#projectProposalView .pj-bar i{display:block;height:100%;background:#a3195b;border-radius:9px;transition:width .3s}
+#projectProposalView .pj-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#projectProposalView .pj-chip{border:1px solid #e2d2dd;background:#fff;color:#2b1a26;border-radius:10px;padding:10px 13px;font:400 14px/1.5 "Prompt",sans-serif;cursor:pointer;text-align:left}
+#projectProposalView .pj-chip:hover{border-color:#a3195b;background:#fdf6fa}
+#projectProposalView .pj-chip[aria-pressed=true]{border-color:#a3195b;background:#fbeaf3;font-weight:500}
+#projectProposalView .pj-chip.wide{display:block;width:100%}
+#projectProposalView .pj-chip small{display:block;color:#75636f;font-size:12.5px;line-height:1.5;margin-top:2px}
+#projectProposalView .pj-link{border:0;background:none;color:#8a2a5c;font:500 13.5px "Prompt",sans-serif;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#projectProposalView .pj-help .pj-in{margin-bottom:8px;border-radius:10px}
+#projectProposalView details.pj-help>summary{cursor:pointer;font-weight:500;font-size:14.5px;list-style-position:inside}
+#projectProposalView details.pj-help[open]>summary{margin-bottom:12px}
+#projectProposalView .pj-help .pj-ck{align-items:flex-start;font-size:13.5px;line-height:1.5;padding:6px 0}
+#projectProposalView .pj-ask{max-width:820px;margin:clamp(8px,3vh,36px) auto 0}
+#projectProposalView .pj-ask h2{font-size:clamp(24px,3.4vw,34px);line-height:1.35;text-align:center;margin-bottom:8px}
+#projectProposalView .pj-ask>.pj-sub{text-align:center;font-size:15px;margin-bottom:22px}
+#projectProposalView .pj-say{background:#fff;border:1px solid #e2d2dd;border-radius:18px;padding:14px;box-shadow:0 10px 34px rgba(70,20,60,.08)}
+#projectProposalView .pj-say:focus-within{border-color:#a3195b}
+#projectProposalView .pj-say textarea{border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;min-height:120px;font-size:17px;line-height:1.7;resize:none;field-sizing:content}
+#projectProposalView .pj-egs{margin:18px 0 0;display:grid;gap:8px}
+#projectProposalView .pj-ask h3{margin:28px 0 10px}
+#projectProposalView .pj-olds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pj-dlg{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));max-height:88vh;color:#22141d;background:#fff;font-family:"Prompt",sans-serif;box-shadow:0 30px 90px rgba(40,10,40,.35)}
+.pj-dlg::backdrop{background:rgba(35,15,30,.45)}
+.pj-dlg .dh{position:sticky;top:0;background:#fff;padding:18px 20px 12px;border-bottom:1px solid #eee2ea;z-index:1}
+.pj-dlg .dh h3{margin:0 0 10px;font-size:18px;font-weight:600;padding-right:44px}
+.pj-dlg .dx{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:#f7f0f5;border-radius:50%;font-size:18px;cursor:pointer;color:#22141d}
+.pj-dlg .db{padding:8px 20px 20px}
+.pj-dlg input[type=search],.pj-dlg textarea{width:100%;min-height:46px;border:1px solid #ddcbd7;border-radius:12px;padding:10px 14px;font:400 15px/1.6 "Prompt",sans-serif;color:#22141d;background:#fff}
+.pj-dlg h4{font-size:14.5px;font-weight:600;margin:18px 0 6px;color:#7a1a4c;line-height:1.6}
+.pj-dlg h5{font-size:13.5px;font-weight:500;margin:12px 0 4px;color:#5d4d59;line-height:1.6}
+.pj-dlg .it{display:block;width:100%;text-align:left;border:1px solid transparent;background:#faf6f9;border-radius:10px;padding:10px 13px;margin:5px 0;font:400 14px/1.6 "Prompt",sans-serif;color:#22141d;cursor:pointer}
+.pj-dlg .it:hover,.pj-dlg .it:focus-visible{border-color:#a3195b;background:#fdf1f7;outline:0}
+.pj-dlg .bt{min-height:44px;border-radius:12px;border:1px solid #ddcbd7;background:#fff;padding:8px 18px;font:500 14px "Prompt",sans-serif;cursor:pointer;color:#22141d}
+.pj-dlg .bt.pri{background:#a3195b;border-color:#a3195b;color:#fff}
+.pj-dlg .rw{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+body #projectProposalView .pj-dock{left:max(12px,calc((100vw - 1200px)/2))!important;right:max(12px,calc((100vw - 1200px)/2))!important}
+@media (max-width:1180px){
+#projectProposalView .pj-work{grid-template-columns:minmax(0,1fr)}
+#projectProposalView .pj-side{display:contents}
+#projectProposalView .pj-side>*{order:2;max-width:860px;width:100%;margin:0 auto;box-sizing:border-box}
+#projectProposalView .pj-side>#pjAsk{order:-1}
+}
+@media (max-width:620px){
+#projectProposalView .pj-paper{font-size:16.5px;padding:20px 14px}
+#projectProposalView .pj-paper h3,#projectProposalView .pj-paper .pj-ck{font-size:16.5px}
+#projectProposalView .pj-paper .hd{font-size:17.5px}
+#projectProposalView .pj-paper h3{flex-wrap:wrap}
+#projectProposalView .pj-paper .x{opacity:1}
+#projectProposalView .pj-paper table.st,#projectProposalView .pj-paper table.rs{font-size:15.5px}
+#projectProposalView .pj-paper table.rs,#projectProposalView .pj-paper table.rs tbody,#projectProposalView .pj-paper table.rs tr,#projectProposalView .pj-paper table.rs td{display:block;width:auto}
+#projectProposalView .pj-paper table.rs thead,#projectProposalView .pj-paper table.rs colgroup{display:none}
+#projectProposalView .pj-paper table.rs tr{border:1px solid #cbbbc6;border-radius:10px;margin:8px 0;padding:6px 8px;position:relative}
+#projectProposalView .pj-paper table.rs td{border:0;display:flex;gap:8px;text-align:left}
+#projectProposalView .pj-paper table.rs td::before{content:attr(data-l);flex:0 0 84px;color:#75636f;font-size:14px;padding-top:3px}
+#projectProposalView .pj-paper table.rs td.num .pj-in{text-align:left}
+#projectProposalView .pj-paper table.rs td.xc{position:absolute;right:4px;top:4px;width:auto}
+#projectProposalView .pj-paper table.rs td.xc::before,#projectProposalView .pj-paper table.rs td:empty{display:none}
+}
 @media print{#projectProposalView{display:none!important}}
 </style>
 <script id="abcProjectProposalScriptV112">
@@ -35093,60 +35196,243 @@ if(typeof buildFundPrintV35==='function'){
     wuqaSchool: { add: 'เพิ่มเกณฑ์' }, wuqaProgram: { add: 'เพิ่มเกณฑ์' }, activities: { add: 'เพิ่มกิจกรรม' }, items: { add: 'เพิ่มรายการงบ' }
   };
   function rowHtml(name, i) {
-    var p = name + '.' + i + '.', L = LISTS[name], n = i + 1, body, cls = '';
-    var b = function (key, ph, aria, o) { return f('', p + key, Object.assign({ bare: true, ph: ph, aria: aria + ' แถวที่ ' + n }, o || {})); };
-    if (name === 'wuqaSchool' || name === 'wuqaProgram') { cls = 'b-two'; body = b('main', 'เกณฑ์หลัก', 'เกณฑ์หลัก') + b('sub', 'เกณฑ์ย่อย', 'เกณฑ์ย่อย', { area: 1, rows: 1, sm: 1 }); }
-    else if (name === 'activities') { cls = 'b-act'; body = b('when', 'วัน/เวลา', 'วัน/เวลา') + b('what', 'กิจกรรม', 'กิจกรรม', { area: 1, rows: 1, sm: 1 }) + b('who', 'สถานที่/ผู้รับผิดชอบ', 'สถานที่หรือผู้รับผิดชอบ'); }
-    else if (name === 'items') {
-      cls = 'b-bud'; var it = S.items[i], sr = sources(), cur = srcOf(it);
-      body = b('desc', 'เช่น ค่าอาหารว่างและเครื่องดื่ม', 'รายการ') + b('qty', 'จำนวน', 'จำนวน', { im: 1 }) + b('unit', 'หน่วย', 'หน่วย') + b('times', 'ครั้ง/มื้อ', 'จำนวนครั้งหรือมื้อ', { im: 1 }) + b('price', 'ราคา/หน่วย', 'ราคาต่อหน่วย', { im: 1 }) +
-        '<select class="pj-in" data-p="' + p + 'src" aria-label="แหล่งงบ แถวที่ ' + n + '"><option value="">' + (sr.length ? 'เลือกแหล่งงบ' : 'ยังไม่เลือกแหล่งงบ') + '</option>' + sr.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-        '<div class="amt" data-amt="' + i + '">' + money(amountOf(it)) + '</div>';
-    } else body = b('text', L.ph, L.add.replace('เพิ่ม', ''), { area: 1, rows: 1, sm: 1 });
-    return '<div class="pj-item"><span class="no">' + (L.pre || '') + n + '</span><div class="body ' + cls + '">' + body + '</div><button type="button" class="pj-btn x bad" data-del="' + name + '.' + i + '" aria-label="ลบแถวที่ ' + n + '">✕</button></div>';
+var p = name + '.' + i + '.', L = LISTS[name], n = i + 1;
+var b = function (key, ph, aria, im) { return f('', p + key, { bare: true, ph: ph, aria: aria + ' แถวที่ ' + n, area: 1, rows: 1, im: im }); };
+var x = '<button type="button" class="x" data-del="' + name + '.' + i + '" aria-label="ลบแถวที่ ' + n + '">✕</button>';
+var td = function (l, h, c) { return '<td data-l="' + l + '"' + (c ? ' class="' + c + '"' : '') + '>' + h + '</td>'; }, xc = '<td class="xc">' + x + '</td>';
+if (name === 'wuqaSchool' || name === 'wuqaProgram') return '<tr>' + td('เกณฑ์หลัก', b('main', 'เกณฑ์หลัก', 'เกณฑ์หลัก')) + td('เกณฑ์ย่อย', b('sub', 'เกณฑ์ย่อย', 'เกณฑ์ย่อย')) + xc + '</tr>';
+if (name === 'activities') return '<tr>' + td('วัน/เวลา', b('when', '09.00–12.00 น.', 'วัน/เวลา')) + td('กิจกรรม', b('what', 'ทำอะไร', 'กิจกรรม')) + td('สถานที่/ผู้รับผิดชอบ', b('who', 'ที่ไหน ใครดูแล', 'สถานที่หรือผู้รับผิดชอบ')) + xc + '</tr>';
+if (name === 'items') {
+var it = S.items[i], sr = sources(), cur = srcOf(it);
+return '<tr>' + td('รายการ', b('desc', 'เช่น ค่าอาหารว่าง', 'รายการ') + (sr.length > 1 ? '<select class="pj-in" data-p="' + p + 'src" aria-label="แหล่งงบ แถวที่ ' + n + '"><option value="">ใช้งบไหน?</option>' + sr.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' : '')) +
+td('จำนวน', b('qty', '1', 'จำนวน', 1), 'num') + td('หน่วย', b('unit', 'คน', 'หน่วย')) + td('ครั้ง/มื้อ', b('times', '1', 'จำนวนครั้งหรือมื้อ', 1), 'num') + td('ราคา/หน่วย', b('price', '0', 'ราคาต่อหน่วย', 1), 'num') +
+'<td class="num" data-l="รวม (บาท)"><span data-amt="' + i + '">' + money(amountOf(it)) + '</span></td>' + xc + '</tr>';
+}
+return '<div class="pj-item"><span class="no">' + (L.pre ? L.pre + n : n + ')') + '</span><div class="body">' + b('text', L.ph, L.add.replace('เพิ่ม', '')) + '</div>' + x + '</div>';
   }
-  function listHtml(name) { return S[name].map(function (_, i) { return rowHtml(name, i); }).join('') + '<button type="button" class="pj-btn sm" data-add="' + name + '">＋ ' + LISTS[name].add + '</button>'; }
+var HEAD = {
+wuqaSchool: [['', 'เกณฑ์หลัก'], ['', 'เกณฑ์ย่อย']], wuqaProgram: [['', 'เกณฑ์หลัก'], ['', 'เกณฑ์ย่อย']],
+activities: [['24%', 'วัน/เวลา'], ['', 'กิจกรรม'], ['28%', 'สถานที่/ผู้รับผิดชอบ']],
+items: [['', 'รายการ'], ['12%', 'จำนวน'], ['12%', 'หน่วย'], ['11%', 'ครั้ง'], ['14%', 'ราคา/หน่วย'], ['16%', 'รวม (บาท)']]
+};
+function listHtml(name) {
+var rows_ = S[name].map(function (_, i) { return rowHtml(name, i); }).join(''), h = HEAD[name];
+if (h) rows_ = '<table class="rs"><colgroup>' + h.map(function (c) { return '<col' + (c[0] ? ' style="width:' + c[0] + '"' : '') + '>'; }).join('') + '<col style="width:27px"></colgroup><thead><tr>' + h.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '<td class="xc"></td></tr></thead><tbody>' + rows_ + '</tbody></table>';
+return rows_ + '<button type="button" class="more" data-add="' + name + '"' + (h ? ' style="padding-left:4px"' : '') + '>+ ' + LISTS[name].add + '</button>';
+}
   function box(name) { return '<div data-list="' + name + '">' + listHtml(name) + '</div>'; }
-  function drawList(name) { var e = view.querySelector('[data-list="' + name + '"]'); if (e) e.innerHTML = listHtml(name); }
-  function card(id, title, html, sub) { return '<section class="pj-card" id="' + id + '"><h3>' + title + '</h3>' + (sub ? '<p class="pj-sub" style="margin:-6px 0 12px">' + sub + '</p>' : '') + html + '</section>'; }
+function drawList(name) { var e = view.querySelector('[data-list="' + name + '"]'); if (e) { e.innerHTML = listHtml(name); grow(); } }
+var CAN_GROW = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+function grow(one) { if (CAN_GROW) return; (one ? [one] : view.querySelectorAll('.pj-paper textarea')).forEach(function (t) { t.style.height = 'auto'; t.style.height = Math.max(30, t.scrollHeight) + 'px'; }); }
 
-  var NAV = [['pj-a', 'ข้อมูลหลัก'], ['pj-b', 'ความสอดคล้อง'], ['pj-c', 'เนื้อหา'], ['pj-d', 'กิจกรรม'], ['pj-e', 'ตัวชี้วัด'], ['pj-f', 'งบประมาณ'], ['pj-g', 'ความเสี่ยง'], ['pj-h', 'ตรวจ'], ['pj-w', 'ไฟล์ Word']];
+/* ---------- หน้ากระดาษ ---------- */
   function drawEditor() {
-    var ai = function (k, t) { return '<button type="button" class="pj-btn sm" data-ai="' + k + '">✨ ' + t + '</button>'; };
-    var H = function (t, k) { return '<div class="pj-h"><h3>' + t + '</h3><button type="button" class="pj-btn sm" data-rw="' + k + '">✨ AI เขียนใหม่</button></div>'; };
-    composing = false; undo = null;
+var T = function (path, ph, aria, o) { return f('', path, Object.assign({ bare: 1, area: 1, rows: 1, ph: ph, aria: aria || ph }, o || {})); };
+var H = function (t, k) { return '<h3><span>' + t + '</span>' + (k ? '<button type="button" class="fix" data-rw="' + k + '">ให้ AI ช่วยเขียน</button>' : '') + '</h3>'; };
+composing = false; undo = null; skipped = {}; asking = null;
     view.innerHTML =
-      '<div class="pj-row pj-between" style="margin-bottom:14px"><div><h2>' + (META.revision ? 'แก้ไขโครงการ' : 'เขียนโครงการใหม่') + '</h2>' +
-      '<p class="pj-sub">กรอกตามแบบเสนอโครงการ 15 ข้อ ร่างจะเก็บไว้ในเครื่องนี้จนกว่าจะบันทึก</p></div><button type="button" class="pj-btn" data-act="back">← รายการโครงการ</button></div>' +
-      (META.note ? '<div class="pj-note">' + esc(META.note) + '</div>' : '') + aiCard() +
-      '<nav class="pj-nav" aria-label="ส่วนของแบบฟอร์ม">' + NAV.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
-      card('pj-a', '1. ข้อมูลหลัก', '<div class="pj-grid">' + f('ชื่อโครงการ', 'projectName', { full: 1 }) + f('ปีงบประมาณ (พ.ศ.)', 'fiscalYear', { im: 1 }) + f('สาขาวิชา/หน่วยงาน', 'program') +
-        '<div class="pj-full"><div class="pj-row"><b style="font-size:13px;font-weight:500">แหล่งงบ</b>' + ck('งบกองทุนสำนักวิชาฯ', 'srcFund') + ck('งบ มวล.', 'srcWu') + '</div></div>' +
-        f('แหล่งงบอื่น', 'srcOther', { hint: '(ถ้ามี) จะแสดงในข้อ 12' }) + '<div style="align-self:end">' + ck('มีการเดินทางไปต่างประเทศ', 'abroad') + '</div></div>') +
-      card('pj-b', '2–4. ความสอดคล้อง', '<div class="pj-grid">' + f('แผนยุทธศาสตร์ระยะ 5 ปี', 'planPeriod', { full: 1 }) +
-        f('ประเด็นยุทธศาสตร์', 'st.issue', { area: 1, rows: 2 }) + f('เป้าประสงค์เชิงยุทธศาสตร์', 'st.goal', { area: 1, rows: 2 }) + f('กลยุทธ์ที่', 'st.strategy', { area: 1, rows: 2 }) + f('มาตรการที่', 'st.measure', { area: 1, rows: 2 }) +
-        f('ตัวชี้วัดระดับมหาวิทยาลัย', 'st.kpiUni', { area: 1, rows: 2 }) + f('ค่าเป้าหมาย (มหาวิทยาลัย)', 'st.tgtUni', { area: 1, rows: 2 }) + f('ตัวชี้วัดระดับหน่วยงาน', 'st.kpiUnit', { area: 1, rows: 2 }) + f('ค่าเป้าหมาย (หน่วยงาน)', 'st.tgtUnit', { area: 1, rows: 2 }) + '</div>' +
-        '<h3 style="margin-top:20px">3.1 WUQA ระดับสำนักวิชา</h3>' + box('wuqaSchool') + '<h3 style="margin-top:20px">3.2 WUQA ระดับหลักสูตร</h3>' + box('wuqaProgram') +
-        '<h3 style="margin-top:20px">4. วัตถุประสงค์กองทุน/ภารกิจสำนักวิชา</h3><div class="pj-grid"><div>' + ck('วัตถุประสงค์กองทุนสำนักวิชาข้อที่', 'ckObj') + f('', 'fundObj', { bare: 1, aria: 'วัตถุประสงค์กองทุนข้อที่' }) + '</div><div>' + ck('ภารกิจสำนักวิชา', 'ckMission') + f('', 'mission', { bare: 1, aria: 'ภารกิจสำนักวิชา' }) + '</div></div>') +
-      card('pj-c', '5–8. เนื้อหาโครงการ', '<h3>5. ผู้รับผิดชอบโครงการ</h3>' + box('responsible') +
-        H('6. หลักการและเหตุผล', 'rationale') + f('', 'rationale', { bare: 1, area: 1, rows: 9, aria: 'หลักการและเหตุผล', ph: 'ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่ใน Word' }) +
-        H('7. วัตถุประสงค์ของโครงการ', 'objectives') + box('objectives') + H('8. ประโยชน์ที่คาดว่าจะได้รับ', 'benefits') + box('benefits')) +
-      card('pj-d', '9–10. กิจกรรมและระยะเวลา', '<h3>9. กิจกรรมหลักและกำหนดการ</h3>' + box('activities') + '<h3 style="margin-top:20px">10. ระยะเวลาดำเนินโครงการ</h3><div class="pj-grid">' + f('วันเริ่ม', 'startDate', { type: 'date' }) + f('วันสิ้นสุด', 'endDate', { type: 'date' }) + f('สถานที่', 'place', { full: 1 }) + '</div><p class="pj-sub" id="pjPeriod"></p>') +
-      card('pj-e', '11. ผลสัมฤทธิ์และตัวชี้วัด', f('กลุ่มเป้าหมาย', 'target', { ph: 'เช่น นักศึกษาชั้นปีที่ 3 จำนวน 130 คน' }) + H('ผลผลิต', 'outputs') + box('outputs') + H('ผลลัพธ์', 'outcomes') + box('outcomes')) +
-      card('pj-f', '12. งบประมาณ', '<div class="pj-budhead b-bud"><span>รายการ</span><span>จำนวน</span><span>หน่วย</span><span>ครั้ง/มื้อ</span><span>ราคา/หน่วย</span><span>แหล่งงบ</span><span style="text-align:right">รวม (บาท)</span></div>' + box('items') +
-        '<div class="pj-total"><div id="pjSrcSum" class="pj-sub"></div><b id="pjTotal"></b></div><div id="pjRoute" class="pj-note" style="margin:12px 0"></div>' + f('หมายเหตุงบประมาณ', 'budgetNote', { hint: '(ถ้ามี) เช่น ขอถัวเฉลี่ยทุกรายการ' }), 'ช่อง "จำนวน" หรือ "ครั้ง/มื้อ" ที่เว้นว่างจะนับเป็น 1') +
-      card('pj-g', '13–15. ความพร้อม ความเสี่ยง ผู้เสนอ', f('13. ความพร้อมของโครงการ', 'readiness', { area: 1, rows: 3 }) + H('14. ความเสี่ยง', 'risks') + box('risks') + H('แนวทางลดความเสี่ยง', 'mitigations') + box('mitigations') +
-        '<h3 style="margin-top:20px">15. ผู้เสนอโครงการ</h3><div class="pj-grid">' + f('ชื่อ-สกุล', 'proposer') + f('ตำแหน่ง', 'proposerPosition', { area: 1, rows: 1, sm: 1 }) + '</div>') +
-      card('pj-h', 'ตรวจก่อนดาวน์โหลด', '<div id="pjChecks"></div><div class="pj-row" style="margin-top:14px">' + ai('draft', 'คัดลอกคำสั่งร่างเหตุผล') + ai('review', 'คัดลอกคำสั่งตรวจความสอดคล้อง') + '</div>' +
-        '<p class="pj-sub">ใช้เมื่อโควตา AI ในระบบเต็ม: นำคำสั่งไปวางใน Claude, Gemini หรือ ChatGPT เอง คำสั่งไม่รวมช่องชื่อผู้รับผิดชอบ ผู้เสนอ และช่องสถานที่/ผู้รับผิดชอบ แต่ถ้าพิมพ์ชื่อคนไว้ในเนื้อหา ควรลบก่อนส่ง</p>' +
-        '<div class="pj-row" style="margin-top:14px">' + '<label class="pj-ck"><input type="checkbox" id="pjShared"' + (META.visibility === 'SHARED' ? ' checked' : '') + '> แชร์เป็นต้นแบบให้ผู้ใช้ทุกคนในระบบเปิดดูและคัดลอกได้</label>' +
-        '<label class="pj-ck"><input type="checkbox" id="pjFinal"' + (META.status === 'FINAL' ? ' checked' : '') + '> ทำเสร็จแล้ว (ฉบับสมบูรณ์)</label></div>') +
-      card('pj-w', 'Word ฉบับที่แก้เสร็จแล้ว', '<div id="pjFile"></div>', 'แก้ต่อใน Word แล้วอัปโหลดฉบับล่าสุดเก็บไว้ที่นี่ ปีหน้าเลือกโครงการนี้เป็นต้นแบบ AI จะอ่านจากไฟล์นี้') +
-      '<div class="pj-dock"><div class="st" id="pjStatus" role="status"></div><button type="button" class="pj-btn" data-act="undo" id="pjUndo" hidden>↶ ย้อนกลับ</button><button type="button" class="pj-btn" data-act="check">ตรวจ</button><button type="button" class="pj-btn" data-act="word">⬇ ดาวน์โหลด Word</button><button type="button" class="pj-btn pri" data-act="save">บันทึก</button></div>';
-    refresh(); drawFile(); status(dirty ? 'มีการแก้ไขที่ยังไม่บันทึกเข้าระบบ' : META.revision ? 'บันทึกแล้ว' : 'ยังไม่ได้บันทึก');
+'<div class="pj-row pj-between" style="margin-bottom:14px"><button type="button" class="pj-btn" data-act="back">โครงการทั้งหมด</button><p class="pj-sub" style="margin:0;align-self:center">คลิกตรงไหนของเอกสารก็พิมพ์แก้ได้เลย</p></div>' +
+(META.note ? '<div class="pj-note">' + esc(META.note) + '</div>' : '') +
+'<div class="pj-work"><article class="pj-paper" aria-label="เอกสารโครงการ">' +
+'<div class="hd">แบบเสนอโครงการ ประจำปีงบประมาณ พ.ศ. <input type="text" class="pj-in" data-p="fiscalYear" inputmode="numeric" size="4" aria-label="ปีงบประมาณ" value="' + esc(S.fiscalYear) + '"><br>' + f('', 'program', { bare: 1, aria: 'สาขาวิชาหรือหน่วยงาน' }).replace('<input', '<input size="' + Math.max(18, str(S.program).length) + '"') + ' สำนักวิชาการบัญชีและการเงิน<br>มหาวิทยาลัยวลัยลักษณ์</div>' +
+'<div style="text-align:center;margin:10px 0 16px">' + ck('งบกองทุนสำนักวิชาฯ', 'srcFund') + ck('งบ มวล.', 'srcWu') + '<div class="ln" style="justify-content:center"><span>งบอื่น</span><span style="flex:0 1 260px">' + T('srcOther', 'ถ้ามี พิมพ์ชื่อแหล่งงบ', 'แหล่งงบอื่น') + '</span></div></div>' +
+'<h3 id="pj-a"><span class="ln" style="flex:1"><b>1. ชื่อโครงการ :</b>' + T('projectName', 'ตั้งชื่อโครงการ', 'ชื่อโครงการ') + '</span></h3>' +
+'<h3 id="pj-b"><span>2. ความสอดคล้องกับแผนยุทธศาสตร์ มหาวิทยาลัยวลัยลักษณ์</span><button type="button" class="fix" data-act="pickst">เลือกจากแผน มวล.</button></h3>' +
+'<table class="st"><thead><tr><th>ประเด็นยุทธศาสตร์ กลยุทธ์ มาตรการ</th><th style="width:33%">ตัวชี้วัดหลัก</th><th style="width:22%">ค่าเป้าหมาย</th></tr></thead><tbody><tr><td rowspan="2"><b>ประเด็นยุทธศาสตร์</b>' + T('st.issue', 'เลือกจากแผน หรือพิมพ์', 'ประเด็นยุทธศาสตร์') + '<b>เป้าประสงค์</b>' + T('st.goal', 'เป้าประสงค์') + '<b>กลยุทธ์ที่</b>' + T('st.strategy', 'กลยุทธ์') + '<b>มาตรการที่</b>' + T('st.measure', 'มาตรการ') + '</td><td><b>ระดับมหาวิทยาลัย</b>' + T('st.kpiUni', 'ตัวชี้วัดมหาวิทยาลัย') + '</td><td>' + T('st.tgtUni', 'เป้าหมาย', 'ค่าเป้าหมายมหาวิทยาลัย') + '</td></tr><tr><td><b>ระดับหน่วยงาน</b>' + T('st.kpiUnit', 'ตัวชี้วัดของสำนักวิชา', 'ตัวชี้วัดหน่วยงาน') + '</td><td>' + T('st.tgtUnit', 'เป้าหมาย', 'ค่าเป้าหมายหน่วยงาน') + '</td></tr></tbody></table><p class="pj-sub" id="pjStNote"></p>' +
+'<h3>3. ความสอดคล้องกับการประกันคุณภาพ WUQA</h3><h4>3.1 ระดับสำนักวิชา</h4>' + box('wuqaSchool') + '<h4>3.2 ระดับหลักสูตร</h4>' + box('wuqaProgram') +
+'<h3>4. ความสอดคล้องกับวัตถุประสงค์กองทุน/ภารกิจสำนักวิชา</h3><div class="ln">' + ck('วัตถุประสงค์กองทุนสำนักวิชาข้อที่', 'ckObj') + T('fundObj', 'ระบุข้อ', 'วัตถุประสงค์กองทุนข้อที่') + '</div><div class="ln">' + ck('ภารกิจสำนักวิชา', 'ckMission') + T('mission', 'ระบุภารกิจ', 'ภารกิจสำนักวิชา') + '</div>' +
+H('5. ผู้รับผิดชอบโครงการ') + box('responsible') +
+'<div id="pj-c"></div>' + H('6. หลักการและเหตุผล', 'rationale') + T('rationale', 'เล่าว่าทำไมต้องทำโครงการนี้ หรือกด “ให้ AI ช่วยเขียน”', 'หลักการและเหตุผล') +
+H('7. วัตถุประสงค์ของโครงการ', 'objectives') + box('objectives') + H('8. ประโยชน์ที่คาดว่าจะได้รับ', 'benefits') + box('benefits') +
+H('9. กิจกรรมหลักและกำหนดการ') + box('activities') +
+H('10. ระยะเวลาดำเนินโครงการ') + '<div class="dt">วันที่ ' + f('', 'startDate', { bare: 1, type: 'date', aria: 'วันเริ่ม' }) + ' ถึง ' + f('', 'endDate', { bare: 1, type: 'date', aria: 'วันสิ้นสุด' }) + '</div><div class="ln"><span>ณ</span>' + T('place', 'สถานที่จัด', 'สถานที่') + '</div><p class="pj-sub" id="pjPeriod"></p>' +
+H('11. ผลสัมฤทธิ์และตัวชี้วัดความสำเร็จ') + '<div class="ln"><b>กลุ่มเป้าหมาย</b>' + T('target', 'เช่น นักศึกษาชั้นปีที่ 3 จำนวน 130 คน', 'กลุ่มเป้าหมาย') + '</div>' + H('ผลผลิต', 'outputs') + box('outputs') + H('ผลลัพธ์', 'outcomes') + box('outcomes') +
+'<div id="pj-f"></div>' + H('12. งบประมาณ') + box('items') + '<div class="pj-total"><div id="pjSrcSum" class="pj-sub" style="margin:0"></div><b id="pjTotal"></b></div><p id="pjRoute" class="pj-sub"></p><div>' + ck('มีการเดินทางไปต่างประเทศ', 'abroad') + '</div><div class="ln"><span>หมายเหตุ</span>' + T('budgetNote', 'เช่น ขอถัวเฉลี่ยทุกรายการ (ไม่มีก็เว้นได้)', 'หมายเหตุงบประมาณ') + '</div>' +
+H('13. ความพร้อมของโครงการ') + T('readiness', 'เช่น มีห้องและวิทยากรพร้อม', 'ความพร้อมของโครงการ') +
+H('14. ความเสี่ยงของโครงการ', 'risks') + box('risks') + H('แนวทางลดความเสี่ยง', 'mitigations') + box('mitigations') +
+'<h3>15. ผู้เสนอโครงการ</h3><div class="sign">ลงชื่อ ....................................................' + T('proposer', 'ชื่อ-สกุล', 'ผู้เสนอโครงการ') + T('proposerPosition', 'ตำแหน่ง') + '</div></article>' +
+'<aside class="pj-side" aria-label="ผู้ช่วย"><section class="pj-help" id="pjAsk" aria-live="polite"></section><section class="pj-help" id="pjSt"></section>' + aiCard() +
+'<details class="pj-help"><summary>แชร์ เก็บไฟล์ และอื่น ๆ</summary><label class="pj-ck"><input type="checkbox" id="pjShared"' + (META.visibility === 'SHARED' ? ' checked' : '') + '> แชร์เป็นต้นแบบให้คนในสำนักวิชาเปิดดูและคัดลอกได้</label><label class="pj-ck"><input type="checkbox" id="pjFinal"' + (META.status === 'FINAL' ? ' checked' : '') + '> เสร็จสมบูรณ์แล้ว</label>' +
+'<p style="margin-top:10px"><b>แก้ต่อใน Word แล้ว?</b> เก็บฉบับล่าสุดไว้ที่นี่ ปีหน้าใช้เป็นต้นแบบได้</p><div id="pjFile"></div>' +
+'<p style="margin-top:14px">ถ้าโควตา AI ในระบบเต็ม คัดลอกคำสั่งไปใช้กับ AI ตัวอื่นได้ ลบชื่อบุคคลในเนื้อหาก่อนส่ง</p><button type="button" class="pj-link" data-ai="draft">คัดลอกคำสั่งร่างเหตุผล</button> <button type="button" class="pj-link" data-ai="review">คัดลอกคำสั่งตรวจโครงการ</button></details></aside></div>' +
+'<div class="pj-dock"><div class="st" id="pjStatus" role="status"></div><button type="button" class="pj-btn" data-act="undo" id="pjUndo" hidden>ย้อนกลับ</button><button type="button" class="pj-btn" data-act="word">ดาวน์โหลด Word</button><button type="button" class="pj-btn pri" data-act="save">บันทึก</button></div>';
+refresh(); drawFile(); grow(); status(dirty ? 'เก็บร่างไว้ในเครื่องนี้แล้ว กดบันทึกเพื่อเก็บเข้าระบบ' : META.revision ? 'บันทึกแล้ว' : 'ยังไม่ได้บันทึก');
+loadPlan().then(function () { if (!S) return; if (META.matchNow) { META.matchNow = false; var m = current() ? null : suggest(matchText(), 1)[0]; if (m) { pick(m.i, m.g, m.s, m.m, true); return; } } refresh(true); }, function () {});
+}
+/* ---------- V128: แผนยุทธศาสตร์ มวล. 2568-2570 ---------- */
+var PLAN = null, FLAT = [], planP = null;
+var PLAN_URL = (window.__ABC_ON_GITHUB__ ? '' : 'https://nsreborn.github.io/abc-smart-forms-plus/') + 'wu-strategy-2568-2570.json?v=2';
+function loadPlan() {
+return planP || (planP = fetch(PLAN_URL).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+PLAN = j; var df = {};
+j.issues.forEach(function (i) { i.goals.forEach(function (g) { g.st.forEach(function (s) { s.m.forEach(function (m) { FLAT.push({ i: i, g: g, s: s, m: m, w: words(m[1]), w2: words(s.t + ' ' + g.t) }); }); }); }); });
+FLAT.forEach(function (x) { x.all = {}; x.w.concat(x.w2).forEach(function (w) { x.all[w] = 1; }); Object.keys(x.all).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+IDF = function (w) { return df[w] ? Math.log(1 + FLAT.length / df[w]) : 0; }; return j;
+}).catch(function (e) { planP = null; throw e; }));
+}
+var IDF = function () { return 0; }, SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+var STOP = ' การ ความ และ ของ ให้ ใน ที่ เพื่อ มี เป็น ได้ จาก กับ ด้าน โดย ต่อ ตาม หรือ จัด ทำ จัดทำ ส่งเสริม สนับสนุน พัฒนา มหาวิทยาลัย โครงการ กิจกรรม จำนวน สำนัก วิชา สำนักวิชา ร้อยละ ระดับ นักศึกษา คน วัน ปี อย่าง ต่าง ๆ รวม แก่ สู่ เช่น ไม่ บาท ชั้น ผู้ นัก งาน ';
+function words(t) {
+t = String(t || '').toLowerCase(); var a = SEG ? Array.from(SEG.segment(t)).filter(function (x) { return x.isWordLike; }).map(function (x) { return x.segment; }) : t.split(/[\s,()\/]+/);
+return a.filter(function (w, i) { return w.length > 1 && !/^\d+$/.test(w) && STOP.indexOf(' ' + w + ' ') < 0 && a.indexOf(w) === i; });
+}
+// คำที่คนใช้จริง → มาตรการในแผน (ประเด็น/มาตรการ)
+var HINT = [
+[/แนะแนว|ประชาสัมพันธ์หลักสูตร|ประชาสัมพันธ์.*(บัญชี|สาขา)|รับนักศึกษา|open ?house|มัธยม|road ?show/i, '1/28 1/27'], [/ต่างประเทศ|แลกเปลี่ยน|มาเลเซีย|สิงคโปร์|เวียดนาม|ญี่ปุ่น|จีน|นานาชาติ|outbound|inbound/i, '1/33'],
+[/exit ?exam|ติว|ทบทวน|สอบ|cpa|tfrs|มาตรฐานการบัญชี/i, '1/57 1/56'], [/สหกิจ.*(ต่างประเทศ|อาเซียน)/, '1/53 1/52'], [/สหกิจ|ฝึกงาน/, '1/49 1/50'], [/ดูงาน|สถานประกอบการ|สัญจร/, '1/37 1/50'],
+[/\bai\b|ปัญญาประดิษฐ์|excel|canva|power ?bi|โปรแกรม|ดิจิทัล|ไอที|คอมพิวเตอร์/i, '1/60 1/48 1/61'], [/อังกฤษ|toeic|ภาษา/i, '1/47 1/61'], [/ศิษย์เก่า|คืนสู่เหย้า/, '1/78 1/73'],
+[/ปฐมนิเทศ|ปัจฉิม|รุ่นพี่|รุ่นน้อง|สานสัมพันธ์|กลุ่มสัมพันธ์|ภาคภูมิใจ|ภูมิใจ|ไหว้ครู/, '1/72 1/65'], [/จิตอาสา|ความดี|คนดี|passport|คุณธรรม/i, '1/66 1/65'], [/แข่งขัน|ประกวด|รางวัล/, '1/69 1/68'],
+[/อาชีพ|soft ?skill|ผู้ประกอบการ|sme|สมัครงาน|สัมภาษณ์งาน|บุคลิกภาพ/i, '1/35 1/34'], [/ชุมชน|บริการวิชาการ|วิสาหกิจ|ชาวบ้าน/, '3/5 3/9 3/6'], [/วิจัย|ตีพิมพ์|scopus|บทความ/i, '2/9 2/4'], [/ตำแหน่งทางวิชาการ|ตำรา|หนังสือ/, '1/5 1/4'],
+[/ukpsf|fellow/i, '1/40 1/39'], [/\bemi\b/i, '1/38'], [/สายปฏิบัติการ|สายสนับสนุน|คู่มือ/, '1/18 1/12'], [/พัฒนาบุคลากร|พัฒนาอาจารย์/, '1/11 1/12'], [/วัฒนธรรม|สงกรานต์|ลอยกระทง|ประเพณี/, '1/81'],
+[/จริยธรรม|จรรยาบรรณ/, '1/65 1/63'], [/หลักสูตรระยะสั้น|short ?course|reskill|upskill/i, '1/35 5/9'], [/(พัฒนา|ปรับปรุง|วิพากษ์|ทบทวน)หลักสูตร|aun/i, '1/31 1/32'], [/sdg|สิ่งแวดล้อม|ขยะ|คาร์บอน/i, '3/23 3/29'], [/แผนกลยุทธ์|แผนปฏิบัติการ|แผนยุทธศาสตร์|ความเสี่ยงองค์กร/, '1/14 1/16'], [/ห้องเรียน|ห้องปฏิบัติการ/, '1/43 1/45']
+];
+function matchText() { return [S.projectName, S.projectName, META && META.brief || '', S.target].concat(S.objectives.map(function (x) { return x.text; }), S.activities.map(function (x) { return x.what; })).join(' '); }
+function suggest(text, n) {
+if (!PLAN) return []; var name = S ? str(S.projectName) : '', q = words(text), boost = {};
+HINT.forEach(function (h) { var w = h[0].test(name) ? 2 : h[0].test(text) ? 1 : 0; if (w) h[1].split(' ').forEach(function (k, i) { boost[k] = (boost[k] || 0) + w * (i ? 7 : 10); }); });
+return FLAT.map(function (x) {
+var sc = boost[x.i.n + '/' + x.m[0]] || 0; q.forEach(function (w) { var d = IDF(w); if (d) { if (x.w.indexOf(w) >= 0) sc += d; else if (x.all[w]) sc += d * .35; } });
+return { x: x, sc: sc / (1 + x.w.length / 90) };
+}).filter(function (r) { return r.sc > 4; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, n || 3).map(function (r) { return r.x; });
+}
+function target(k) {   // ค่าเป้าหมายตามปีงบประมาณ + การปรับปี 2569 ที่สภาฯ เห็นชอบ
+var y = num(S.fiscalYear), i = y - 2568; if (i < 0 || i > 2) return { n: k.n, t: '' };
+if (y === 2569 && k.r69) return { n: k.n69 || k.n, t: k.r69 }; return { n: k.n, t: k.v[i] || '' };
+}
+function kpis(x) {
+var q = words(x.m[1] + ' ' + S.projectName + ' ' + S.objectives.map(function (o) { return o.text; }).join(' ')), n = x.m[0], pref = x.i.n === 1 ? { 56: '34', 57: '34', 33: '22', 28: '17', 27: '15', 49: '31', 50: '31', 52: '31', 53: '31', 47: '30', 34: '23', 35: '23', 36: '23', 65: '35', 66: '35', 67: '35', 63: '35', 69: '37', 68: '37', 70: '37', 72: '38', 73: '38', 78: '38', 40: '26', 39: '26', 38: '25', 31: '19', 32: '19', 48: '34', 60: '34', 61: '34' }[n] : '';
+return x.g.k.map(function (k) { var w = words(k.n); return { k: k, s: (pref && k.c.split('-')[2] === pref ? 50 : 0) + q.reduce(function (a, b) { return a + (w.indexOf(b) >= 0 ? 1 : 0); }, 0) / Math.sqrt(w.length + 1) }; }).sort(function (a, b) { return b.s - a.s; }).map(function (r) { return r.k; });
+}
+function setKpi(k) { var t = target(k); S.st.kpiUni = k.c + ' ' + t.n; S.st.tgtUni = t.t; }
+function pick(i, g, s, m, auto) {
+var x = FLAT.filter(function (r) { return r.i === i && r.m === m; })[0]; if (!x) return;
+S.st.issue = 'ที่ ' + i.n + ' ' + i.t; S.st.goal = 'ที่ ' + g.n + ' ' + g.t; S.st.strategy = s.n + ' ' + s.t; S.st.measure = m[0] + ' ' + m[1];
+var k = kpis(x)[0]; if (k) setKpi(k); META.stAuto = !!auto; META.stAsk = false; syncSt(); touched(); refresh(true);
+}
+function syncSt() { Object.keys(S.st).forEach(function (k) { var e = view.querySelector('[data-p="st.' + k + '"]'); if (e) { e.value = S.st[k]; e.classList.remove('pj-miss'); } }); grow(); }
+function current() { var t = str(S.st.measure).replace(/^\d+\s*/, ''), is = (/(\d)/.exec(S.st.issue) || [])[1]; return t && FLAT.filter(function (x) { return x.m[1] === t && String(x.i.n) === is; })[0]; }
+function drawSt() {
+var e = $('pjSt'); if (!e) return; var c = current(), y = num(S.fiscalYear), cut_ = function (t, n) { return t.length > n ? t.slice(0, n) + '…' : t; };
+if (!PLAN) { e.innerHTML = '<p style="margin:0">กำลังโหลดแผนยุทธศาสตร์ มวล.… ถ้าไม่ขึ้น ยังพิมพ์ในเอกสารเองได้</p>'; return; }
+var chosen = str(S.st.kpiUni).split(' ')[0];
+e.innerHTML = '<h3>ยุทธศาสตร์ มวล.</h3>' + (c ? '<p><b>มาตรการที่ ' + c.m[0] + '</b> ' + esc(cut_(c.m[1], 150)) + '</p><p style="margin-bottom:6px"><b>ตัวชี้วัดที่จะใช้</b> แตะเพื่อเปลี่ยน</p><div class="pj-chips">' + kpis(c).slice(0, e.dataset.all ? 99 : 3).map(function (k) { var t = target(k); return '<button type="button" class="pj-chip wide" data-kpi="' + k.c + '" aria-pressed="' + (k.c === chosen) + '">' + esc(t.n) + '<small>' + k.c + (t.t ? ' เป้าหมายปี ' + y + ': ' + esc(t.t) : ' ไม่มีเป้าหมายของปี ' + y) + '</small></button>'; }).join('') + '</div>' + (!e.dataset.all && c.g.k.length > 3 ? '<button type="button" class="pj-link" data-act="allkpi">ดูตัวชี้วัดทั้งหมดของเป้าประสงค์นี้</button><br>' : '') :
+'<p>' + (str(S.st.strategy) ? 'ข้อความยุทธศาสตร์ในเอกสารไม่ตรงกับแผนปี 2568–2570' : 'ยังไม่ได้เลือก') + '</p>') + '<button type="button" class="pj-link" data-act="pickst">' + (c ? 'เปลี่ยนมาตรการ' : 'เลือกจากแผน') + '</button>';
+var cur = c && c.g.k.filter(function (k) { return k.c === chosen; })[0], note = !c ? '' : y < 2568 || y > 2570 ? 'แผนนี้มีค่าเป้าหมายเฉพาะปี 2568–2570 กรุณาระบุค่าเป้าหมายปี ' + y + ' เอง' : 'ที่มา: แผนยุทธศาสตร์ มวล. 2568–2570' + (y === 2569 && cur && cur.r69 ? ' ใช้ค่าที่ปรับใหม่ของปี 2569' : y === 2570 && cur && cur.r69 ? ' ตัวชี้วัดนี้ถูกปรับในปี 2569 เป็น ' + cur.r69 + ' ควรเช็กค่าปี 2570 ล่าสุดกับส่วนแผนงานฯ' : '');
+if ($('pjStNote')) $('pjStNote').textContent = note;
+}
+function dlg(html) {
+var d = document.createElement('dialog'); d.className = 'pj-dlg'; d.innerHTML = html; document.body.appendChild(d);
+d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.dx')) d.close(); }); d.addEventListener('close', function () { d.remove(); }); d.showModal(); return d;
+}
+function pickDialog() {
+loadPlan().then(function () {
+var d = dlg('<div class="dh"><h3>โครงการนี้ตรงกับยุทธศาสตร์ข้อไหน</h3><button type="button" class="dx" aria-label="ปิด">✕</button><input type="search" placeholder="พิมพ์คำที่เกี่ยวข้อง เช่น สหกิจ ภาษาอังกฤษ ชุมชน" aria-label="ค้นหายุทธศาสตร์"></div><div class="db"></div>'), q = d.querySelector('input'), b = d.querySelector('.db');
+var it = function (x) { return '<button type="button" class="it" data-k="' + FLAT.indexOf(x) + '">' + x.m[0] + '. ' + esc(x.m[1]) + '</button>'; };
+var draw = function () {
+var t = str(q.value).toLowerCase(), h = '', li = 0, ls_ = 0, top = t ? [] : suggest(matchText(), 4);
+if (top.length) h += '<h4>ใกล้เคียงกับโครงการนี้ที่สุด</h4>' + top.map(it).join('');
+var a = FLAT.filter(function (x) { return !t || (x.m[1] + x.s.t + x.g.t).toLowerCase().indexOf(t) >= 0; });
+a.forEach(function (x) { if (li !== x.i.n) { li = x.i.n; ls_ = 0; h += '<h4>ประเด็นที่ ' + x.i.n + ' ' + esc(x.i.t) + '</h4>'; } if (ls_ !== x.s.n) { ls_ = x.s.n; h += '<h5>กลยุทธ์ที่ ' + x.s.n + ' ' + esc(x.s.t) + '</h5>'; } h += it(x); });
+b.innerHTML = a.length ? h : '<p style="padding:20px 0">ไม่พบคำนี้ในแผน ลองใช้คำสั้นลง</p>';
+};
+q.addEventListener('input', draw); b.addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) { var x = FLAT[+k.dataset.k]; d.close(); pick(x.i, x.g, x.s, x.m); status('ใส่ยุทธศาสตร์ในเอกสารแล้ว'); } }); draw();
+}).catch(function () { status('โหลดแผนยุทธศาสตร์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือพิมพ์ในเอกสารได้เลย', true); });
+}
+/* ---------- V128: ผู้ช่วยถามทีละเรื่อง ---------- */
+var skipped = {}, asking = null, askSig = '';
+var THAI_M = { 'ม.ค': 1, 'ก.พ': 2, 'มี.ค': 3, 'เม.ย': 4, 'พ.ค': 5, 'มิ.ย': 6, 'ก.ค': 7, 'ส.ค': 8, 'ก.ย': 9, 'ต.ค': 10, 'พ.ย': 11, 'ธ.ค': 12 };
+MONTH.forEach(function (m, i) { THAI_M[m] = i + 1; });
+var MRE = Object.keys(THAI_M).sort(function (a, b) { return b.length - a.length; }).map(function (x) { return x.replace(/\./g, '\\.\\s?'); }).join('|');
+function arab(t) { return String(t || '').replace(/[๐-๙]/g, function (c) { return String(c.charCodeAt(0) - 0x0E50); }); }
+function parseDates(t, fy) {
+var iso = function (d, m, y) { y = y ? (y < 100 ? 2500 + y : y) : (m >= 10 ? fy - 1 : fy); if (y > 2400) y -= 543; var x = new Date(Date.UTC(y, m - 1, d)); return x.getUTCMonth() === m - 1 ? x.toISOString().slice(0, 10) : ''; }, mo = function (s) { return THAI_M[s.replace(/\s/g, '').replace(/\.$/, '')]; };
+var r = new RegExp('(\\d{1,2})\\s*(?:(' + MRE + ')\\.?\\s*(\\d{4}|\\d{2})?)?\\s*(?:-|–|ถึง(?:วันที่)?|และ)\\s*(\\d{1,2})\\s*(' + MRE + ')\\.?\\s*(\\d{4}|\\d{2}(?!\\d))?').exec(t);
+if (r) { var y2 = r[6] ? +r[6] : 0, m2 = mo(r[5]); return [iso(+r[1], r[2] ? mo(r[2]) : m2, r[3] ? +r[3] : y2), iso(+r[4], m2, y2)]; }
+r = new RegExp('(\\d{1,2})\\s*(' + MRE + ')\\.?\\s*(\\d{4}|\\d{2}(?!\\d))?').exec(t); if (r) { var z = iso(+r[1], mo(r[2]), r[3] ? +r[3] : 0); return [z, z]; }
+return null;
+}
+function parseItems(t) {   // "อาหารว่าง 130 คน 4 มื้อ 35 บาท" → แถวงบประมาณ
+return arab(t).split(/\n|;|,(?!\d{3})|\s+และ(?=ค่า)|\s(?=ค่า[ก-๙])/).map(str).filter(Boolean).map(function (l) {
+var o = { desc: '', qty: '', unit: '', times: '', price: '', src: '' }, rest = l.replace(/(\d),(?=\d{3})/g, '$1'), m, take = function (re, fn) { m = re.exec(rest); if (m) { fn(m); rest = rest.replace(m[0], ' '); } };
+take(/(?:(?:คน|ชั่วโมง|ชม\.?|มื้อ|ชุด|เล่ม|คืน|ห้อง|วัน|คัน|อัน|ชิ้น|ครั้ง)?ละ|ราคา|@|x)?\s*(\d+(?:\.\d+)?)\s*(?:บาท|บ\.)/, function (a) { o.price = a[1]; });
+if (!o.price) take(/(?:ละ|ราคา|@)\s*(\d+(?:\.\d+)?)/, function (a) { o.price = a[1]; });
+take(/(\d+)\s*(มื้อ|ครั้ง|ชั่วโมง|ชม\.?|วัน|คืน)/, function (a) { o.times = a[1]; o.tu = a[2]; });
+take(/(\d+)\s*(คน|ชุด|เล่ม|คัน|ห้อง|ชิ้น|อัน|แผ่น|ใบ|ป้าย|กล่อง|รางวัล|งาน|ผืน|ตัว)/, function (a) { o.qty = a[1]; o.unit = a[2]; });
+if (!o.price) take(/(\d+(?:\.\d+)?)\s*$/, function (a) { o.price = a[1]; });
+if (!o.qty && o.times) { o.qty = o.times; o.unit = o.tu; o.times = ''; } delete o.tu;
+o.desc = rest.replace(/(จำนวน|ราคา|คนละ|ชั่วโมงละ|มื้อละ|ชุดละ|เล่มละ|วันละ|คืนละ|คันละ|ห้องละ|@)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (o.desc && !/^ค่า/.test(o.desc)) o.desc = 'ค่า' + o.desc; return o;
+}).filter(function (o) { return o.desc && num(o.price); });
+}
+function parseBrief(t, p) {   // อ่านประโยคที่เล่า โดยไม่ใช้ AI
+t = arab(t); var fy = num(p.fiscalYear), d = parseDates(t, fy), m;
+if (d) { p.startDate = d[0]; p.endDate = d[1]; }
+if ((m = /((?:นักศึกษา|นักเรียน|อาจารย์|บุคลากร|ผู้เข้าร่วม|ประชาชน|ศิษย์เก่า|ผู้ประกอบการ)[^\d,]{0,40}(?:(?:ปี|ปีที่)\s*\d)?)\s*(?:จำนวน|ประมาณ)?\s*(\d[\d,]*)\s*คน/.exec(t))) p.target = str(m[1]).replace(/ปี\s*(?:ที่)?\s*(\d)/, 'ชั้นปีที่ $1') + ' จำนวน ' + m[2] + ' คน';
+if (/กองทุน/.test(t)) p.srcFund = true; if (/งบ\s*(?:มวล|มหาวิทยาลัย|แผ่นดิน)/.test(t)) p.srcWu = true; if (/มาเลเซีย|สิงคโปร์|ต่างประเทศ|เวียดนาม|ญี่ปุ่น|ลาว|กัมพูชา|อินโดนีเซีย/.test(t)) p.abroad = true;
+if ((m = /(?:ที่|ณ)\s*((?:ห้อง|อาคาร|โรงแรม|โรงเรียน|หอประชุม)[^\n,]{2,40}?)(?=\s+(?:งบ|วันที่|จำนวน|อาหาร|ค่า|วิทยากร)|[,\n]|$)/.exec(t))) p.place = str(m[1]);
+var n = str(t.split('\n')[0].replace(/\s*(?:จำนวน|ประมาณ)?\s*\d[\d,]*\s*คน/, ' ').split(new RegExp('\\s+(?=วันที่|เดือน|งบ|ใช้งบ|อาหาร|ค่า|วิทยากร|\\d{1,2}\\s*(?:-|–)?\\s*\\d{0,2}\\s*(?:' + MRE + '))'))[0].replace(/\s+/g, ' ')).slice(0, 110); p.projectName = /^โครงการ/.test(n) ? n : 'โครงการ' + n;
+var it = parseItems(t.replace(new RegExp('\\d{1,2}[^\\n]{0,14}(?:' + MRE + ')\\.?\\s*\\d{0,4}', 'g'), ' ').split(/(?=อาหาร|ค่า|วิทยากร|ของที่ระลึก|เอกสาร|ป้าย|ที่พัก|รถ)/).slice(1).join('\n')); if (it.length) p.items = it;
+return p;
+}
+function questions() {   // เรียงตามที่คนนึกได้ง่ายก่อน
+var c = checks(), by = function (p) { return c.some(function (x) { return x.k === 'err' && x.p.split('.')[0] === p; }); }, Q = [], add = function (id, t) { Q.push({ id: id, t: t }); };
+if (by('projectName')) add('name', 'โครงการนี้ชื่ออะไร');
+if (!S.startDate || !S.endDate) add('date', 'จัดวันไหน');
+if (by('target')) add('target', 'ใครเข้าร่วม และกี่คน');
+if (!sources().length) add('src', 'ใช้เงินจากไหน');
+if (PLAN && ((META.stAuto && !META.stAsk) || !str(S.st.strategy) || (!current() && !META.stAsk))) add('st', META.stAuto ? 'ระบบเลือกยุทธศาสตร์ให้แล้ว ใช่ข้อนี้ไหม' : 'โครงการนี้ตรงกับยุทธศาสตร์ มวล. ข้อไหน');
+if (!S.items.some(used)) add('items', 'ต้องใช้เงินกับอะไรบ้าง');
+if (!S.activities.some(function (x) { return str(x.what); })) add('act', 'วันงานทำอะไรบ้าง');
+if (!S.ckObj && !S.ckMission) add('fund', 'โครงการนี้ทำตามข้อไหน'); if (by('responsible')) add('resp', 'ใครเป็นหัวหน้าโครงการ');
+[['rationale', 'เขียนหลักการและเหตุผล'], ['objectives', 'เขียนวัตถุประสงค์'], ['benefits', 'เขียนประโยชน์ที่จะได้รับ'], ['outputs', 'เขียนผลผลิต (ตัวชี้วัดเชิงปริมาณ)'], ['outcomes', 'เขียนผลลัพธ์ (ตัวชี้วัดเชิงคุณภาพ)'], ['risks', 'เขียนความเสี่ยง'], ['mitigations', 'เขียนแนวทางลดความเสี่ยง']].forEach(function (x) { if (by(x[0])) add('w:' + x[0], x[1]); });
+if (by('readiness')) add('ready', 'ตอนนี้มีอะไรพร้อมแล้วบ้าง');
+var done = /^(ยังไม่มี(?!รายการ)|ยังไม่ได้เลือกแหล่ง|ข้อ 4|ยังไม่มีรายการงบ)/;
+c.forEach(function (x, i) { if (!done.test(x.t)) Q.push({ id: 'x:' + x.p + ':' + x.t, t: x.t, go: x.p, warn: x.k === 'warn' }); });
+return Q;
+}
+function askHtml(q) {
+var ok = function (t) { return '<div class="pj-row"><button type="button" class="pj-btn pri sm" data-ans="1">' + (t || 'ใส่ในเอกสาร') + '</button><button type="button" class="pj-link" data-ans="skip">ข้ามไปก่อน</button></div>'; }, chip = function (v, t, s) { return '<button type="button" class="pj-chip' + (s ? ' wide' : '') + '" data-ans="' + v + '">' + t + (s ? '<small>' + s + '</small>' : '') + '</button>'; };
+var inp = function (ph, area) { return area ? '<textarea class="pj-in" id="pjAns" rows="3" placeholder="' + esc(ph) + '" aria-label="' + esc(q.t) + '"></textarea>' : '<input class="pj-in" id="pjAns" placeholder="' + esc(ph) + '" aria-label="' + esc(q.t) + '">'; };
+if (q.id === 'name') return inp('เช่น อบรม Excel เพื่องานบัญชี') + ok();
+if (q.id === 'date') return inp('เช่น 15-16 ก.พ. ' + S.fiscalYear) + '<p>พิมพ์แบบที่พูดได้เลย หรือเลือกจากปฏิทินในข้อ 10</p>' + ok();
+if (q.id === 'target') return inp('เช่น นักศึกษาบัญชีปี 3 จำนวน 130 คน') + ok();
+if (q.id === 'src') return '<div class="pj-chips">' + chip('fund', 'งบกองทุนสำนักวิชา') + chip('wu', 'งบ มวล.') + chip('both', 'ทั้งสองงบ') + '</div>' + inp('หรือพิมพ์ชื่องบอื่น') + ok();
+if (q.id === 'st') {
+var c = current(), a = suggest(matchText(), 4).filter(function (x) { return !c || x.m !== c.m; }).slice(0, c ? 2 : 3), B = function (x) { return chip('st' + FLAT.indexOf(x), esc(x.m[1]), 'ประเด็นที่ ' + x.i.n + ' กลยุทธ์ที่ ' + x.s.n + ' มาตรการที่ ' + x.m[0]); };
+return (META.stAuto && c ? '<p>' + esc(c.m[1]) + '<br><small>ประเด็นที่ ' + c.i.n + ' กลยุทธ์ที่ ' + c.s.n + ' มาตรการที่ ' + c.m[0] + '</small></p><button type="button" class="pj-btn pri sm" data-ans="yes" style="margin-bottom:12px">ใช่ ใช้ข้อนี้</button>' + (a.length ? '<p style="margin-bottom:6px">หรือข้อนี้ตรงกว่า</p>' : '') : '') + (a.length ? '<div class="pj-chips">' + a.map(B).join('') + '</div>' : '<p>ยังเดาไม่ได้ ตั้งชื่อโครงการให้ชัดขึ้น หรือเลือกจากแผน</p>') + '<button type="button" class="pj-link" data-act="pickst">ดูทั้งแผน</button> <button type="button" class="pj-link" data-ans="skip">ข้ามไปก่อน</button>';
+}
+if (q.id === 'items') return inp('อาหารว่าง 130 คน 4 มื้อ มื้อละ 35 บาท\nวิทยากร 1 คน 6 ชั่วโมง ชั่วโมงละ 600 บาท', 1) + '<p>พิมพ์บรรทัดละรายการ ระบบแยกลงตารางและคิดเงินให้</p>' + ok('คิดเงินให้เลย');
+if (q.id === 'act') return inp('08.30 ลงทะเบียน\n09.00-12.00 บรรยายการใช้ Excel\n13.00-16.00 ฝึกปฏิบัติ', 1) + '<p>พิมพ์บรรทัดละเรื่อง</p>' + ok();
+if (q.id === 'fund') return '<div class="pj-chips">' + chip('mission', 'ภารกิจสำนักวิชา') + chip('obj', 'วัตถุประสงค์กองทุน') + '</div>' + inp('ระบุข้อหรือภารกิจ เช่น ด้านการผลิตบัณฑิต') + '<button type="button" class="pj-link" data-ans="skip">ข้ามไปก่อน</button>';
+if (q.id === 'resp') return '<div class="pj-chips">' + (str(me().name) ? chip('me', esc(me().name)) : '') + '</div>' + inp('หรือพิมพ์ชื่อ') + ok();
+if (q.id === 'ready') return inp('เช่น มีห้องคอมพิวเตอร์ วิทยากรตอบรับแล้ว', 1) + ok();
+if (q.id.slice(0, 2) === 'w:') return '<p>AI ใช้ข้อมูลที่มีในเอกสารช่วยร่างให้ แล้วคุณแก้ต่อได้</p><div class="pj-row"><button type="button" class="pj-btn pri sm" data-rw="' + q.id.slice(2) + '">ให้ AI ช่วยเขียน</button><button type="button" class="pj-btn sm" data-go="' + q.id.slice(2) + (q.id === 'w:rationale' ? '' : '.0.text') + '">เขียนเอง</button><button type="button" class="pj-link" data-ans="skip">ข้ามไปก่อน</button></div>';
+return '<div class="pj-row"><button type="button" class="pj-btn pri sm" data-go="' + esc(q.go) + '">พาไปแก้</button><button type="button" class="pj-link" data-ans="skip">' + (q.warn ? 'ถูกแล้ว ไม่ต้องแก้' : 'ข้ามไปก่อน') + '</button></div>';
+}
+function drawAsk(force) {
+var e = $('pjAsk'); if (!e) return; var all = questions(), left = all.filter(function (q) { return !skipped[q.id]; }), q = left[0], sig = (q ? q.id : 'end') + '|' + all.length + '|' + (PLAN ? 1 : 0) + '|' + (q && q.id === 'st' ? S.st.measure + S.projectName : '');
+if (!force && sig === askSig && e.innerHTML) return; if (!force && asking && q && asking.id === q.id && e.contains(document.activeElement) && str(($('pjAns') || {}).value)) return;
+askSig = sig; asking = q || null; var pct = Math.round(100 * Math.max(0, 18 - all.length) / 18);
+e.innerHTML = '<div style="font-size:13px;color:#75636f">' + (all.length ? 'เหลืออีก ' + all.length + ' เรื่อง' : 'ครบแล้ว') + '</div><div class="pj-bar"><i style="width:' + (all.length ? pct : 100) + '%"></i></div>' +
+(q ? '<h3>' + esc(q.t) + '</h3>' + askHtml(q) : all.length ? '<h3>ข้ามไว้ ' + all.length + ' เรื่อง</h3><p>' + all.slice(0, 4).map(function (x) { return esc(x.t); }).join('<br>') + '</p><button type="button" class="pj-btn sm" data-ans="again">กลับมาตอบ</button>' : '<h3>เอกสารพร้อมแล้ว</h3><p>อ่านทวนอีกรอบ แล้วดาวน์โหลดไปเสนอได้เลย</p><button type="button" class="pj-btn pri sm" data-act="word">ดาวน์โหลด Word</button>');
+}
+function answer(v) {
+var q = asking, a = $('pjAns'), t = a ? str(a.value) : ''; if (v === 'again') { skipped = {}; drawAsk(true); return; } if (!q) return; if (v === 'skip') { skipped[q.id] = 1; if (q.id === 'st') META.stAsk = true; drawAsk(true); return; }
+var no = function (m) { status(m, true); if (a) a.focus(); }, put = function (p, val) { set(p, val); var x = view.querySelector('[data-p="' + p + '"]'); if (x) { if (x.type === 'checkbox') x.checked = val; else x.value = val; x.classList.remove('pj-miss'); } };
+if (q.id === 'st') { if (v === 'yes') { META.stAuto = false; META.stAsk = true; touched(); } else { var x = FLAT[+v.slice(2)]; pick(x.i, x.g, x.s, x.m); } }
+else if (q.id === 'src') { if (v === 'fund' || v === 'both') put('srcFund', true); if (v === 'wu' || v === 'both') put('srcWu', true); if (v === '1') { if (!t) return no('เลือกแหล่งงบ หรือพิมพ์ชื่องบ'); put('srcOther', t); } drawList('items'); }
+else if (q.id === 'fund') { if (!t) return no('พิมพ์ข้อหรือภารกิจก่อน แล้วกดเลือกว่าเป็นของส่วนไหน'); if (v === 'obj') { put('ckObj', true); put('fundObj', t); } else { put('ckMission', true); put('mission', t); } }
+else if (q.id === 'resp') { S.responsible = [{ text: v === 'me' ? str(me().name) : t }]; if (!str(S.responsible[0].text)) return no('พิมพ์ชื่อก่อน'); drawList('responsible'); }
+else {
+if (!t) return no('พิมพ์คำตอบก่อน หรือกดข้ามไปก่อน');
+if (q.id === 'name') put('projectName', /^โครงการ/.test(t) ? t : 'โครงการ' + t); else if (q.id === 'target') put('target', t.replace(/ปี\s*(\d)(?!\d)/, 'ชั้นปีที่ $1')); else if (q.id === 'ready') put('readiness', t);
+else if (q.id === 'date') { var d = parseDates(arab(t), num(S.fiscalYear)); if (!d || !d[0] || !d[1]) return no('อ่านวันที่ไม่ออก ลองแบบ 15-16 ก.พ. ' + S.fiscalYear); put('startDate', d[0]); put('endDate', d[1]); }
+else if (q.id === 'items') { var it = parseItems(t); if (!it.length) return no('ยังไม่เห็นราคา ลองแบบ อาหารว่าง 130 คน 4 มื้อ มื้อละ 35 บาท'); S.items = it; drawList('items'); }
+else if (q.id === 'act') { S.activities = t.split(/\n+/).map(str).filter(Boolean).map(function (l) { var m = /^((?:เวลา\s*)?\d{1,2}[.:]\d\d(?:\s*[-–]\s*\d{1,2}[.:]\d\d)?)\s*(?:น\.)?\s*(.+)$/.exec(arab(l)); return m ? { when: m[1].replace(/\s*[-–]\s*/, '–') + ' น.', what: m[2], who: '' } : { when: '', what: l, who: '' }; }); drawList('activities'); }
+}
+grow(); touched(); refresh(true); var n = $('pjAns'); if (n && matchMedia('(min-width:1181px)').matches) n.focus();
   }
   function sums() { var m = {}; S.items.forEach(function (x) { if (!used(x)) return; var k = srcOf(x) || 'ยังไม่ระบุแหล่งงบ'; m[k] = (m[k] || 0) + amountOf(x); }); return m; }
-  function refresh() {
+function refresh(force) {
     if (!S || !$('pjTotal')) return;
     var t = total(), m = sums();
     view.querySelectorAll('[data-amt]').forEach(function (e) { e.textContent = money(amountOf(S.items[+e.dataset.amt])); });
@@ -35154,7 +35440,7 @@ if(typeof buildFundPrintV35==='function'){
     $('pjSrcSum').innerHTML = Object.keys(m).map(function (k) { return esc(k) + ' ' + money(m[k]) + ' บาท'; }).join('<br>');
     $('pjRoute').textContent = S.abroad ? 'มีการเดินทางไปต่างประเทศ: ต้องเสนออธิการบดีอนุมัติ' : t > LIMIT ? 'วงเงินเกิน 100,000 บาท: ต้องเสนอรองอธิการบดีที่กำกับดูแลอนุมัติ' : 'วงเงินไม่เกิน 100,000 บาท: หัวหน้าหน่วยงาน (คณบดี) อนุมัติได้';
     $('pjPeriod').textContent = period(S) ? 'ใน Word: ' + period(S) : '';
-    drawChecks();
+drawAsk(force); drawSt();
   }
 
   /* ---------- ตรวจด้วยกฎ (ไม่ใช้ AI) ---------- */
@@ -35162,7 +35448,7 @@ if(typeof buildFundPrintV35==='function'){
   function filled(v) { return Array.isArray(v) ? v.some(function (x) { return str(x.text) || str(x.what); }) : !!str(v); }
   function checks() {
     var out = [], add = function (k, t, p) { out.push({ k: k, t: t, p: p }); };
-    REQ.forEach(function (r) { if (!filled(get(r[0]))) add('err', 'ยังไม่ได้กรอก' + r[1], Array.isArray(get(r[0])) ? r[0] + '.0.' + (r[0] === 'activities' ? 'what' : 'text') : r[0]); });
+REQ.forEach(function (r) { if (!filled(get(r[0]))) add('err', 'ยังไม่มี' + r[1], Array.isArray(get(r[0])) ? r[0] + '.0.' + (r[0] === 'activities' ? 'what' : 'text') : r[0]); });
     var fy = num(S.fiscalYear);
     if (!(fy >= 2560 && fy <= 2700)) add('err', 'ปีงบประมาณต้องเป็น พ.ศ. 4 หลัก', 'fiscalYear');
     if (/\[ใส่ข้อมูลอ้างอิง\]/.test(S.rationale)) add('warn', 'ยังมี [ใส่ข้อมูลอ้างอิง] ในหลักการและเหตุผล', 'rationale');
@@ -35186,10 +35472,6 @@ if(typeof buildFundPrintV35==='function'){
       if (+old !== fy) view.querySelectorAll('[data-p]').forEach(function (e) { if (e.type !== 'checkbox' && e.dataset.p !== 'planPeriod' && re.test(e.value)) add('warn', 'ยังมีปีเดิม (' + old + '): “' + str(e.value).slice(0, 40) + '…”', e.dataset.p); });
     }
     return out;
-  }
-  function drawChecks() {
-    var c = checks(), e = $('pjChecks'); if (!e) return;
-    e.innerHTML = c.length ? '<ul class="pj-chk">' + c.map(function (x) { return '<li><button type="button" class="' + x.k + '" data-go="' + x.p + '">' + esc(x.t) + '</button></li>'; }).join('') + '</ul>' : '<div class="pj-note" style="margin:0">ข้อมูลครบ พร้อมดาวน์โหลด</div>';
   }
   function go(path) {
     var e = view.querySelector('[data-p="' + path + '"]'); if (!e) return;
@@ -35292,7 +35574,7 @@ if(typeof buildFundPrintV35==='function'){
     var d = readDraft();
     return !d || confirm('มีร่าง "' + (str(d.S.projectName) || 'ยังไม่มีชื่อ') + '" ที่ยังไม่บันทึกค้างอยู่ในเครื่องนี้ ถ้าทำต่อ ร่างนี้จะถูกแทนที่เมื่อเริ่มแก้ไข\n\nทำต่อหรือไม่?');
   }
-  function manual() { edit(blank(), { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE' }); }
+function manual() { local(''); }
   function create() { if (okToLeave()) compose(); }
   function open(id, copy, btn) {
     if (!okToLeave()) return; btn.disabled = true;
@@ -35318,17 +35600,22 @@ if(typeof buildFundPrintV35==='function'){
   }
   var base = null, baseSeq = 0;
   function compose() {
-    S = META = null; dirty = false; composing = true; base = null; baseSeq++;
-    view.innerHTML = '<div class="pj-row pj-between" style="margin-bottom:14px"><div><h2>เขียนโครงการใหม่</h2><p class="pj-sub">เล่าเท่าที่รู้ AI จะร่างครบทั้งเล่มและบอกว่ายังขาดอะไร</p></div><button type="button" class="pj-btn" data-act="back">← รายการโครงการ</button></div>' +
-      '<section class="pj-card"><label class="pj-f"><span>เล่าโครงการสั้น ๆ</span><textarea class="pj-in pj-brief" id="pjBrief" placeholder="เช่น อบรม Excel ให้นักศึกษาบัญชีปี 3 จำนวน 130 คน วันที่ 15-16 ก.พ. 2570 งบกองทุน อาหารว่าง 35 บาท 4 มื้อ วิทยากร 1 คน 6 ชั่วโมง ชั่วโมงละ 600 บาท"></textarea></label>' +
-      '<div class="pj-grid" style="margin-top:14px"><label class="pj-f"><span>ต้นแบบ <em>(ถ้ามี)</em></span><select class="pj-in" id="pjBase"><option value="">ไม่ใช้ต้นแบบ</option><option value="FILE">แนบ Word โครงการปีก่อน</option>' +
-      rows.map(function (r) { return '<option value="' + esc(r.id) + '">' + r.fiscalYear + ' · ' + esc(r.projectName) + '</option>'; }).join('') + '</select></label>' +
-      '<label class="pj-f"><span>ปีงบประมาณ (พ.ศ.)</span><input class="pj-in" id="pjBriefFY" inputmode="numeric" value="' + thisFY() + '"></label>' +
-      '<label class="pj-f pj-full" id="pjDocPick" hidden><span>ไฟล์ Word (.docx)</span><input type="file" class="pj-in" id="pjDocFile" accept=".docx"></label>' +
-      '<label class="pj-f pj-full" id="pjDocBox" hidden><span>ข้อความต้นแบบที่จะส่งให้ AI <em>แก้หรือลบส่วนที่ไม่ต้องการส่งได้</em></span><textarea class="pj-in" id="pjDoc" rows="9"></textarea></label></div>' +
-      '<div class="pj-note" style="margin:14px 0">ข้อความด้านบนจะถูกส่งไปยัง Google Gemini แบบฟรี ซึ่ง Google อาจนำไปปรับปรุงบริการ ระบบตัดชื่อที่มีคำนำหน้า เบอร์โทร และอีเมลให้ แต่อาจไม่ครบ อย่าใส่ข้อมูลส่วนบุคคลหรือเรื่องลับ</div>' +
-      '<div class="pj-row"><button type="button" class="pj-btn pri" data-act="draft">✨ สร้างร่างทั้งเล่ม</button><button type="button" class="pj-btn" data-act="manual">กรอกเองทั้งหมด</button><span id="pjStatus" role="status" class="pj-sub" style="margin:0"></span></div></section>';
-    window.scrollTo(0, 0);
+S = META = null; dirty = false; composing = true; base = null; baseSeq++; undo = null;
+var eg = ['อบรม Excel ให้นักศึกษาบัญชีปี 3 จำนวน 130 คน วันที่ 15-16 ก.พ. ' + thisFY() + ' งบกองทุน อาหารว่าง 130 คน 4 มื้อ มื้อละ 35 บาท วิทยากร 1 คน 6 ชั่วโมง ชั่วโมงละ 600 บาท', 'พานักศึกษาบัญชีปี 2 จำนวน 80 คน ไปศึกษาดูงานสถานประกอบการ เดือนมีนาคม งบ มวล.', 'ติวสอบ Exit Exam ให้นักศึกษาปี 4 จำนวน 120 คน'];
+view.innerHTML = '<button type="button" class="pj-btn" data-act="back">โครงการทั้งหมด</button><div class="pj-ask"><h2>อยากทำโครงการอะไร</h2><p class="pj-sub">เล่าเหมือนบอกเพื่อนร่วมงาน ระบบจะเขียนเป็นเอกสารและจับคู่ยุทธศาสตร์ มวล. ให้</p>' +
+'<div class="pj-say"><textarea class="pj-in pj-brief" id="pjBrief" aria-label="เล่าโครงการ" placeholder="ทำอะไร ให้ใคร กี่คน เมื่อไร ใช้งบไหน รู้แค่ไหนพิมพ์แค่นั้น"></textarea><div class="pj-row" style="justify-content:flex-end"><span id="pjStatus" role="status" class="pj-sub" style="margin:0;flex:1 1 200px"></span><button type="button" class="pj-btn" data-act="manual">ไม่ใช้ AI</button><button type="button" class="pj-btn pri" data-act="draft">เขียนให้เลย</button></div></div>' +
+'<div class="pj-egs">' + eg.map(function (x) { return '<button type="button" class="pj-chip wide" data-eg="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+'<h3>มีโครงการเดิมคล้ายกันไหม</h3><div class="pj-olds"><button type="button" class="pj-chip" data-base="FILE" aria-pressed="false">แนบไฟล์ Word ปีก่อน<small>.docx ไม่เกิน 15 MB</small></button>' + rows.slice(0, 7).map(function (r) { return '<button type="button" class="pj-chip" data-base="' + esc(r.id) + '" aria-pressed="false">' + esc(r.projectName) + '<small>ปี ' + esc(r.fiscalYear) + '</small></button>'; }).join('') + '</div><input type="hidden" id="pjBase">' +
+'<label class="pj-f" id="pjDocPick" hidden style="margin-top:12px"><input type="file" class="pj-in" id="pjDocFile" accept=".docx" aria-label="ไฟล์ Word ปีก่อน"></label>' +
+'<label class="pj-f" id="pjDocBox" hidden style="margin-top:12px"><span>ข้อความที่จะส่งให้ AI <em>ลบส่วนที่ไม่อยากส่งได้</em></span><textarea class="pj-in" id="pjDoc" rows="7"></textarea></label>' +
+'<p class="pj-sub" style="margin-top:22px">ใช้กับปีงบประมาณ <input class="pj-in" id="pjBriefFY" inputmode="numeric" aria-label="ปีงบประมาณ" style="display:inline-block;width:84px;min-height:36px;padding:4px 10px" value="' + thisFY() + '"></p>' +
+'<p class="pj-sub">“เขียนให้เลย” ส่งข้อความไปยัง Google Gemini แบบฟรี ซึ่ง Google อาจนำไปปรับปรุงบริการ ระบบตัดชื่อ เบอร์โทร และอีเมลให้ แต่อาจไม่ครบ อย่าใส่ข้อมูลส่วนบุคคลหรือเรื่องลับ ส่วน “ไม่ใช้ AI” ทำในเครื่องนี้ทั้งหมด</p></div>';
+window.scrollTo(0, 0); loadPlan().catch(function () {}); setTimeout(function () { var b = $('pjBrief'); if (b && matchMedia('(min-width:992px)').matches) b.focus({ preventScroll: true }); }, 50);
+}
+function local(why) {   // ไม่ใช้ AI หรือ AI ไม่ว่าง: อ่านประโยคในเครื่อง แล้วให้ผู้ช่วยถามต่อ
+var t = $('pjBrief') ? str($('pjBrief').value) : '', p = base ? base.p : blank(), from = base ? p.fiscalYear : '', fy = $('pjBriefFY') ? num($('pjBriefFY').value) : 0;
+if (fy >= 2560 && fy <= 2700) p.fiscalYear = String(fy); if (base) { p.startDate = p.endDate = ''; p.activities.forEach(function (x) { x.when = ''; }); } if (t) { var n0 = p.projectName; parseBrief(t, p); if (base && n0 && t.length < 25) p.projectName = n0; }
+edit(p, { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE', copiedFrom: base ? base.id : '', copiedYear: from, note: why || '', matchNow: !!t, brief: t }, !!t); if (t) keepDraft();
   }
   function showDoc(t) { $('pjDocBox').hidden = !t; $('pjDoc').value = redact(t).slice(0, 34000); }
   function docText(buf) {
@@ -35363,14 +35650,14 @@ if(typeof buildFundPrintV35==='function'){
     Promise.all([api('getProjectProposalV112', v), api('getProjectFileV113', v)]).then(function (r) {
       var b = { id: r[0].id, p: merge(r[0].payload) };
       return (r[1].file ? docText(b64buf(r[1].file.base64)) : Promise.resolve(payloadText(b.p))).then(function (t) { if (q !== baseSeq || !$('pjDoc')) return; base = b; showDoc(t); status(r[1].file ? 'ใช้ Word ฉบับที่แก้แล้วเป็นต้นแบบ' : 'ใช้ข้อมูลที่บันทึกไว้เป็นต้นแบบ'); });
-    }).catch(function (e) { if (q === baseSeq && $('pjBase')) { $('pjBase').value = ''; status(e.message, true); } });
+}).catch(function (e) { if (q === baseSeq && $('pjBase')) { $('pjBase').value = ''; view.querySelectorAll('[data-base]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); status(e.message, true); } });
   }
   function draft(btn) {
     var brief = str($('pjBrief').value), fy = num($('pjBriefFY').value), b0 = base, choice = $('pjBase').value, q = baseSeq;
     if (brief.length < 10) { status('เล่ารายละเอียดโครงการก่อนอย่างน้อย 1 ประโยค', true); $('pjBrief').focus(); return; }
     if (!(fy >= 2560 && fy <= 2700)) { status('ปีงบประมาณต้องเป็น พ.ศ. 4 หลัก', true); return; }
-    if (choice && !str($('pjDoc').value)) { status(choice === 'FILE' ? 'เลือกไฟล์ Word ก่อน หรือเปลี่ยนเป็น “ไม่ใช้ต้นแบบ”' : 'รอเปิดต้นแบบสักครู่', true); return; }
-    btn.disabled = true; $('pjBase').disabled = true; status('AI กำลังร่างโครงการ อาจใช้เวลาครู่หนึ่ง กรุณาอย่าปิดหน้านี้');
+if (choice && !str($('pjDoc').value)) { status(choice === 'FILE' ? 'เลือกไฟล์ Word ก่อน หรือกดปุ่มแนบไฟล์อีกครั้งเพื่อยกเลิก' : 'รอเปิดต้นแบบสักครู่', true); return; }
+btn.disabled = true; status('กำลังเขียนโครงการ ใช้เวลาไม่เกิน 3 นาที อย่าเพิ่งปิดหน้านี้');
     api('draftProjectAiV113', { brief: brief, document: str($('pjDoc').value), fiscalYear: fy }).then(function (r) {
       if (!composing || q !== baseSeq || !$('pjBrief')) return;
       var d = r.draft, p = b0 ? b0.p : blank(), T = function (a) { return a.map(function (x) { return { text: x }; }); };
@@ -35378,21 +35665,25 @@ if(typeof buildFundPrintV35==='function'){
       ['projectName', 'place', 'target', 'rationale', 'readiness', 'budgetNote', 'srcOther'].forEach(function (k) { if (d[k]) p[k] = d[k]; });
       ['objectives', 'benefits', 'outputs', 'outcomes', 'risks', 'mitigations'].forEach(function (k) { if (d[k].length) p[k] = T(d[k]); });
       ['wuqaSchool', 'wuqaProgram', 'activities', 'items'].forEach(function (k) { if (d[k].length) p[k] = d[k]; });
-      Object.keys(d.st).forEach(function (k) { if (d.st[k]) p.st[k] = d.st[k]; });
+if (!b0) ['kpiUnit', 'tgtUnit'].forEach(function (k) { if (d.st[k]) p.st[k] = d.st[k]; });   // ยุทธศาสตร์มาจากแผนจริง ไม่ใช้ข้อความที่ AI แต่ง
       if (d.srcFund || d.srcWu || d.srcOther) { p.srcFund = d.srcFund; p.srcWu = d.srcWu; p.srcOther = d.srcOther; } p.abroad = d.abroad;
       if (d.fundObj) { p.ckObj = true; p.fundObj = d.fundObj; } if (d.mission) { p.ckMission = true; p.mission = d.mission; }
       if (b0) { p.proposer = str(me().name); p.proposerPosition = str(me().position); }
-      edit(p, { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE', copiedFrom: b0 ? b0.id : '', copiedYear: b0 ? old : '', ai: { missing: r.missing || [], notes: r.notes || [] } }, true); keepDraft();
-    }).catch(function (e) { if ($('pjBrief')) status(e.message, true); }).then(function () { btn.disabled = false; if ($('pjBase')) $('pjBase').disabled = false; });
+edit(p, { id: newId(), revision: 0, status: 'DRAFT', visibility: 'PRIVATE', copiedFrom: b0 ? b0.id : '', copiedYear: b0 ? old : '', matchNow: true, brief: brief, ai: { missing: r.missing || [], notes: r.notes || [] } }, true); keepDraft();
+}).catch(function (e) { if (composing && q === baseSeq && $('pjBrief')) local('AI ไม่ว่างตอนนี้ (' + e.message + ') ระบบจึงอ่านจากที่เล่าและเตรียมเอกสารไว้ให้ก่อน เนื้อหาที่เหลือให้ AI ช่วยเขียนทีละหัวข้อได้ภายหลัง'); }).then(function () { btn.disabled = false; });
   }
   function aiCard() {
-    var a = META.ai; if (!a) return ''; var L = function (t, x) { return x.length ? '<p style="margin:12px 0 0;font-weight:500">' + t + '</p><ul>' + x.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>' : ''; };
-    return '<section class="pj-card pj-ai"><h3>✨ AI ร่างให้แล้ว กรุณาตรวจก่อนใช้</h3>' + L('ข้อมูลที่ยังขาด', a.missing) + L('จุดที่ต้องตรวจ', a.notes) + '<p class="pj-sub" style="margin-top:12px">เติมในหน้านี้ หรือกดดาวน์โหลด Word ไปแก้ต่อได้เลย ค้นหาคำว่า [ใส่ข้อมูลอ้างอิง] เพื่อเติมแหล่งอ้างอิง</p></section>';
+var a = META.ai; if (!a || !(a.missing.length + a.notes.length)) return ''; var L = function (t, x) { return x.length ? '<p style="margin:8px 0 2px"><b>' + t + '</b></p><ul style="margin:0 0 8px;padding-left:18px;font-size:13.5px;line-height:1.7">' + x.map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>' : ''; };
+return '<details class="pj-help"><summary>AI ฝากบอก ' + (a.missing.length + a.notes.length) + ' เรื่อง</summary>' + L('ข้อมูลที่ยังขาด', a.missing) + L('ควรตรวจ', a.notes) + '</details>';
   }
-  function redraw(k) { if (k === 'rationale') view.querySelector('[data-p="rationale"]').value = S.rationale; else drawList(k); }
+function redraw(k) { if (k === 'rationale') { view.querySelector('[data-p="rationale"]').value = S.rationale; grow(); } else drawList(k); }
   function clearUndo() { undo = null; if ($('pjUndo')) $('pjUndo').hidden = true; }
   function rewrite(k, btn) {
-    var ask = window.prompt('อยากให้ AI แก้หัวข้อนี้อย่างไร? (เว้นว่างได้)\nข้อมูลโครงการจะถูกส่งไปยัง Google Gemini', ''); if (ask === null) return;
+if (!filled(S[k])) { rewriteGo(k, btn, ''); return; }
+var d = dlg('<div class="dh"><h3>อยากให้แก้แบบไหน</h3><button type="button" class="dx" aria-label="ปิด">✕</button></div><div class="db"><div class="rw">' + ['กระชับขึ้น', 'ละเอียดขึ้น', 'ภาษาราชการขึ้น', 'เขียนใหม่ทั้งหมด'].map(function (t) { return '<button type="button" class="bt" data-t="' + t + '">' + t + '</button>'; }).join('') + '</div><textarea rows="2" style="margin-top:14px" placeholder="หรือบอกเอง เช่น เน้นเรื่องทักษะ AI" aria-label="บอก AI"></textarea><div class="rw"><button type="button" class="bt pri" data-t="">แก้ตามที่บอก</button></div><p style="font-size:13px;color:#75636f;margin:14px 0 0">ข้อมูลโครงการจะถูกส่งไปยัง Google Gemini</p></div>');
+d.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t || str(d.querySelector('textarea').value); d.close(); rewriteGo(k, btn, t); });
+}
+function rewriteGo(k, btn, ask) {
     var s0 = S, was = JSON.stringify(S[k]), cur = k === 'rationale' ? S.rationale : S[k].map(function (x) { return str(x.text); }).filter(Boolean).join('\n');
     btn.disabled = true; status('AI กำลังเขียนใหม่…');
     api('rewriteProjectAiV113', { section: k, context: info_() + (k === 'mitigations' ? '\nความเสี่ยง:\n' + S.risks.map(function (x) { return '- ' + str(x.text); }).join('\n') : ''), current: cur, instruction: ask }).then(function (r) {
@@ -35449,22 +35740,33 @@ if(typeof buildFundPrintV35==='function'){
     var t = e.target; if (t.id === 'pjQ') { drawRows(); return; }
     if (!S) return; if (t.id === 'pjShared' || t.id === 'pjFinal') { dirty = true; status('มีการแก้ไขที่ยังไม่บันทึกเข้าระบบ'); return; }
     var p = t.dataset && t.dataset.p; if (!p) return; if (undo && p.split('.')[0] === undo.k) clearUndo();
-    set(p, t.type === 'checkbox' ? t.checked : t.value); t.classList.remove('pj-miss');
-    if (/^src(Fund|Wu|Other)$/.test(p)) drawList('items'); touched(); refresh();
+set(p, t.type === 'checkbox' ? t.checked : t.value); t.classList.remove('pj-miss'); if (t.tagName === 'TEXTAREA') grow(t); if (p.slice(0, 3) === 'st.') META.stAsk = true;
+if (/^src(Fund|Wu|Other)$/.test(p)) drawList('items'); if (p === 'fiscalYear' && PLAN && /^\d{4}$/.test(S.fiscalYear)) { var c0 = current(), k0 = c0 && c0.g.k.filter(function (k) { return k.c === str(S.st.kpiUni).split(' ')[0]; })[0]; if (k0) { setKpi(k0); syncSt(); } } touched(); refresh();
   }
   view.addEventListener('input', onInput);
+view.addEventListener('keydown', function (e) {   // Enter = ข้อใหม่, Backspace ในข้อว่าง = ลบข้อ เหมือน Word
+var t = e.target; if (e.isComposing) return;
+if (t.id === 'pjAns' && e.key === 'Enter' && (t.tagName === 'INPUT' || e.ctrlKey || e.metaKey)) { e.preventDefault(); var g = view.querySelector('#pjAsk [data-ans="1"]'); if (g) g.click(); return; }
+if (t.id === 'pjBrief' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); view.querySelector('[data-act="draft"]').click(); return; }
+var p = S && t.dataset && t.dataset.p, a = p && p.split('.'); if (!a || !LISTS[a[0]]) { if (p && t.tagName === 'TEXTAREA' && e.key === 'Enter' && !/^(rationale|readiness|budgetNote|st\.tgt|proposerPosition)/.test(p)) e.preventDefault(); return; }
+var L = a[0], i = +a[1], foc = function (n, end) { var x = view.querySelector('[data-p^="' + L + '.' + n + '."]'); if (x) { x.focus(); if (end && x.setSelectionRange) x.setSelectionRange(x.value.length, x.value.length); } };
+if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (undo && undo.k === L) clearUndo(); var row = Object.assign({}, ROW[L] || { text: '' }); if (a[2] === 'text') { row.text = t.value.slice(t.selectionEnd); S[L][i].text = t.value.slice(0, t.selectionStart); } S[L].splice(i + 1, 0, row); drawList(L); touched(); refresh(); foc(i + 1); }
+else if (e.key === 'Backspace' && !t.value && S[L].length > 1 && !Object.keys(S[L][i]).some(function (k) { return str(S[L][i][k]); })) { e.preventDefault(); S[L].splice(i, 1); drawList(L); touched(); refresh(); foc(Math.max(0, i - 1), true); }
+});
   view.addEventListener('change', function (e) { if (e.target.id === 'pjBase') pickBase(e.target.value); else if (e.target.id === 'pjDocFile') readDocFile(e.target.files[0]); else if (e.target.id === 'pjUp') upFile(e.target); else if (e.target.id === 'pjTab') { tab = e.target.value; load(); } else if (e.target.id === 'pjFY') drawRows(); });
   view.addEventListener('click', function (e) {
     var a = e.target.closest('.pj-nav a'); if (a) { e.preventDefault(); $(a.getAttribute('href').slice(1)).scrollIntoView({ block: 'start' }); return; }
     var b = e.target.closest('button'); if (!b || !view.contains(b)) return; var d = b.dataset;
     if (d.add) { if (undo && undo.k === d.add) clearUndo(); S[d.add].push(Object.assign({}, ROW[d.add] || { text: '' })); drawList(d.add); touched(); refresh(); var x = view.querySelector('[data-p^="' + d.add + '.' + (S[d.add].length - 1) + '."]'); if (x) x.focus(); }
     else if (d.del) { var k = d.del.split('.'); if (undo && undo.k === k[0]) clearUndo(); S[k[0]].splice(+k[1], 1); if (!S[k[0]].length) S[k[0]].push(Object.assign({}, ROW[k[0]] || { text: '' })); drawList(k[0]); touched(); refresh(); }
+else if (d.ans) answer(d.ans); else if (d.kpi) { var ck_ = current(), kk = ck_ && ck_.g.k.filter(function (k) { return k.c === d.kpi; })[0]; if (kk) { setKpi(kk); syncSt(); touched(); refresh(); } }
+else if (d.eg) { $('pjBrief').value = d.eg; $('pjBrief').focus(); } else if (d.base) { var on = $('pjBase').value !== d.base; $('pjBase').value = on ? d.base : ''; view.querySelectorAll('[data-base]').forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === b)); }); pickBase(on ? d.base : ''); if (on && d.base === 'FILE') $('pjDocFile').click(); }
+else if (d.act === 'pickst') pickDialog(); else if (d.act === 'allkpi') { $('pjSt').dataset.all = 1; drawSt(); }
     else if (d.go) go(d.go); else if (d.ai) copyAI(d.ai); else if (d.rw) rewrite(d.rw, b);
     else if (d.act === 'draft') draft(b); else if (d.act === 'manual') manual(); else if (d.act === 'getfile') downFile(b);
     else if (d.act === 'undo') { if (undo) { S[undo.k] = undo.v; redraw(undo.k); clearUndo(); touched(); refresh(); status('ย้อนกลับแล้ว'); } }
     else if (d.open) open(d.open, false, b); else if (d.copy) open(d.copy, true, b); else if (d.rm) remove(d.rm, b);
     else if (d.act === 'new') create(); else if (d.act === 'reload') load(); else if (d.act === 'save') save(b); else if (d.act === 'word') download(b);
-    else if (d.act === 'check') { var c = checks(); if (c.length) $('pj-h').scrollIntoView({ block: 'start' }); status(c.length ? 'พบ ' + c.length + ' จุด กดรายการเพื่อไปยังช่องนั้น' : 'ข้อมูลครบ พร้อมดาวน์โหลด'); }
     else if (d.act === 'back') { keepDraft(); load(); }
     else if (d.act === 'resume') { var r = readDraft(); if (r) edit(merge(r.S), r.META, true); }
     else if (d.act === 'drop') { if (confirm('ทิ้งร่างที่ยังไม่บันทึกใช่หรือไม่?')) { ls(draftKey(), null); load(); } }
@@ -35473,11 +35775,12 @@ if(typeof buildFundPrintV35==='function'){
   /* ---------- เมนู + สลับหน้า ---------- */
   function openModule() { switchTab(VIEW); if (typeof closeAppSidebarMobile === 'function') closeAppSidebarMobile(); if (!S && !(composing && $('pjBrief'))) load(); }
   window.openProjectProposalV112 = openModule;
+window.abcSayV128 = { dates: function (t) { return parseDates(arab(t), thisFY()); }, dateRe: new RegExp('\\d{1,2}(?:\\s*(?:' + MRE + ')\\.?)?[^ก-๙\\d]{0,4}(?:(?:ถึง)?\\s*\\d{1,2}\\s*)?(?:' + MRE + ')\\.?(?:\\s*(?:25\\d\\d|\\d\\d(?=\\s|$)))?'), project: function (t) { openModule(); create(); if ($('pjBrief')) $('pjBrief').value = t; } };
   if (typeof switchTab === 'function') {
     var prevSwitch = switchTab;
     switchTab = function (v) {
       if (v !== VIEW) view.classList.add('hidden');
-      if (v === 'loginView') { keepDraft(); clearTimeout(saveTimer); S = META = null; rows = []; dirty = false; composing = false; undo = null; tab = 'MINE'; view.innerHTML = ''; }   // ออกจากระบบ: ไม่ทิ้งข้อมูลไว้บนจอ
+if (v === 'loginView') { keepDraft(); clearTimeout(saveTimer); document.querySelectorAll('dialog.pj-dlg').forEach(function (d) { d.close(); }); S = META = null; rows = []; dirty = false; composing = false; undo = null; tab = 'MINE'; view.innerHTML = ''; }   // ออกจากระบบ: ไม่ทิ้งข้อมูลไว้บนจอ
       return prevSwitch.apply(this, arguments);
     };
   }
@@ -36851,6 +37154,106 @@ if (row.offsetParent && find(s.activities, A.value) && Object.keys(F).every(func
 });
 })();
 </script>
+<!-- ========================= SAY BOX V129 =========================
+หน้าหลัก: พิมพ์เรื่องที่ต้องทำเป็นประโยค → เปิดเอกสารที่ใช้พร้อมใส่ข้อมูลที่อ่านได้ (ทำในเครื่อง ไม่ส่งข้อมูลออก)
+ถอดออก: ลบทั้งบล็อก ถึง END SAY BOX V129 -->
+<style id="abcSayV129">
+#say129{position:relative;max-width:620px;margin-top:22px;z-index:6}
+html[data-lg-theme] #say129 form{display:flex;gap:8px;background:#fff!important;border:0;border-radius:14px;padding:7px;box-shadow:0 14px 40px rgba(20,0,20,.28);margin:0}
+html[data-lg-theme] #say129 input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;color:#22141d!important;font-size:17px!important;padding:10px 14px!important;min-height:48px;margin:0}
+#say129 input::placeholder{color:#806f7b;opacity:1}
+html[data-lg-theme] #say129 form:focus-within{outline:3px solid #ffb3d4;outline-offset:2px}
+html[data-lg-theme] #say129 .go{flex:none;border:0;border-radius:10px;background:#b3154f!important;color:#fff!important;font-weight:600;font-size:16px;padding:0 22px;min-height:48px}
+html[data-lg-theme] #say129 form{position:relative}
+#say129 ul{list-style:none;margin:8px 0 0;padding:6px;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(20,0,20,.34);position:absolute;left:0;right:0;top:100%;z-index:20}
+#say129 ul[hidden]{display:none}
+html[data-lg-theme] #say129 li button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#22141d;border-radius:10px;padding:11px 14px;font-size:16px;line-height:1.5}
+html[data-lg-theme] #say129 li button:hover,html[data-lg-theme] #say129 li button.on{background:#fbeef5}
+#say129 li b{font-weight:600}
+#say129 li small{display:block;font-size:14px;color:#6b5a66}
+#say129 .eg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+html[data-lg-theme] #say129 .eg button{border:1px solid rgba(255,255,255,.42);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;line-height:1.5}
+html[data-lg-theme] #say129 .eg button:hover{background:rgba(255,255,255,.14)}
+html.bk[data-lg-theme] body #aurHero .aur-acts{display:none!important}
+html[data-lg-theme] body #aurHero{overflow:visible!important;z-index:auto!important;isolation:auto!important}
+html[data-lg-theme] body #aurHero>div:has(#say129){z-index:auto!important}
+#say129{z-index:30}
+#bkQuick{z-index:2}
+#sayToast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:3000;background:#2b0a24;color:#fff;border-radius:12px;padding:13px 20px;font-size:15px;line-height:1.5;max-width:calc(100vw - 32px);box-shadow:0 12px 40px rgba(20,0,20,.35)}
+@media (max-width:620px){html[data-lg-theme] #say129 .go{padding:0 16px}html[data-lg-theme] #say129 input{font-size:16px!important;padding:10px 8px!important}#say129 .eg button:nth-child(n+4){display:none}}
+</style>
+<script id="abcSayScriptV129">
+(function () {
+'use strict';
+if (window.__say129) return; window.__say129 = 1;
+var $ = function (i) { return document.getElementById(i); }, P = function () { return window.abcSayV128 || {}; };
+var put = function (e, v) { if (typeof e === 'string') e = $(e); if (!e || v === '' || v == null) return; if (e.type === 'checkbox') e.checked = !!v; else e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); if (e.type !== 'checkbox') e.dispatchEvent(new Event('blur')); };
+var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var thai = function (v) { return v ? new Date(v + 'T12:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : ''; };
+var local = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+function read(raw) {
+var t = raw.replace(/[๐-๙]/g, function (c) { return c.charCodeAt(0) - 0x0E50; }).replace(/(\d),(?=\d{3})/g, '$1').replace(/\s+/g, ' ').trim(), o = { raw: raw, t: t, amt: 0, d: null, people: 0 }, m, r = t;
+var now = new Date(), day = /มะรืน/.test(t) ? 2 : /พรุ่งนี้/.test(t) ? 1 : /วันนี้/.test(t) ? 0 : -1;
+if (day >= 0) { var x = new Date(now); x.setDate(x.getDate() + day); o.d = [local(x), local(x)]; r = r.replace(/มะรืนนี้|มะรืน|พรุ่งนี้|วันนี้/, ' '); }
+else if (P().dates) { o.d = P().dates(t); if (o.d && !o.d[0]) o.d = null; if (o.d) r = r.replace(P().dateRe, ' ').replace(/วันที่/g, ' '); }
+if ((m = /(\d+)\s*คน/.exec(r))) { o.people = +m[1]; r = r.replace(m[0], ' '); }
+if ((m = /(\d+(?:\.\d+)?)\s*(?:บาท|บ\.)/.exec(r)) || (m = /(?:^|\s|[ก-๙])(\d{2,}(?:\.\d+)?)(?=\s|$)/.exec(r))) { o.amt = +m[1]; r = r.replace(m[0].trim().replace(/^[ก-๙]/, ''), ' '); }
+o.r = r.replace(/\s+/g, ' ').trim();
+var pj = /(?:โครงการ|งาน)\s*([^\d]{3,80}?)\s*$/.exec(o.r); o.pj = pj ? pj[0].trim() : '';
+o.desc = o.r.replace(/^(ผม|ดิฉัน|หนู)?\s*(อยาก|ต้องการ|จะ|ขอ|ช่วย)*\s*/, '').replace(/^(เบิกเงิน|เบิกจ่าย|เบิก|ยืมเงิน|ยืม|คืนเงิน|คืน|จ่ายเงิน|จ่าย|ทำ|เขียน|ออก)\s*/, '').replace(/^(จาก)?(เงิน|งบ)?กองทุน(สำนักวิชา)?\s*/, '').replace(/^(ใบสำคัญรับเงิน|ใบรับรองแทนใบเสร็จ(รับเงิน)?|ใบเสร็จหาย|ไม่มีใบเสร็จ)\s*/, '').replace(/^(เพื่อ|สำหรับ|ไป|ค่าค่า)\s*/, function (a) { return a === 'ค่าค่า' ? 'ค่า' : ''; }).replace(/ไม่มีใบเสร็จ(รับเงิน)?|ใบเสร็จหาย|กง\.?\s?1/g, '').trim();
+return o;
+}
+function row(body, desc, amt, o) { var tr = document.querySelector('#' + body + ' tr'); if (!tr) return; put(tr.querySelector(desc), o.desc); if (o.amt) put(tr.querySelector(amt), fmt(o.amt)); }
+var info = function (o, k) { var a = []; if (k.indexOf('t') >= 0 && o.desc) a.push(o.desc); if (k.indexOf('a') >= 0 && o.amt) a.push(fmt(o.amt) + ' บาท'); if (k.indexOf('d') >= 0 && o.d) a.push(thai(o.d[0]) + (o.d[1] !== o.d[0] ? ' ถึง ' + thai(o.d[1]) : '')); return a.length ? 'ใส่ให้แล้ว: ' + a.join(', ') : ''; };
+var place = function (o) { var m = /(?:ที่|ณ)\s*([^\d]{2,60}?)(?:\s+(?:กับ|วัน|งบ|โดย)|$)/.exec(o.r); return m ? m[1].trim() : ''; };
+function fund(type) { return function (o) { openModule2(); setTimeout(function () { fundV95SelectType(type); if (type === 'reimburse') { if (o.pj) put('fundV95Project', o.pj); if (o.amt && o.desc) { fundV95.expenses.push({ desc: o.desc.replace(o.pj, '').trim() || o.desc, date: o.d ? o.d[0] : '', receipt: '', amount: o.amt }); fundV95RenderExpenses(); } } else { put('fundV95Project', o.pj || o.desc); if (o.amt) put('fundV95Advance', fmt(o.amt)); } fundV95UpdateSummary(); fundV95Changed(); }, 60); }; }
+function trip(p) { return function (o) {
+p === 'ts' ? openTravelSoloModule() : openTravelGroupModule();
+setTimeout(function () { put(p + 'Location', place(o) || o.desc); if (o.d) { [['ApprovedFrom', 0], ['ApprovedTo', 1], ['DepartDate', 0], ['ReturnDate', 1]].forEach(function (x) { put(p + x[0], o.d[x[1]]); }); } var t = /นิเทศ|สหกิจ/.test(o.t) ? 'TypeField' : /ประชุม|สัมมนา/.test(o.t) ? 'TypeMeeting' : /อบรม/.test(o.t) ? 'TypeTraining' : ''; if (t) put(p + t, true); }, 300); }; }
+// [คำที่บอกว่าใช่, น้ำหนัก, ชื่อ, คำอธิบาย, ข้อมูลที่ใส่ให้, เปิด]
+var ACT = [
+[/กองทุน.*ยืม|ยืม/, 9, 'ยืมเงินกองทุนสำนักวิชา', 'สัญญายืมเงิน คืนภายใน 14 วันหลังเสร็จโครงการ', 'ta', fund('loan')],
+[/คืนเงิน|ส่งคืน|เงินเหลือ|ล้างหนี้|เคลียร์เงินยืม/, 10, 'คืนเงินยืมกองทุน', 'สรุปค่าใช้จ่ายและเงินที่ต้องคืน', 'ta', fund('return')],
+[/กองทุน/, 8, 'เบิกเงินกองทุนสำนักวิชา', 'สำรองจ่ายไปแล้ว ขอเบิกคืนจากกองทุน', 'ta', fund('reimburse')],
+[/เบิก|สำรองจ่าย|กง\.?\s?1|ค่าน้ำมัน|ค่าวัสดุ|ค่าถ่าย|ค่า[ก-๙]/, 5, 'เบิกเงินด้วยแบบ กง.1', 'มีใบเสร็จ วงเงินไม่เกิน 10,000 บาท', 'ta', function (o) { openModule1(); setTimeout(function () { var tr = document.querySelector('#tableBody tr'); if (tr) { put(tr.querySelector('.item-desc'), o.desc); if (o.amt) put(tr.querySelector('.item-amt'), fmt(o.amt)); if (o.d) put(tr.querySelector('.item-date'), o.d[0]); } if (o.pj) put('reqProject', o.pj); }, 120); }],
+[/ไม่มีใบเสร็จ|ใบเสร็จหาย|แท็กซี่|แทกซี่|รถรับจ้าง|วินมอเตอร์ไซค์|รถตู้สาธารณะ|ใบรับรองแทน/, 11, 'ใบรับรองแทนใบเสร็จรับเงิน', 'จ่ายไปแล้วแต่เรียกใบเสร็จไม่ได้', 'ta', function (o) { openModule4(); row('certTableBody', '.cert-item-desc', '.cert-item-amt', o); if (o.d) put(document.querySelector('#certTableBody .cert-date-picker'), o.d[0]); }],
+[/วิทยากร|ใบสำคัญรับเงิน|ค่าตอบแทน|จ่ายให้|ผู้รับเงิน/, 7, 'ใบสำคัญรับเงิน', 'ให้ผู้รับเงินที่ไม่มีใบเสร็จเซ็นรับ', 'ta', function (o) { openModule3(); row('receiptTableBody', '.receipt-item-desc', '.receipt-item-amt', o); }],
+[/ปะหน้า|สรุปโครงการ|ปิดโครงการ|เคลียร์โครงการ|สรุปค่าใช้จ่าย/, 11, 'ใบปะหน้าสรุปโครงการ', 'รวมค่าใช้จ่ายทั้งโครงการ เทียบเงินยืม', '', function (o) { openModule5(); setTimeout(function () { put('projectCoverName', o.pj.replace(/^(สรุป|ปิด)/, '')); }, 80); }],
+[/(เขียน|จัด|ทำ|เสนอ|ขอ).{0,12}(โครงการ|อบรม|สัมมนา|กิจกรรม|ติว|ค่าย)|^โครงการ|อบรม.*ให้|ติวสอบ|แผนยุทธศาสตร์/, 9, 'เขียนโครงการ', 'เขียนเป็นเอกสารให้ พร้อมจับคู่ยุทธศาสตร์ มวล.', '', function (o) { P().project(o.raw); }],
+[/(ไป|เดินทาง|นอกพื้นที่|ต่างจังหวัด|นิเทศ).*/, 6, 'รายงานเดินทางนอกพื้นที่ (คนเดียว)', 'ไปราชการคนเดียว', 'd', trip('ts'), function (o) { return o.people > 1 || /คณะ|หลายคน|กับ|พวกเรา/.test(o.t) ? -4 : 2; }],
+[/(ไป|เดินทาง|นอกพื้นที่|ต่างจังหวัด|นิเทศ).*/, 6, 'รายงานเดินทางนอกพื้นที่ (หลายคน)', 'ไปราชการเป็นคณะ', 'd', trip('tg'), function (o) { return o.people > 1 || /คณะ|หลายคน|กับ|พวกเรา/.test(o.t) ? 3 : -1; }],
+[/zoom|ซูม|ประชุมออนไลน์/i, 12, 'จอง Zoom', 'ดูเวลาว่างและจอง', 'd', function (o) { openModule6(); if (o.d) setTimeout(function () { put('zoomSelectedDate', o.d[0]); }, 400); }],
+[/จัดซื้อ|จัดจ้าง|ซื้อ|จ้าง|tor|ขอบเขต/i, 7, 'ขอบเขตงานซื้อหรือจ้าง', 'ร่างขอบเขตงานเพื่อขอซื้อขอจ้าง', 't', function (o) { openPurchaseScopeModule(); setTimeout(function () { put('purchaseScopeProjectName', o.desc); }, 80); }],
+[/ประวัติ|ที่ส่งไป|สถานะ|ลบรายการ|แก้รายการ|ของเดิม/, 10, 'ประวัติ กง.1 ของฉัน', 'ดู แก้ไข หรือลบรายการที่ส่งไว้', '', function () { loadHistory(); }],
+[/งบเหลือ|งบคงเหลือ|ดูงบ|งบประมาณ/, 7, 'งบประมาณ', 'ดูงบและยอดคงเหลือ', '', function () { openBudgetLedgerV70(); }],
+[/โปรไฟล์|เบอร์โทร|เลขบัญชี|เปลี่ยนรหัส|รหัสผ่าน|ลายเซ็น|ตำแหน่ง/, 9, 'ข้อมูลของฉัน', 'แก้ชื่อ ตำแหน่ง สาขา หรือรหัสผ่าน', '', function () { openProfileSettings(); }]
+];
+function find(t) {
+var o = read(t); return ACT.map(function (a) { var ok = a[0].test(o.t), s = ok ? a[1] + (a[6] ? a[6](o) : 0) : 0; if (ok && a[2].indexOf('กง.1') > 0 && o.amt > 10000) s -= 4; return { a: a, s: s, o: o }; }).filter(function (x) { return x.s > 0; }).sort(function (x, y) { return y.s - x.s; }).slice(0, 3);
+}
+function toast(m) { var e = document.createElement('div'); e.id = 'sayToast'; e.className = 'no-print'; e.setAttribute('role', 'status'); e.textContent = m; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 4500); }
+window.abcSayFindV129 = function (t) { return find(t).map(function (x) { return [x.a[2], x.o.desc, x.o.amt, x.o.d, place(x.o)]; }); };
+function build() {
+var acts = document.querySelector('#aurHero .aur-acts'); if (!acts || $('say129')) return;
+var b = document.createElement('div'); b.id = 'say129';
+b.innerHTML = '<form role="search"><input type="text" autocomplete="off" enterkeyhint="go" aria-label="พิมพ์เรื่องที่ต้องทำ" placeholder="พิมพ์เรื่องที่ต้องทำ"><button type="submit" class="go">เริ่ม</button><ul hidden></ul></form><div class="eg"></div>';
+acts.after(b); var i = b.querySelector('input'), ul = b.querySelector('ul'), eg = b.querySelector('.eg'), res = [], at = 0;
+['เบิกค่าวัสดุ 1,200 บาท', 'ยืมเงินกองทุน 5,000 บาท', 'ไปประชุมที่กรุงเทพ พรุ่งนี้', 'จัดอบรมให้นักศึกษา', 'ค่าแท็กซี่ 300 บาท ไม่มีใบเสร็จ'].forEach(function (x) { var e = document.createElement('button'); e.type = 'button'; e.textContent = x; e.onclick = function () { i.value = x; draw(); i.focus(); }; eg.appendChild(e); });
+function run(k) { var x = res[k]; if (!x) return; ul.hidden = true; i.value = ''; x.a[5](x.o); if (x.a[4]) { var m = info(x.o, x.a[4]); if (m) toast(m); } window.scrollTo(0, 0); }
+function draw() {
+var t = i.value.trim(); res = t.length > 1 ? find(t) : []; at = 0; ul.textContent = ''; ul.hidden = t.length < 2;
+res.forEach(function (x, k) { var li = document.createElement('li'), e = document.createElement('button'), h = document.createElement('b'), s = document.createElement('small'); e.type = 'button'; if (!k) e.className = 'on'; h.textContent = x.a[2]; s.textContent = x.a[2].indexOf('กง.1') > 0 && x.o.amt > 10000 ? 'ยอดเกินวงเงิน 10,000 บาทของ กง.1 กรุณาถามงานการเงินก่อน' : info(x.o, x.a[4]).replace('ใส่ให้แล้ว', 'ใส่ให้') || x.a[3]; e.append(h, s); e.onclick = function () { run(k); }; li.appendChild(e); ul.appendChild(li); });
+if (!res.length && !ul.hidden) { var li = document.createElement('li'), p = document.createElement('small'); p.style.padding = '10px 14px'; p.textContent = 'ยังไม่แน่ใจว่าเป็นเรื่องไหน ลองใช้คำว่า เบิก ยืม คืน เดินทาง โครงการ หรือเลือกจากรายการด้านล่าง'; li.appendChild(p); ul.appendChild(li); }
+}
+i.addEventListener('input', draw); i.addEventListener('focus', function () { if (i.value) draw(); });
+i.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ul.hidden = true; return; } if (/^Arrow(Up|Down)$/.test(e.key) && res.length) { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : res.length - 1)) % res.length; [].forEach.call(ul.querySelectorAll('button'), function (x, k) { x.classList.toggle('on', k === at); }); } });
+b.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); if (!res.length) { draw(); i.focus(); } else run(at); });
+document.addEventListener('click', function (e) { if (!b.contains(e.target)) ul.hidden = true; });
+}
+var n = 0, tm = setInterval(function () { build(); if ($('say129') || ++n > 60) clearInterval(tm); }, 250);
+})();
+</script>
+<!-- ========================= END SAY BOX V129 ========================= -->
 </body>
 
 </html>
