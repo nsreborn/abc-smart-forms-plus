@@ -8877,7 +8877,7 @@ body.a4-pagination-active #a4PaginationRoot{display:block!important;width:100%;m
 /* ตั้งธีมก่อนวาดหน้า เพื่อไม่ให้จอกระพริบ */
 (function () {
   try {
-    var m = localStorage.getItem('abcThemeModeV105') || 'auto';
+    var m = 'light'; /* ใช้โหมดสว่างอย่างเดียว */
     var h = new Date().getHours();
     var t = m === 'auto' ? ((h >= 6 && h < 18) ? 'light' : 'dark') : m;
     document.documentElement.setAttribute('data-lg-theme', t);
@@ -33131,7 +33131,7 @@ if(typeof buildFundPrintV35==='function'){
 
   /* ================= 1) ธีมกลางวัน / กลางคืน ================= */
   var DAY_START = 6, NIGHT_START = 18;
-  function mode() { var m = store(); return (m === 'light' || m === 'dark') ? m : 'auto'; }
+  function mode() { return 'light'; } /* ยกเลิกโหมดกลางคืน */
   function timeTheme() { var h = new Date().getHours(); return (h >= DAY_START && h < NIGHT_START) ? 'light' : 'dark'; }
   function wanted() { return mode() === 'auto' ? timeTheme() : mode(); }
 
@@ -36217,7 +36217,12 @@ html.bk #bkTop :is(button):focus-visible{outline-offset:-3px!important}
 html.bk #bkTop .bk-strip button:focus-visible{outline-color:#fff!important}
 .bk-main{height:72px;padding-inline:var(--bk-gut);display:flex;align-items:stretch;gap:4px}
 .bk-brand{margin-right:auto;font-size:19px;font-weight:600;white-space:nowrap}
-.bk-brand img{height:38px;width:auto;max-width:92px;object-fit:contain;background:#fff;border-radius:4px}
+html.bk #bkTop .bk-brand{flex:none;padding:0;gap:14px}
+html.bk #bkTop .bk-brand img{width:112px!important;height:44px!important;max-width:none!important;flex:none;object-fit:cover;object-position:50% 68%}
+html.bk :is(.lg-theme-seg,.lg-theme-fab){display:none!important}
+html.bk #bkTop .bk-strip img{width:26px!important;height:26px!important;max-width:none!important;flex:none}
+html.bk #mobileAppTopbar .lg-top-logo{width:92px!important;height:38px!important;flex:0 0 92px!important;padding:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+html.bk #mobileAppTopbar .lg-top-logo img{width:92px!important;height:38px!important;max-width:none!important;object-fit:cover!important;object-position:50% 68%}
 .bk-nav{display:flex;align-items:stretch}
 .bk-g{position:relative;display:flex;align-items:stretch}
 .bk-nav>button,.bk-nav .bk-g>button{padding:0 13px;font-size:16px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent!important;border-top:3px solid transparent!important}
@@ -36319,6 +36324,16 @@ html.bk[data-lg-theme] body #loginView :is(.form-control,.btn:not(.btn-sm)){min-
 html.bk[data-lg-theme] body #loginView #authLangTHV47,html.bk[data-lg-theme] body #loginView #authLangENV47{min-height:40px!important}
 html.bk[data-lg-theme] body #loginRegisterButtonV47{border-color:var(--lg-brand)!important;color:var(--lg-brand)!important;background:none!important}
 
+@media(max-width:1279.98px){
+html.bk #bkTop .bk-brand{font-size:0;gap:0}
+html.bk #bkTop .bk-main{gap:0}
+}
+@media(max-width:1099.98px){
+html.bk #bkTop :is(.bk-nav>button,.bk-nav .bk-g>button){padding:0 9px;font-size:15px}
+}
+@media(max-width:480px){html.bk #mobileAppTopbar .mobile-app-brand{visibility:hidden}}
+html.bk body .aur-logo .mk.lg-has-logo{width:128px!important;height:56px!important;padding:4px 6px!important;border-radius:6px!important;overflow:hidden}
+html.bk body .aur-logo .mk.lg-has-logo img{width:116px!important;height:46px!important;max-width:none!important;object-fit:cover!important;object-position:50% 68%}
 @media(min-width:992px){
 html.bk body.app-shell-ready{--abc-sidebar-width:0px!important;--abc-sidebar-collapsed-width:0px!important}
 html.bk[data-lg-theme] body.app-shell-ready #appSidebar{display:none!important}
@@ -36465,7 +36480,7 @@ var d = drop(g.name, g.items); if (v && d.views.indexOf(v) >= 0) d.classList.add
 mine.push({ label: 'ออกจากระบบ', ic: 'out', go: function () { logout(); } });
 var pic; if (ph) { pic = ph.cloneNode(); pic.removeAttribute('style'); pic.removeAttribute('class'); pic.alt = ''; } else pic = ico('user');
 var me = drop(nm || 'บัญชีของฉัน', mine, pic), t = el('div', 'bk-theme');
-$$('#appSidebar .lg-theme-seg button').forEach(function (o) { var b = el('button', o === th ? 'on' : '', o.title); b.onclick = function () { o.click(); setTimeout(build, 60); }; t.appendChild(b); }); $('.bk-drop', me).appendChild(t); st.appendChild(me);
+$$('#appSidebar .lg-theme-seg button').forEach(function (o) { var b = el('button', o === th ? 'on' : '', o.title); b.onclick = function () { o.click(); setTimeout(build, 60); }; t.appendChild(b); }); st.appendChild(me);
 mn.appendChild(nav); var f = el('button', 'bk-find'); f.setAttribute('data-aur-cmd', ''); f.setAttribute('aria-label', 'ค้นหาฟอร์มหรือเมนู'); f.appendChild(ico('search')); mn.appendChild(f);
 top.appendChild(st); top.appendChild(mn);
 var pg = $('#bkPage'); pg.textContent = ''; pg.classList.toggle('show', !!page[1] && v !== 'homeMenuView');
