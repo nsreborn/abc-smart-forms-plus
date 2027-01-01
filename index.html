@@ -36021,6 +36021,167 @@ if(typeof buildFundPrintV35==='function'){
 </script>
 <!-- ========================= END FUND FORM V119 ========================= -->
 
+<!-- ========================= SEGMENT V121 =========================
+  กง.1: เลือกสาขาและกิจกรรม แล้วเติมรหัส Segment ให้ (รหัสอยู่ใน OrgInfo.gs ไม่เก็บในไฟล์นี้)
+================================================================== -->
+<style id="abcSegmentStyleV121">
+  .sg121{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;padding:12px 14px;margin:0 0 12px;border:1px solid #d9e2ec;border-radius:14px;background:#fff;color:#1f2937}
+  .sg121[hidden]{display:none}
+  .sg121 label{font-weight:600;color:#1f2937;margin:0}
+  .sg121 select{min-height:44px;margin-top:4px;width:100%}
+  .sg121 p{grid-column:1/-1;margin:0;font-size:.875rem;color:#4b5563}
+  @media print{.sg121{display:none!important}}
+  body.in-preview .sg121{display:none!important}
+</style>
+<script id="abcSegmentV121">
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, table = $('budBA') && $('budBA').closest('.print-small-text');
+  if (!table) return;
+  var F = { cost: 'budCC', fund: 'budFund', area: 'budFA', item: 'budCI', center: 'budFC' }, seg = null, loadedFor = '', filled = {};
+  var bar = document.createElement('div'); bar.className = 'sg121 no-print'; bar.hidden = true;
+  bar.innerHTML = '<label>สาขา / หน่วยงาน (Cost Center)<select id="sg121Branch" class="form-select"></select></label><label>งบประมาณที่ใช้เบิก<select id="sg121Act" class="form-select"></select></label><p id="sg121Note" aria-live="polite"></p>';
+  table.before(bar);
+  var B = $('sg121Branch'), A = $('sg121Act'), note = $('sg121Note');
+  var list = document.createElement('datalist'); list.id = 'sg121Funds'; document.body.append(list); $('budFund').setAttribute('list', list.id);
+  function token() { try { return currentUser && currentUser.userV47Token || ''; } catch (e) { return ''; } }
+  function set(k, v) { var e = $(F[k]); e.value = v; filled[k] = v; e.dispatchEvent(new Event('input', { bubbles: true })); }
+  function find(a, c) { return a.find(function (x) { return x.code === c; }); }
+  function say(t) { note.textContent = t; }
+  function guess() {
+    var d = $('reqDept').value.trim(), hit = d && seg.costCenters.find(function (x) { return d.indexOf(x.name) >= 0; });
+    B.value = hit ? hit.code : '';
+  }
+  function apply() {
+    var act = find(seg.activities, A.value);
+    if (!act) {   /* งบสหกิจศึกษา หรือกรอกเอง: ล้างเฉพาะค่าที่ระบบเติมไว้ */
+      Object.keys(F).forEach(function (k) { var v = $(F[k]).value; if (filled[k] && (v === filled[k] || k === 'fund' && find(seg.funds || [], v))) set(k, ''); }); filled = {};
+      say(A.value ? 'กรอกรหัสในตารางด้านล่างเองได้เลย' : 'เลือกงบประมาณ แล้วระบบจะเติมรหัสให้ แก้ไขเองได้ทุกช่อง'); return;
+    }
+    if (act.costCenter) B.value = act.costCenter;
+    set('cost', B.value); set('fund', seg.fund); set('area', act.code); set('item', seg.commitmentItem); set('center', seg.fundCenter);
+    say((B.value ? '' : 'ยังไม่ได้เลือกสาขา กรุณาเลือกหรือกรอก Cost Center เอง · ') + 'รหัสปีงบประมาณ ' + seg.year + ' · Business Area และ Business Place กรอกเอง');
+  }
+  /* แสดงตัวเลือกให้ตรงกับรหัสที่อยู่ในฟอร์ม (ตอนเปิดรายการเดิม) */
+  function sync() {
+    if (!seg) return; filled = {};
+    var cc = $(F.cost).value.trim(), fa = $(F.area).value.trim(), any = Object.keys(F).some(function (k) { return $(F[k]).value.trim(); });
+    if (find(seg.costCenters, cc)) B.value = cc; else if (cc) B.value = ''; else guess();
+    A.value = find(seg.activities, fa) ? fa : any ? 'manual' : '';
+    if (find(seg.activities, fa)) Object.keys(F).forEach(function (k) { filled[k] = $(F[k]).value; });
+    say(A.value ? '' : 'เลือกงบประมาณ แล้วระบบจะเติมรหัสให้ แก้ไขเองได้ทุกช่อง');
+  }
+  function build(s) {
+    seg = s; B.textContent = ''; A.textContent = ''; list.textContent = '';
+    B.add(new Option('ไม่ระบุ / กรอกเอง', '')); s.costCenters.forEach(function (x) { B.add(new Option(x.name + ' — ' + x.code, x.code)); });
+    A.add(new Option('กรุณาเลือก', '')); s.activities.forEach(function (x) { A.add(new Option(x.name + ' — ' + x.code, x.code)); });
+    A.add(new Option('งบสหกิจศึกษา (กรอกเอง)', 'coop')); A.add(new Option('อื่น ๆ (กรอกเอง)', 'manual'));
+    (s.funds || []).forEach(function (x) { var o = new Option(x.name, x.code); o.value = x.code; list.append(o); });
+    bar.hidden = false; sync();
+  }
+  function load() {
+    var tk = token(); if (!tk || loadedFor === tk) return; loadedFor = tk;
+    google.script.run.withSuccessHandler(function (r) {
+      var s = r && r.success && r.info && r.info.segments; if (token() === tk && s && s.costCenters && s.activities) build(s);
+    }).withFailureHandler(function (e) { loadedFor = ''; console.warn('[SEGMENT V121]', e && e.message || e); }).getOrgFormInfoV114(tk);
+  }
+  A.addEventListener('change', function () { apply(); if (A.value === 'coop' || A.value === 'manual') $('budBA').focus(); });
+  B.addEventListener('change', function () {
+    var act = find(seg.activities, A.value);
+    if (act && act.costCenter && act.costCenter !== B.value) A.value = '';
+    if (find(seg.activities, A.value)) apply(); else if (A.value) set('cost', B.value); else apply();
+  });
+  $('reqDept').addEventListener('change', function () { if (!seg) return; var act = find(seg.activities, A.value); if (act && act.costCenter) return; guess(); if (act) apply(); });
+  ['createNewForm', 'editRecord'].forEach(function (n) { var old = window[n]; if (typeof old === 'function') window[n] = function () { var r = old.apply(this, arguments); sync(); return r; }; });
+  new MutationObserver(function () {
+    if (document.body.classList.contains('app-shell-ready')) setTimeout(load, 500); else if (loadedFor) { loadedFor = ''; seg = null; bar.hidden = true; }
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(load, 1300);
+})();
+</script>
+<!-- ========================= END SEGMENT V121 ========================= -->
+
+<!-- ========================= UI STANDARD V122 =========================
+  ชั้นปรับหน้าตา: พื้นเรียบ การ์ดชัด ตัวอักษร ≥14px ปุ่ม ≥44px โฟกัสชัด (WCAG 2.2) · ถอดออกได้ทั้งบล็อก
+================================================================== -->
+<style id="abcUiStandardV122">
+@media screen{
+  html[data-lg-theme]{--lg-ink:#1f1a24;--lg-muted:#5c5364;--lg-brand:#b0155a;--lg-brand-2:#b0155a;--lg-glass:#fff;--lg-glass-solid:#fff;--lg-glass-strong:#fff;--lg-fill:#f4f2f6;--lg-stroke:#e5e1e9;--lg-line:#e5e1e9;--lg-hi:0 0 #0000;--lg-shadow:0 1px 2px rgba(31,26,36,.05),0 4px 14px rgba(31,26,36,.05);--lg-shadow-lg:0 12px 36px rgba(31,26,36,.16);--lg-blur:none;--lg-bg:#f7f5f9;--lg-tint:#fbeaf2}
+  html[data-lg-theme="dark"]{--lg-ink:#f3eff6;--lg-muted:#beb4c8;--lg-brand:#ff7db3;--lg-brand-2:#ff7db3;--lg-glass:#211c2b;--lg-glass-solid:#211c2b;--lg-glass-strong:#272132;--lg-fill:#2c2638;--lg-stroke:#3a3347;--lg-line:#3a3347;--lg-shadow:0 1px 2px rgba(0,0,0,.4);--lg-bg:#15111c;--lg-tint:#3a2033}
+  html[data-lg-theme] #abcAuroraBg i,html[data-lg-theme] #abcAuroraBg::after{display:none!important}
+  html[data-lg-theme] body::before{background:var(--lg-brand)!important}
+  html[data-lg-theme] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--lg-brand)!important;outline-offset:2px!important}
+
+  /* เมนูข้าง */
+  html[data-lg-theme] .app-sidebar .app-sidebar-label{font-size:15px!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-item{min-height:46px!important;border-radius:12px!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-item:hover{background:var(--lg-fill)!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-item.active{background:var(--lg-tint)!important;border-color:transparent!important;box-shadow:none!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-item.active .app-sidebar-label{color:var(--lg-brand)!important;font-weight:600!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-icon{background:transparent!important;border:0!important;box-shadow:none!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-section-label{font-size:14px!important;letter-spacing:0!important;font-weight:600!important;color:var(--lg-muted)!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-subtitle{display:none}
+  html[data-lg-theme] .app-sidebar .app-sidebar-title{font-size:15px!important;white-space:nowrap}
+  html[data-lg-theme] .app-sidebar .app-sidebar-head{padding-inline:12px!important;gap:6px!important}
+  html[data-lg-theme] .app-sidebar .app-sidebar-footer :is(strong,b,small,div):not(.lg-theme-seg):not(:has(*)){font-size:14px!important}
+  html[data-lg-theme] .app-sidebar-collapse-btn{min-width:44px!important;min-height:44px!important}
+  html[data-lg-theme] .lg-theme-seg button{min-height:44px!important;font-size:14px!important;padding-inline:4px!important;white-space:nowrap}
+  html[data-lg-theme] .lg-theme-seg button>span:first-child{display:none!important}
+  html[data-lg-theme] .aur-sb-t{font-size:15px!important}
+
+  /* หน้าแรก */
+  html[data-lg-theme] .aur-hero{padding:24px 28px!important;border-radius:20px!important}
+  html[data-lg-theme] .aur-hero #aurHeroHello{display:none!important}
+  html[data-lg-theme] .aur-hero h1{font-size:clamp(1.5rem,2.4vw,2rem)!important;margin:0 0 10px!important;height:auto!important}
+  html[data-lg-theme] .aur-hero .lg-greet-row{display:flex!important;align-items:center!important;gap:14px!important;min-height:0!important}
+  html[data-lg-theme] .aur-hero .lg-name{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--lg-brand)!important}
+  html[data-lg-theme] #aurHero p.lg-greet-sub{font-size:16px!important;color:var(--lg-muted)!important;margin:0 0 16px!important;position:static!important}
+  html[data-lg-theme] .aur-hero .aur-btn{min-height:48px!important;font-size:16px!important;border-radius:12px!important}
+  html[data-lg-theme] .aur-btn.glow,html[data-lg-theme="light"] .btn-primary,html[data-lg-theme="light"] .fund-v95-primary-btn{background:#b0155a!important;color:#fff!important;border-color:#b0155a!important;box-shadow:none!important}
+  html[data-lg-theme="dark"] .aur-btn.glow{background:#c2185b!important}
+  html[data-lg-theme] .aur-today>div{background:var(--lg-fill)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+  html[data-lg-theme] .aur-today small,html[data-lg-theme] .aur-today .lg-carbon *{font-size:14px!important}
+  html[data-lg-theme] .aur-today b{font-size:17px!important}
+  html[data-lg-theme] #aurFilter{background:transparent!important;border:0!important;box-shadow:none!important;gap:8px!important}
+  html[data-lg-theme] #aurFilter button{min-height:44px!important;padding:8px 16px!important;font-size:15px!important;border:1px solid var(--lg-line)!important;border-radius:999px!important;background:var(--lg-glass)!important;color:var(--lg-ink)!important;box-shadow:none!important}
+  html[data-lg-theme] #aurFilter button:is(.on,.active,[aria-pressed="true"],[aria-selected="true"]){background:var(--lg-tint)!important;border-color:var(--lg-brand)!important;color:var(--lg-brand)!important;font-weight:600!important}
+  html[data-lg-theme] #homeMenuView .btn.aur-tile{border-radius:16px!important;transition:border-color .15s,box-shadow .15s!important;transform:none!important}
+  html[data-lg-theme] #homeMenuView .btn.aur-tile:hover{border-color:var(--lg-brand)!important;box-shadow:0 8px 24px rgba(31,26,36,.12)!important}
+  html[data-lg-theme] .aur-tile .aur-ti{background:var(--lg-tint)!important;box-shadow:none!important;border:0!important;font-size:24px!important}
+  html[data-lg-theme] .aur-tile .aur-tt{font-size:17px!important;line-height:1.45!important;color:var(--lg-ink)!important}
+  html[data-lg-theme] .aur-tile .aur-td{font-size:15px!important;line-height:1.5!important;color:var(--lg-muted)!important}
+  html[data-lg-theme] .aur-tile .aur-tf,html[data-lg-theme] .aur-tile .aur-tf span{font-size:14px!important;color:var(--lg-muted)!important}
+  html[data-lg-theme] #homeMenuView :is(h2,h3)+p,html[data-lg-theme] #homeMenuView .aur-sec-head p{color:var(--lg-muted)!important;font-size:15px!important}
+
+  html[data-lg-theme] :is(#loginView,#registerView) :is(p,small,label,button,input,.small){font-size:max(15px,1em)!important}
+
+  /* ฟอร์มทุกแบบ */
+  html[data-lg-theme] .app-copyright{color:var(--lg-muted)!important;font-size:14px!important}
+  html[data-lg-theme] body:not(.in-preview) :is(.btn-sm,.fund-v95-text-btn,.fund-v95-back){min-height:44px!important;font-size:15px!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-editor :is(small,p,.fund-v95-field>span){font-size:15px!important;color:var(--lg-muted)!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-field>span{color:var(--lg-ink)!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-summary{background:var(--lg-tint)!important;border:1px solid var(--lg-line)!important;box-shadow:none!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-summary *{color:var(--lg-ink)!important;font-size:16px!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-summary #fundV95Balance{font-size:26px!important;color:var(--lg-brand)!important}
+  html[data-lg-theme] body:not(.in-preview) .fund-v95-seg-btn.active{background:var(--lg-tint)!important;border:2px solid var(--lg-brand)!important}
+  html[data-lg-theme="dark"] :is(.px116-bar,.sg121){background:var(--lg-glass)!important;border-color:var(--lg-line)!important;color:var(--lg-ink)!important}
+  html[data-lg-theme="dark"] :is(.px116-bar label,.sg121 label,.sg121 p){color:var(--lg-ink)!important}
+  html[data-lg-theme="dark"] .px116-note{color:#fbbf5a!important}
+
+  html[data-lg-theme="dark"] body:not(.in-preview) #dashboardView>.card :is(.btn-info,.btn-outline-primary){color:#b0155a!important;border-color:#b0155a!important}
+
+  @media(max-width:720px){
+    html[data-lg-theme] body:not(.in-preview) .card .btn-sm{font-size:14px!important;padding-inline:8px!important;white-space:nowrap}
+    html[data-lg-theme] .aur-hero{padding:18px!important}
+    html[data-lg-theme] .aur-hero .aur-today{display:none!important}
+    html[data-lg-theme] #aurHero p.lg-greet-sub{display:none!important}
+    html[data-lg-theme] .aur-hero .aur-acts{margin-top:14px!important}
+  }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<!-- ========================= END UI STANDARD V122 ========================= -->
+
 </body>
 
 </html>
