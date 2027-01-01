@@ -36540,6 +36540,228 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </script>
 <!-- ========================= END BANK UI V123 ========================= -->
 
+<!-- ========================= KOR1 CARDS V124 =========================
+กง.1: กรอกเป็นการ์ดทีละส่วน + หน้าต่างเพิ่มงบประมาณ/รายการ (ค่าจริงยังเก็บในแบบฟอร์มเดิม ใบพิมพ์ไม่เปลี่ยน)
+================================================================== -->
+<style id="abcKor1CardsV124">
+#k124{display:none}
+@media screen{
+body:not(.in-preview) #dashboardView.k124-on>#k124{display:grid;gap:16px;color:#22202a}
+body:not(.in-preview) #dashboardView.k124-on>.card{display:none!important}
+#k124 section{background:#fff;border:1px solid #e2e2e8;border-radius:10px;text-align:left}
+#k124 header{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid #e2e2e8}
+#k124 header>i{flex:none;width:36px;height:36px;border-radius:50%;background:#3a0b2a;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:17px}
+#k124 header.ok>i{background:#1f7a4d}
+#k124 header>div{flex:1;min-width:0}
+#k124 h2{font-size:20px;font-weight:600;margin:0;line-height:1.35}
+#k124 header p{margin:0;font-size:15px;color:#5d5a68}
+.k124-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 20px;padding:22px 24px 26px}
+.k124-g label,#k124m label{display:block;font-size:15px;font-weight:500;color:#3c3946;margin:0;grid-column:span 6;min-width:0}
+:is(#k124,#k124m) .k124-g label.h{grid-column:span 3}:is(#k124,#k124m) .k124-g label.t{grid-column:span 2}
+#k124m select{appearance:auto!important}
+.k124-g b,#k124m label b{color:#c02626;font-weight:600}
+html.bk[data-lg-theme] body :is(#k124,#k124m) :is(input,select){display:block;width:100%!important;min-height:48px;margin-top:6px;padding:10px 14px!important;border:1px solid #c9c7d1!important;border-radius:6px!important;background-color:#fff!important;color:#22202a!important;font-size:16px!important}
+html.bk[data-lg-theme] body :is(#k124,#k124m) :is(input,select):focus{outline:2px solid #a8124f!important;outline-offset:0;border-color:#a8124f!important;box-shadow:none!important}
+html.bk[data-lg-theme] body :is(#k124,#k124m) .miss{border-color:#c02626!important;box-shadow:0 0 0 1px #c02626!important}
+.k124-b{min-height:48px;padding:0 22px;border-radius:6px;border:1px solid #a8124f;background:#a8124f;color:#fff;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap}
+.k124-b:hover{background:#860d3e}.k124-b:disabled{opacity:.5;cursor:not-allowed}
+.k124-b.s{background:#fff;color:#a8124f}.k124-b.s:hover{background:#faeef4}
+.k124-b:focus-visible,.k124-x:focus-visible,.k124-l button:focus-visible{outline:3px solid #22202a;outline-offset:2px}
+.k124-e{margin:22px 24px 26px;padding:30px 20px;border:2px dashed #c9c7d1;border-radius:10px;text-align:center}
+.k124-e.miss{border-color:#c02626!important;box-shadow:none!important}
+.k124-e svg{width:46px;height:46px;fill:none;stroke:#a8124f;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.k124-e strong{display:block;font-size:19px;font-weight:600;margin-top:8px}
+.k124-e p{margin:2px 0 18px;color:#5d5a68}
+.k124-e>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.k124-s{padding:20px 24px 24px}
+.k124-s h3{font-size:18px;font-weight:600;margin:0 0 14px}
+.k124-s dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 20px;margin:0}
+.k124-s dt{font-size:14px;font-weight:400;color:#5d5a68}.k124-s dd{margin:0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.k124-s dd.no{color:#b02121;font-weight:500}
+.k124-l{list-style:none;margin:0;padding:0}
+.k124-l li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:center;padding:14px 24px;border-bottom:1px solid #e2e2e8}
+.k124-l span b{display:block;font-weight:500;font-size:17px;overflow-wrap:anywhere}.k124-l small{font-size:14px;color:#5d5a68}
+.k124-l em{font-style:normal;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.k124-l button{min-height:44px;padding:0 12px;border:0;background:none;color:#a8124f;font-size:15px;font-weight:500}
+.k124-l button+button{color:#b02121}
+.k124-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px;flex-wrap:wrap}
+.k124-t span{color:#5d5a68}.k124-t strong{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.k124-t.over :is(strong,span){color:#b02121}
+.k124-a{padding:14px 24px;background:#fff6e0;border:1px solid #eccb74;border-radius:10px;font-weight:500}
+#k124m{width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:10px;background:#fff;color:#22202a;overflow:auto;box-shadow:0 24px 70px rgba(30,10,25,.35)}
+#k124m::backdrop{background:rgba(30,12,24,.6)}
+#k124m form{margin:0}
+#k124m .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:18px 24px;background:#3a0b2a;color:#fff}
+#k124m .hd div{flex:1}#k124m .hd h2{font-size:22px;font-weight:600;margin:0;color:#fff}#k124m .hd p{margin:0;font-size:15px;color:#f3dfe8}
+.k124-x{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1;border-radius:6px}.k124-x:hover{background:rgba(255,255,255,.14)}
+#k124m .k124-x:focus-visible{outline-color:#fff}
+#k124m .sap{margin:0 24px 24px;border:1px solid #e2e2e8;background:#f7f7f9;border-radius:10px}
+#k124m .sap h3{font-size:18px;font-weight:600;margin:0;padding:16px 24px 0}
+#k124m .nt{grid-column:1/-1;margin:0;font-size:15px;color:#5d5a68}#k124m .nt.er{color:#b02121;font-weight:500}
+#k124m .ft{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding:16px 24px;background:#f7f7f9;border-top:1px solid #e2e2e8}
+}
+@media screen and (max-width:640px){
+.k124-g{padding:18px 16px 20px;gap:16px}:is(#k124,#k124m) .k124-g label:is(.h,.t){grid-column:span 6}
+#k124 header{padding:16px;flex-wrap:wrap}#k124 header .k124-b{width:100%}
+.k124-e{margin:16px}.k124-s{padding:16px}.k124-t{padding:16px}
+.k124-l li{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px}.k124-l li>div{grid-column:1/-1;margin-left:-12px}
+#k124m .hd{padding:14px 16px}#k124m .sap{margin:0 12px 16px}#k124m .sap h3{padding:14px 16px 0}#k124m .ft{padding:12px 16px}#k124m .ft .k124-b{flex:1}
+}
+@media print{#k124,#k124m{display:none!important}}
+</style>
+<script id="abcKor1CardsScriptV124">
+(function () {
+'use strict';
+var $ = function (i) { return document.getElementById(i); }, dv = $('dashboardView'), card = dv && dv.querySelector(':scope>.card'), tb = $('tableBody');
+if (!card || !tb || !window.HTMLDialogElement) return;
+var BUD = [['budCI', 'หมวดค่าใช้จ่าย', 'Commitment Item'], ['budBA', 'พื้นที่ธุรกิจ', 'Business Area'], ['budBP', 'สถานประกอบการ', 'Business Place'], ['budFC', 'ศูนย์งบประมาณ', 'Fund Center'], ['budFund', 'แหล่งเงิน', 'Fund'], ['budCC', 'ศูนย์ต้นทุน', 'Cost Center'], ['budFA', 'พื้นที่งาน', 'Functional Area']];
+var IN = [['reqName', 'ชื่อ-สกุล', 'h', 1], ['reqPosition', 'ตำแหน่ง', 'h', 1], ['reqDept', 'หน่วยงาน', 'h', 1, 'px116Branches'], ['reqPhone', 'เบอร์ติดต่อภายใน/มือถือ', 'h', 1]];
+var IN2 = [['reqProject', 'ขอเบิกค่าใช้จ่ายเกี่ยวกับ', '', 1], ['reqBank', 'เลขที่บัญชีธนาคารกรุงไทยที่รับโอน', 't', 1], ['reqDate', 'วันที่ในแบบ', 't', 1], ['reqDocNum', 'เลขที่หนังสือ อว (ถ้ามี)', 't', 0]];
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+function val(i) { var e = $(i); return e ? e.value.trim() : ''; }
+function put(e, v) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }
+function num(v) { return parseFloat(String(v || '').replace(/,/g, '')) || 0; }
+function money(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function btn(x, c, f) { var b = el('button', 'k124-b' + (c ? ' ' + c : ''), x); b.onclick = f; return b; }
+function field(label, c, req, type, list) {
+var l = el('label', c, label), i = el('input'); i.type = type || 'text'; i.autocomplete = 'off'; if (list) i.setAttribute('list', list);
+if (req) { l.append(' '); l.append(el('b', '', '*')); i.setAttribute('aria-required', 'true'); } l.append(i); return [l, i];
+}
+/* ---- การ์ดในหน้า ---- */
+var root = el('div', 'no-print'), pair = []; root.id = 'k124';
+var warn = el('div', 'k124-a', 'กำลังแก้ไขคำขอเบิกเงินเดิม'); root.append(warn);
+function sec(n, t, p) { var s = el('section'), h = el('header'), d = el('div'); h.append(el('i', '', n)); d.append(el('h2', '', t)); d.append(el('p', '', p)); h.append(d); s.append(h); root.append(s); return { s: s, h: h }; }
+function grid(s, a) { var g = el('div', 'k124-g'); a.forEach(function (x) { var src = $(x[0]); if (!src) return; var f = field(x[1], x[2], x[3], src.type === 'date' ? 'date' : 'text', x[4]); f[1].dataset.src = x[0]; f[1].addEventListener('input', function () { f[1].classList.remove('miss'); src.value = f[1].value; src.dispatchEvent(new Event('input', { bubbles: true })); }); f[1].addEventListener('change', function () { put(src, f[1].value); }); pair.push([src, f[1]]); g.append(f[0]); }); s.append(g); }
+var s1 = sec('1', 'ข้อมูลผู้ขอเบิก', 'ระบบเติมจากบัญชีของคุณ แก้ไขได้ทุกช่อง'); grid(s1.s, IN);
+var s2 = sec('2', 'เรื่องที่ขอเบิก', 'ระบุเรื่องและบัญชีที่ใช้รับเงิน'); grid(s2.s, IN2);
+var s3 = sec('3', 'งบประมาณที่ใช้เบิก', 'กง.1 หนึ่งใบใช้รหัสงบประมาณได้ 1 ชุด'), box3 = el('div'); s3.s.append(box3);
+var b3 = btn('เพิ่มงบประมาณ', '', openBudget); s3.h.append(b3);
+var s4 = sec('4', 'รายการค่าใช้จ่าย', 'สูงสุด 5 รายการ รวมไม่เกิน 10,000 บาท'), box4 = el('div'); s4.s.append(box4);
+var b4 = btn('เพิ่มรายการ', '', function () { openItem(-1); }); s4.h.append(b4);
+card.before(root); dv.classList.add('k124-on');
+function empty(path, t, p, acts) { var e = el('div', 'k124-e'); e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; e.append(el('strong', '', t)); e.append(el('p', '', p)); var d = el('div'); acts.forEach(function (a) { d.append(a); }); e.append(d); return e; }
+var COIN = 'M9 4c3.300 0 6 1.100 6 2.500S12.300 9 9 9 3 7.900 3 6.500 5.700 4 9 4M3 6.500v9C3 16.900 5.700 18 9 18M15 6.500V9M3 11c0 1.400 2.700 2.500 6 2.500M15 11c3.300 0 6 1.100 6 2.500S18.300 16 15 16s-6-1.100-6-2.500 2.700-2.500 6-2.500M9 13.500v4c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500v-4';
+var BILL = 'M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6';
+function rows() { return [].map.call(tb.rows, function (r) { var q = function (c) { return r.querySelector(c); }; return { r: r, d: q('.item-date'), n: q('.item-rec'), t: q('.item-desc'), a: q('.item-amt') }; }).filter(function (x) { return x.a; }); }
+function used(x) { return !!(x.d.value || x.n.value.trim() || x.t.value.trim() || num(x.a.value)); }
+function thai(v) { var m = /^(\d+)-(\d+)-(\d+)$/.exec(v || ''); return m ? m[3] + '/' + m[2] + '/' + (+m[1] + 543) : ''; }
+var sig = '';
+function paint(force) {
+if (dv.classList.contains('hidden') && !force) return;
+pair.forEach(function (p) { if (p[1] !== document.activeElement && p[1].value !== p[0].value) p[1].value = p[0].value; });
+var bud = BUD.map(function (b) { return val(b[0]); }), it = rows(), memo = $('aurBudMemo'), act = $('sg121Act'), ed = !$('editAlert').classList.contains('hidden');
+var s = JSON.stringify([bud, it.map(function (x) { return [x.d.value, x.n.value, x.t.value, x.a.value]; }), memo && memo.hidden, act && act.value, ed]);
+var ok = function (a) { return a.every(function (x) { return !x[3] || val(x[0]); }); };
+s1.h.classList.toggle('ok', ok(IN)); s2.h.classList.toggle('ok', ok(IN2));
+if (s === sig && !force) return; sig = s;
+warn.style.display = ed ? '' : 'none';
+var any = bud.some(Boolean); box3.textContent = ''; b3.textContent = any ? 'แก้ไขงบประมาณ' : 'เพิ่มงบประมาณ'; b3.classList.toggle('s', any); s3.h.classList.toggle('ok', bud.every(Boolean));
+if (!any) { var ac = [btn('เพิ่มงบประมาณ', '', openBudget)]; if (memo && !memo.hidden) ac.push(btn('ใช้ชุดล่าสุด', 's', function () { memo.querySelector('button').click(); paint(1); })); box3.append(empty(COIN, 'ยังไม่มีงบประมาณ', 'เลือกงบประมาณ แล้วระบบเติมรหัสให้', ac)); }
+else { var v = el('div', 'k124-s'), dl = el('dl'); if (act && act.value && act.value !== 'manual') v.append(el('h3', '', act.selectedOptions[0].text)); BUD.forEach(function (b, i) { var d = el('div'); d.append(el('dt', '', b[1])); d.append(el('dd', bud[i] ? '' : 'no', bud[i] || 'ยังไม่ระบุ')); dl.append(d); }); v.append(dl); box3.append(v); }
+var us = it.filter(used), sum = us.reduce(function (n, x) { return n + num(x.a.value); }, 0); box4.textContent = ''; s4.h.classList.toggle('ok', us.length > 0 && sum > 0 && sum <= 10000); b4.disabled = us.length >= 5;
+if (!us.length) { box4.append(empty(BILL, 'ยังไม่มีรายการค่าใช้จ่าย', 'เพิ่มรายการตามใบเสร็จที่แนบ', [btn('เพิ่มรายการ', '', function () { openItem(-1); })])); return; }
+var ul = el('ul', 'k124-l'); us.forEach(function (x) {
+var li = el('li'), a = el('span'), c = el('div'), e1 = el('button', '', 'แก้ไข'), e2 = el('button', '', 'ลบ'), nm = x.t.value.trim() || 'ไม่ได้ระบุรายการ';
+a.append(el('b', '', nm)); a.append(el('small', '', [thai(x.d.value), x.n.value.trim() && 'ใบเสร็จ ' + x.n.value.trim()].filter(Boolean).join('  '))); li.append(a); li.append(el('em', '', money(num(x.a.value))));
+e1.setAttribute('aria-label', 'แก้ไข ' + nm); e2.setAttribute('aria-label', 'ลบ ' + nm);
+e1.onclick = function () { openItem(rows().findIndex(function (y) { return y.r === x.r; })); };
+e2.onclick = function () { if (!confirm('ลบรายการ "' + nm + '" ใช่ไหม')) return; removeRow(x.a); if (!tb.rows.length) addRow(); paint(1); };
+c.append(e1); c.append(e2); li.append(c); ul.append(li); }); box4.append(ul);
+var t = el('div', 'k124-t' + (sum > 10000 ? ' over' : '')); t.append(el('span', '', sum > 10000 ? 'ยอดเกิน 10,000 บาท ใช้แบบ กง.1 ไม่ได้' : 'รวมทั้งสิ้น')); t.append(el('strong', '', money(sum) + ' บาท')); box4.append(t);
+}
+/* ---- หน้าต่างกรอก ---- */
+var dg = el('dialog', 'no-print'), onCancel = null; dg.id = 'k124m'; dg.setAttribute('aria-labelledby', 'k124mh'); document.body.append(dg);
+function close(save) { var f = onCancel; onCancel = null; if (!save && f) f(); if (dg.open) dg.close(); paint(1); }
+dg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+function modal(t, p) {
+dg.textContent = ''; var fm = el('form'), h = el('div', 'hd'), d = el('div'), x = el('button', 'k124-x', '×'), tt = el('h2', '', t); tt.id = 'k124mh'; fm.noValidate = true; x.setAttribute('aria-label', 'ปิดหน้าต่าง'); x.onclick = function () { close(); };
+d.append(tt); d.append(el('p', '', p)); h.append(d); h.append(x); fm.append(h); dg.append(fm); return fm;
+}
+function foot(fm, label, more) { var f = el('div', 'ft'), ok = el('button', 'k124-b', label); ok.type = 'submit'; f.append(btn('ปิดหน้าต่าง', 's', function () { close(); })); if (more) f.append(more); f.append(ok); fm.append(f); }
+function dl(id, a) { var d = el('datalist'); d.id = id; a.forEach(function (x) { if (x[0]) { var o = new Option(x[1] || x[0], x[0]); o.value = x[0]; d.append(o); } }); return d; }
+function codes(s) { return s ? [].filter.call(s.options, function (o) { return /^[A-Z]?\d/.test(o.value); }).map(function (o) { return [o.value, o.text]; }) : []; }
+function openBudget() {
+var snap = BUD.map(function (b) { return $(b[0]).value; }), B = $('sg121Branch'), A = $('sg121Act'), sb = B && B.value, sa = A && A.value, ready = A && A.options.length > 1;
+onCancel = function () { BUD.forEach(function (b, i) { var e = $(b[0]); e.value = snap[i]; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (ready) { B.value = sb; A.value = sa; } };
+var fm = modal('ข้อมูลงบประมาณที่ใช้เบิก', 'เลือกงบประมาณ แล้วตรวจรหัส SAP ก่อนบันทึก'), g = el('div', 'k124-g'), inp = {}, nt = el('p', 'nt'); nt.setAttribute('aria-live', 'polite');
+function pull() { BUD.forEach(function (b) { inp[b[0]].value = $(b[0]).value; }); nt.textContent = ($('sg121Note') || {}).textContent || ''; }
+if (ready) [[A, 'งบประมาณที่ใช้เบิก'], [B, 'สาขา / หน่วยงาน']].forEach(function (p) {
+var l = el('label', 'h', p[1]), s = p[0].cloneNode(true); s.removeAttribute('id'); s.value = p[0].value; l.append(s); g.append(l); p[2] = s;
+s.addEventListener('change', function () { p[0].value = s.value; p[0].dispatchEvent(new Event('change', { bubbles: true })); dg.querySelectorAll('select').forEach(function (q, i) { q.value = [A, B][i].value; }); pull(); if (s.value === 'coop' || s.value === 'manual') inp.budCI.focus(); });
+}); else nt.textContent = 'กรอกรหัสงบประมาณเองได้เลย';
+g.append(nt); fm.append(g);
+var sp = el('div', 'sap'), g2 = el('div', 'k124-g'); sp.append(el('h3', '', 'รหัสการจัดสรรงบประมาณ (SAP)'));
+BUD.forEach(function (b, i) { var f = field(b[1] + ' (' + b[2] + ')', 'h', 1, 'text', 'k124-' + b[0]); if (!i) f[0].className = ''; inp[b[0]] = f[1]; f[1].addEventListener('input', function () { put($(b[0]), f[1].value.trim()); }); g2.append(f[0]); });
+g2.children[2].after(g2.children[3]); sp.append(g2); sp.append(dl('k124-budCC', codes(B))); sp.append(dl('k124-budFA', codes(A))); var fd = $('sg121Funds'); sp.append(dl('k124-budFund', fd ? [].map.call(fd.children, function (o) { return [o.value, o.textContent]; }) : [])); fm.append(sp);
+foot(fm, 'บันทึกงบประมาณ'); fm.onsubmit = function (e) { e.preventDefault(); close(true); }; pull(); dg.showModal(); (g.querySelector('select') || inp.budCI).focus();
+}
+function openItem(k) {
+var cur = k >= 0 ? rows()[k] : null, fm = modal(cur ? 'แก้ไขรายการค่าใช้จ่าย' : 'เพิ่มรายการค่าใช้จ่าย', 'กรอกตามใบเสร็จรับเงินที่แนบ'), g = el('div', 'k124-g');
+var t = field('รายการ', '', 1), a = field('จำนวนเงิน (บาท)', 't', 1), d = field('วันที่ในใบเสร็จ', 't', 0, 'date'), n = field('เล่มที่/เลขที่ใบเสร็จ', 't', 0), nt = el('p', 'nt'); a[1].inputMode = 'decimal'; a[1].placeholder = '0.00'; nt.setAttribute('aria-live', 'polite');
+[t, a, d, n].forEach(function (f) { g.append(f[0]); }); g.append(nt); fm.append(g);
+if (cur) { t[1].value = cur.t.value; a[1].value = cur.a.value; d[1].value = cur.d.value; n[1].value = cur.n.value; }
+function other() { return rows().reduce(function (s, x) { return s + (cur && x.r === cur.r ? 0 : num(x.a.value)); }, 0); }
+function left() { var r = 10000 - other() - num(a[1].value); nt.className = 'nt' + (r < 0 ? ' er' : ''); nt.textContent = r < 0 ? 'ยอดรวมเกิน 10,000 บาท อยู่ ' + money(-r) + ' บาท' : 'เบิกได้อีก ' + money(r) + ' บาท'; return r; }
+a[1].addEventListener('input', left); a[1].addEventListener('blur', function () { if (a[1].value.trim()) a[1].value = num(a[1].value) ? money(num(a[1].value)) : ''; });
+function save() {
+var bad = null; [[t, t[1].value.trim()], [a, num(a[1].value) > 0]].forEach(function (x) { x[0][1].classList.toggle('miss', !x[1]); if (!x[1] && !bad) bad = x[0][1]; });
+if (bad) { nt.className = 'nt er'; nt.textContent = 'กรอกรายการและจำนวนเงินก่อนบันทึก'; bad.focus(); return false; } if (left() < 0) { a[1].classList.add('miss'); a[1].focus(); return false; }
+var x = cur; if (!x) { x = rows().filter(function (y) { return !used(y); })[0]; if (!x) { addRow(); x = rows().pop(); } }
+put(x.t, t[1].value.trim()); put(x.d, d[1].value); put(x.n, n[1].value.trim()); put(x.a, String(num(a[1].value))); formatCurrency(x.a); return true;
+}
+var cnt = rows().filter(used).length;
+foot(fm, 'บันทึกรายการ', !cur && cnt < 4 ? btn('บันทึกและเพิ่มอีก', 's', function () { if (save()) { close(true); openItem(-1); } }) : null);
+fm.onsubmit = function (e) { e.preventDefault(); if (save()) close(true); }; left(); dg.showModal(); t[1].focus();
+}
+/* ---- กด "ยังขาด" ในแถบล่าง → พาไปช่องที่ขาดในการ์ด ---- */
+dv.addEventListener('click', function (e) {
+if (!e.target.closest('#aurK1Dock [data-t="state"]')) return; var first = null;
+[].forEach.call(card.querySelectorAll('.aur-miss'), function (m) {
+var p = pair.filter(function (x) { return x[0] === m; })[0], q = p ? p[1] : /^bud/.test(m.id) ? (box3.querySelector('.k124-e') || b3) : (box4.querySelector('.k124-e') || b4); if (q.classList.contains('k124-e') || p) q.classList.add('miss');
+if (!first || first.compareDocumentPosition(q) & 2) first = q; });
+if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var f = first.matches('input,button') ? first : first.querySelector('button'); setTimeout(function () { f.focus({ preventScroll: true }); }, 380); }
+});
+new MutationObserver(function () { if (!dv.classList.contains('k124-on')) dv.classList.add('k124-on'); paint(1); }).observe(dv, { attributes: true, attributeFilter: ['class'] });
+['createNewForm', 'editRecord'].forEach(function (f) { var old = window[f]; if (typeof old === 'function') window[f] = function () { var r = old.apply(this, arguments); setTimeout(function () { paint(1); }, 0); return r; }; });
+setInterval(paint, 400); paint(1);
+})();
+</script>
+<style id="abcFundDueStyleV124">
+html.bk body #fundFormView .f119-quick{display:none!important}
+html.bk body #fundFormView #fundV95DueDate[readonly]{background:#f1f2f5!important;color:#3c3946!important;border-style:dashed!important;cursor:default}
+#fundFormView #fundV95DueDate[readonly]::-webkit-calendar-picker-indicator{display:none}
+.fd124{display:block;margin-top:6px;font-size:14px;font-weight:400;color:#5d5a68}.fd124.er{color:#b02121;font-weight:500}
+</style>
+<script id="abcFundDueV124">
+/* เงินกองทุน: คืนเงินภายใน 14 วันหลังเสร็จสิ้นโครงการ (คำนวณวันครบกำหนดให้) */
+(function () {
+'use strict';
+var DAYS = 14, $ = function (i) { return document.getElementById(i); }, due = $('fundV95DueDate'), wrap = $('fundV95DueWrap');
+if (!due || !wrap || typeof fundV95 === 'undefined') return;
+var w = document.createElement('label'); w.className = wrap.className; w.id = 'fund124EndWrap';
+w.innerHTML = '<span>วันเสร็จสิ้นโครงการ <b>*</b></span><input id="fund124End" type="date" aria-required="true"><small class="fd124" aria-live="polite"></small>';
+wrap.before(w); var end = $('fund124End'), nt = w.querySelector('small'), cap = wrap.querySelector('span');
+if (cap) cap.textContent = 'วันครบกำหนดคืนเงิน (คำนวณให้)';
+due.readOnly = true; due.tabIndex = -1; ['mousedown', 'keydown', 'click'].forEach(function (e) { due.addEventListener(e, function (x) { if (x.key !== 'Tab') x.preventDefault(); }); });
+function calc() {
+var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(end.value), t = m && new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + DAYS));
+due.value = t ? t.toISOString().slice(0, 10) : ''; say();
+}
+function say(er) { nt.className = 'fd124' + (er ? ' er' : ''); nt.textContent = er || 'คืนเงินภายใน ' + DAYS + ' วันหลังเสร็จสิ้นโครงการ'; end.classList.toggle('fund-v95-error', !!er); }
+end.addEventListener('input', function () { calc(); fundV95Changed(); });
+function show() { w.style.display = fundV95.type === 'loan' ? '' : 'none'; }
+var d0 = fundV95Data, a0 = fundV95ApplyData, b0 = fundV95Blank, t0 = fundV95SelectType, v0 = fundV95Validate;
+fundV95Data = function () { var d = d0(); d.endDate = end.value; return d; };
+fundV95ApplyData = function (d) { var r = a0(d); end.value = d && d.endDate || ''; if (end.value) calc(); else say(); show(); return r; };
+fundV95Blank = function () { end.value = ''; say(); var r = b0.apply(this, arguments); due.value = ''; return r; };
+fundV95SelectType = function () { var r = t0.apply(this, arguments); show(); return r; };
+fundV95Validate = function () {
+var ok = v0.apply(this, arguments), no = fundV95.type === 'loan' && !end.value; say(no ? 'เลือกวันเสร็จสิ้นโครงการ เพื่อคำนวณวันครบกำหนดคืน' : '');
+if (no && ok) { end.scrollIntoView({ behavior: 'smooth', block: 'center' }); end.focus({ preventScroll: true }); } return ok && !no;
+};
+say(); show();
+})();
+</script>
+<!-- ========================= END KOR1 CARDS V124 ========================= -->
 </body>
 
 </html>
