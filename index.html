@@ -35526,7 +35526,7 @@ if(typeof buildFundPrintV35==='function'){
     var job = pending = new Promise(function (resolve) {
       google.script.run
         .withSuccessHandler(function (r) {
-          var ok = !!(r && r.success && r.info && KEYS.every(function (k) { return r.info[k]; }));
+          var ok = !!(r && r.success && r.info && KEYS.some(function (k) { return r.info[k]; }));
           if (ok && token() === tk) { paint(r.info); loadedFor = tk; }
           else if (!ok) console.warn('[ORG INFO V114]', r && r.message || 'ข้อมูลไม่ครบ');
           resolve(ok && token() === tk);
@@ -35908,6 +35908,12 @@ if(typeof buildFundPrintV35==='function'){
   var no = document.createElement('label'); no.className = 'f119-no'; no.innerHTML = '<input type="checkbox" id="fundV119NoExtra"> <span>ไม่ขอรับเงินส่วนที่จ่ายเกิน</span>'; msg.after(no);
   $('fundV119NoExtra').addEventListener('change', function (e) { noExtra = e.target.checked; fundV95Changed(); });
 
+  /* V120: ผู้รับรองอยู่ในส่วนหลัก + รองคณบดีให้ผู้ใช้กรอกเอง */
+  var grid = $('fundV95Requester').closest('.fund-v95-grid'), vice = document.createElement('label'); vice.className = 'fund-v95-field';
+  vice.innerHTML = '<span>รองคณบดี</span><input id="fundV120ViceDean" type="text" autocomplete="off" placeholder="ชื่อ-สกุล (เว้นว่างได้)">';
+  grid.append($('fundV95HeadName').closest('label'), vice);
+  $('fundV120ViceDean').addEventListener('input', function () { fundV95Changed(); });
+
   /* ---------- ข้อมูลและสรุปยอด ---------- */
   fundV95Totals = function () {
     var a = fundV95.type === 'reimburse' ? 0 : fundV95Num($('fundV95Advance').value);
@@ -35916,9 +35922,9 @@ if(typeof buildFundPrintV35==='function'){
     return { advance: a, expense: x, diff: Math.round(Math.abs(a - x) * 100) / 100 };
   };
   var oldData = fundV95Data, oldApply = fundV95ApplyData, oldBlank = fundV95Blank, oldSum = fundV95UpdateSummary, oldType = fundV95SelectType;
-  fundV95Data = function () { var d = oldData(); d.expenses = live(); d.noExtra = noExtra; return d; };
-  fundV95ApplyData = function (d) { var r = oldApply(d); noExtra = !!(d && d.noExtra); $('fundV119NoExtra').checked = noExtra; return r; };
-  fundV95Blank = function () { noExtra = false; $('fundV119NoExtra').checked = false; msg.textContent = ''; return oldBlank.apply(this, arguments); };
+  fundV95Data = function () { var d = oldData(); d.expenses = live(); d.noExtra = noExtra; d.viceDean = $('fundV120ViceDean').value.trim(); return d; };
+  fundV95ApplyData = function (d) { var r = oldApply(d); noExtra = !!(d && d.noExtra); $('fundV119NoExtra').checked = noExtra; $('fundV120ViceDean').value = d && d.viceDean || ''; return r; };
+  fundV95Blank = function () { noExtra = false; $('fundV119NoExtra').checked = false; $('fundV120ViceDean').value = ''; msg.textContent = ''; return oldBlank.apply(this, arguments); };
   fundV95UpdateSummary = function () {
     oldSum.apply(this, arguments);
     var t = fundV95Totals(), loan = fundV95.type === 'loan';
@@ -36003,10 +36009,10 @@ if(typeof buildFundPrintV35==='function'){
       '<tr class="t"><td colspan="4">(2) รวมค่าใช้จ่ายทั้งสิ้น</td><td class="n">' + (loan ? '' : fundV95Fmt(t.expense)) + '</td></tr>' +
       '<tr class="t"><td colspan="4" style="font-weight:400!important"><div class="opts">(1-2) คงเหลือที่ต้อง <span>' + ck(re) + 'รับเงิน</span><span>' + ck(more && !d.noExtra) + 'รับเพิ่ม</span><span>' + ck(more && d.noExtra) + 'ไม่ขอรับเพิ่ม หรือ</span><span>' + ck(back) + 'โอนคืนบัญชีกองทุนสำนักวิชาฯ</span></div></td><td class="n">' + (loan ? '' : fundV95Fmt(re ? t.expense : t.diff)) + '</td></tr></tbody></table>' +
       '<div class="sec"><div class="line">การรับเงิน (เบิก/ยืมเงิน) จำนวนเงินเป็นตัวอักษร (' + f(words(got), 'c') + ')</div>' +
-      '<div class="g">' + sign(1, who, 'ผู้ขอรับเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, org('viceDean'), 'รักษาการแทนรองคณบดี') + '</div>' +
+      '<div class="g">' + sign(1, who, 'ผู้ขอรับเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, esc(d.viceDean), 'รักษาการแทนรองคณบดี') + '</div>' +
       '<div class="g">' + sign(5, org('finance'), 'เจ้าหน้าที่การเงิน') + sign(6, org('dean'), 'รักษาการแทนคณบดีสำนักวิชาการบัญชีฯ') + '<div class="op">ความเห็นผู้บังคับบัญชา<i></i><i></i></div><div class="box"><div class="line">โอนเงินครั้งที่' + f('') + '</div><div class="line">วัน/เดือน/ปี' + f('') + '</div></div></div></div>' +
       '<div class="sec"><div class="line">การคืนเงิน/เบิกเพิ่ม เมื่อวันที่<span class="f c" style="flex:0 0 28mm">' + esc(rt ? D(d.returnDate) : '') + '</span>จำนวนเงินเป็นตัวอักษร (' + f(rt && !(more && d.noExtra) ? words(t.diff) : '', 'c') + ')</div>' +
-      '<div class="g">' + sign(1, who, 'ผู้คืนเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, org('viceDean'), 'รักษาการแทนรองคณบดี') + '</div>' +
+      '<div class="g">' + sign(1, who, 'ผู้คืนเงิน') + sign(2, head, 'หัวหน้าสาขา') + sign(3, org('checker'), 'เจ้าหน้าที่บริหารงานทั่วไป/ผู้ตรวจสอบ') + sign(4, esc(d.viceDean), 'รักษาการแทนรองคณบดี') + '</div>' +
       '<div class="g"><div class="box"><div class="line">อว 75 35' + f('') + '</div><div class="line">วันที่ออกหนังสือ' + f('') + '</div><div>(เจ้าของเรื่องกรอกเลขที่หนังสือ)</div></div>' + sign(5, org('finance'), 'เจ้าหน้าที่ส่วนการเงินและบัญชี') + sign(6, org('dean'), 'รักษาการแทนคณบดีสำนักวิชาการบัญชีฯ') + '<div class="op">ความเห็นผู้บังคับบัญชา<i></i><i></i></div></div></div>' +
       '</div><div class="note">หมายเหตุ บัญชีออมทรัพย์ ธนาคารกรุงไทย ชื่อบัญชี กองทุนสำนักวิชาการบัญชีและการเงิน บัญชีเลขที่ ' + (org('fundAccount') || '................................') + '</div></div></div></section>';
   };
