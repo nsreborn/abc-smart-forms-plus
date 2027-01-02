@@ -37297,7 +37297,7 @@ html[data-lg-theme] .e130 button{border:1px solid #a3195b;background:#fff;color:
     step({ t: 'ลืมรหัสผ่าน', p: 'เราจะส่งรหัส 6 หลักไปยังอีเมลมหาวิทยาลัยของบัญชีนี้', f: [['u', 'ชื่อผู้ใช้ หรืออีเมล @wu.ac.th', 'text', 'username', $('logUser').value.trim()]], b: 'ส่งรหัสไปอีเมล', ck: function (v) { return v.u ? '' : 'กรอกชื่อผู้ใช้'; }, go: function (v) { return api('requestResetV130', v.u).then(function () { code(v.u); }); } });
   }
   function mail() {
-    step({ t: 'เข้าระบบด้วยอีเมล', p: 'ไม่ต้องใช้ Username หรือรหัสผ่าน เราจะส่งรหัส 6 หลักไปที่อีเมล', f: [['m', 'อีเมล หรือเฉพาะส่วนหน้า @ เช่น nattawat.suw', 'text', 'email', $('logUser').value.trim()]], b: 'ส่งรหัส', ck: function (v) { if (v.m && v.m.indexOf('@') < 0) v.m += '@wu.ac.th'; return /^[\w.+-]+@wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
+    step({ t: 'เข้าระบบด้วยอีเมล', p: 'ไม่ต้องใช้ Username หรือรหัสผ่าน เราจะส่งรหัส 6 หลักไปที่อีเมล', f: [['m', 'อีเมล หรือเฉพาะส่วนหน้า @ เช่น nattawat.suw', 'text', 'email', $('logUser').value.trim()]], b: 'ส่งรหัส', ck: function (v) { if (v.m && v.m.indexOf('@') < 0) v.m += '@wu.ac.th'; return /^[\w.+-]+@(mail\.)?wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
       go: function (v) { return api('requestLoginV130', v.m).then(function () { step({ t: 'ใส่รหัสจากอีเมล', p: 'ถ้า ' + v.m + ' ผูกกับบัญชีไว้ รหัสจะถึงภายในไม่กี่นาที ดูในจดหมายขยะด้วย', f: [['code', 'รหัส 6 หลัก', 'text', 'one-time-code']], b: 'เข้าสู่ระบบ', ck: six, go: function (c) { d.close(); $('logUser').value = v.m; $('logPass').value = c.code; window.__byMail130 = true; try { login(); } finally { window.__byMail130 = false; $('logPass').value = ''; $('logUser').value = ''; } }, more: [again(function () { return api('requestLoginV130', v.m); })] }); }); } });
   }
   function code(u) {
@@ -37306,7 +37306,7 @@ html[data-lg-theme] .e130 button{border:1px solid #a3195b;background:#fff;color:
       go: function (v) { return api('resetPasswordV130', u, v.code, v.pw, v.pw2).then(function () { $('logUser').value = u; $('logPass').value = ''; step({ t: 'เปลี่ยนรหัสผ่านแล้ว', p: 'เข้าสู่ระบบด้วยรหัสผ่านใหม่ได้เลย', b: 'ไปเข้าสู่ระบบ', go: function () { d.close(); $('logPass').focus(); } }); }); }, more: [again(function () { return api('requestResetV130', u); })] });
   }
   function bind(now) {
-    step({ t: 'ผูกอีเมลไว้กู้รหัสผ่าน', p: 'ถ้าลืมรหัสผ่าน จะตั้งใหม่เองได้โดยไม่ต้องติดต่อผู้ดูแลระบบ', f: [['m', 'อีเมลมหาวิทยาลัย (ลงท้ายด้วย @wu.ac.th)', 'email', 'email', now]], b: 'ส่งรหัสยืนยัน', ck: function (v) { return /^[\w.+-]+@wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
+    step({ t: 'ผูกอีเมลไว้กู้รหัสผ่าน', p: 'ถ้าลืมรหัสผ่าน จะตั้งใหม่เองได้โดยไม่ต้องติดต่อผู้ดูแลระบบ', f: [['m', 'อีเมลมหาวิทยาลัย (ลงท้ายด้วย @wu.ac.th)', 'email', 'email', now]], b: 'ส่งรหัสยืนยัน', ck: function (v) { return /^[\w.+-]+@(mail\.)?wu\.ac\.th$/i.test(v.m) ? '' : 'ใช้อีเมลที่ลงท้ายด้วย @wu.ac.th'; },
       go: function (v) { return api('sendEmailCodeV130', tok(), v.m).then(function () { step({ t: 'ยืนยันอีเมล', p: 'ส่งรหัสไปที่ ' + v.m + ' แล้ว', f: [['code', 'รหัส 6 หลักจากอีเมล', 'text', 'one-time-code']], b: 'ยืนยัน', ck: six, go: function (c) { return api('confirmEmailV130', tok(), c.code).then(function (r) { d.close(); paint(r.email); }); }, more: [again(function () { return api('sendEmailCodeV130', tok(), v.m); })] }); }); } });
   }
   function paint(m) {
